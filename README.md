@@ -38,7 +38,7 @@
 
 - **Colagem feita à mão.** Fotos recortadas, rabiscos desenhados por mim e anotações em letra cursiva. A Liza, minha labradora, aparece pela página toda.
 - **Uma tela para cada serviço.** Cada um dos 6 serviços tem a sua página, com o que inclui, o preço, o que o cliente envia e como funciona. As telas abrem por âncora (`#servico-...`), e o botão "voltar" do celular funciona.
-- **Pedir proposta sem sair do site.** O formulário do Tally fica embutido numa tela própria (`#pedir-proposta`), só carrega quando a pessoa abre essa tela e traz um aviso curto com link para a Política de privacidade.
+- **Pedir o diagnóstico gratuito sem sair do site.** O formulário do Tally fica embutido numa tela própria (`#pedir-diagnostico`; o endereço antigo `#pedir-proposta` continua funcionando), só carrega quando a pessoa abre essa tela e traz um aviso curto com link para a Política de privacidade.
 - **Galeria de trabalhos.** Cada trabalho aparece como a tela do site, com os PDFs entregues atrás. Passar o mouse toca a abertura do site (no celular, toca uma vez quando aparece). Clicar abre a tela do projeto com tudo o que foi entregue: site, manuais, cardápio, planilhas e kit, cada um com o PDF.
 - **Perguntas frequentes com a Liza.** Respostas prontas sobre cerca de 50 assuntos, sem inteligência artificial e sem coletar dados.
 - **Menu de acessibilidade.** Texto de 90% a 160%, alto contraste, fonte mais legível, mais espaço entre linhas, destaque de links e parar animações. As escolhas ficam salvas no navegador e são aplicadas antes de a página aparecer. Com texto grande, a galeria vira uma coluna só.
@@ -62,7 +62,7 @@ Testes feitos em 23/11/2026, no computador, com a página servida localmente.
 
 | Teste | Resultado |
 |---|---|
-| **axe-core** (WCAG 2.2 AA) | Nenhuma violação em 360, 375 e 1440 px, na página inicial (com texto a 100% e a 160%), na Declaração de acessibilidade, na Política de privacidade e em "Pedir proposta" |
+| **axe-core** (WCAG 2.2 AA) | Nenhuma violação em 360, 375 e 1440 px, na página inicial (com texto a 100% e a 160%), na Declaração de acessibilidade, na Política de privacidade e em "Pedir diagnóstico" |
 | **html-validate** (regras recomendadas) | Nenhum erro |
 | **Validador W3C** (vnu) | Nenhum erro |
 | **Lighthouse no celular** | Acessibilidade 100 · Boas práticas 100 · SEO 100 · Desempenho 69 (medido sem a compressão do Cloudflare; o número que vale é o do [PageSpeed](https://pagespeed.web.dev/) no endereço publicado) |
@@ -78,7 +78,7 @@ Testes feitos em 23/11/2026, no computador, com a página servida localmente.
 | **Base** | HTML, CSS e JavaScript escritos à mão, sem framework e sem etapa de montagem: o que está no repositório é o que vai para o ar |
 | **Animações** | CSS e JavaScript próprios (prévias dos trabalhos, Liza que passeia, rabiscos que se desenham) |
 | **Conteúdo** | Tudo no `index.html`. Fontes do Google Fonts: Fraunces (títulos), Atkinson Hyperlegible Next (texto) e Caveat (anotações) |
-| **Formulário** | [Tally](https://tally.so), embutido na tela "Pedir proposta" |
+| **Formulário** | [Tally](https://tally.so), embutido na tela "Pedir diagnóstico" |
 | **Hospedagem** | [Cloudflare Pages](https://pages.cloudflare.com), publicado a cada envio para a branch `main` |
 | **Métricas** | Cloudflare Web Analytics, que não usa cookies (ligar no painel do Cloudflare, se ainda não estiver ligado) |
 

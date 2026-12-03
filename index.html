@@ -83,7 +83,8 @@ header.topo{position:sticky;top:0;z-index:50;background:rgba(255,246,238,.92);ba
   .topo .menu-abrir{width:46px;height:46px;padding:0;justify-content:center}
   .menu-abrir .menu-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
-@media (max-width:374px){.topo .marca{font-size:17px;gap:5px}.topo .marca .logo-codigo{width:26px}}
+@media (max-width:430px){.topo .marca{font-size:17px;gap:5px}.topo .marca .logo-codigo{width:26px}.topo-cta{padding:8px 10px}}
+@media (max-width:374px){.topo .wrap{gap:6px}.topo-cta{font-size:14px;padding:8px 9px}}
 @media (min-width:901px) and (max-width:1180px){.topo .wrap{gap:10px}.topo .menu-lista a{font-size:16px;padding-left:7px;padding-right:7px}.topo-cta{padding:8px 14px}}
 @media (min-width:901px) and (max-width:990px){.topo .menu-lista a{font-size:15px;padding-left:5px;padding-right:5px}.topo .marca{font-size:20px}}
 .marca{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--cereja);text-decoration:none;display:flex;align-items:center;gap:8px}
@@ -798,7 +799,7 @@ html.vendo-servico #conteudo > :not(.servicos-paginas),html.vendo-servico .trilh
 .sp-botoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .sp-chamada .btn{border-color:var(--creme);background:var(--creme);color:var(--cereja)}
 .sp-contato{margin-top:18px;font-size:16px}
-/* pedir proposta: formulário do Tally num bilhete de papel */
+/* pedir diagnóstico: formulário do Tally num bilhete de papel */
 .pp-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"cabeca folha" "como folha";grid-template-rows:auto 1fr;column-gap:56px;align-items:start;padding:12px 0 64px}
 .pp-cabeca{grid-area:cabeca}.pp-como{grid-area:como}.pp-folha{grid-area:folha}
 .pp-passos{list-style:none;padding:0;margin:28px 0 0;counter-reset:pp}
@@ -1112,6 +1113,8 @@ html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important
 html.a-contraste .proj--mini-seu{background:#fff!important}
 html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){.tb-trilho{scroll-behavior:auto}}
+/* Carrossel que anda com a rolagem da página (03/12/2026): sem encaixe enquanto anda; nada anda com "reduzir movimento" ou "Parar animações" */
+.tb-trilho.tb-anda{scroll-snap-type:none}
 @media (max-width:480px){.tb-rodape{flex-direction:column;align-items:flex-start}}
 
 /* Tela de cada trabalho (#trabalho-...) */
@@ -1165,7 +1168,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <a class="btn btn-principal topo-cta" href="#pedir-proposta"><span class="cta-longo">Pedir proposta</span><span class="cta-curto" aria-hidden="true">Proposta</span></a>
+    <a class="btn btn-principal topo-cta" href="#pedir-diagnostico"><span class="cta-longo">Pedir diagnóstico</span><span class="cta-curto" aria-hidden="true">Diagnóstico</span></a>
   </div>
 </header>
 
@@ -1189,9 +1192,9 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     <div class="hero-texto">
       <h1 id="t-hero">Eu sou a <em>Letícia<svg class="sublinha rabisco" viewBox="0 0 353 62" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-onda"/></svg></em> e faço sites que todo mundo consegue usar.</h1>
       <div>
-        <p class="lead">Ajudo pequenos negócios de qualquer lugar do Brasil a serem encontrados no Google e a receber clientes pelo WhatsApp: sites, cardápios com pedido, perfil no Google, materiais e planilhas. Preço aberto, prazo por escrito e o endereço do site no seu nome.</p>
+        <p class="lead">Sites, cardápios com pedido pelo WhatsApp e perfil no Google para pequenos negócios de todo o Brasil. O diagnóstico é gratuito; preço e prazo, por escrito.</p>
         <div class="acoes">
-          <a class="btn btn-principal" href="#pedir-proposta">Pedir proposta</a>
+          <a class="btn btn-principal" href="#pedir-diagnostico">Pedir diagnóstico</a>
           <a class="btn btn-secundario" href="#servicos">Ver serviços</a>
         </div>
       </div>
@@ -1202,9 +1205,9 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 <section id="trabalhos" aria-labelledby="t-trabalhos">
   <div class="wrap">
     <div class="cabeca"><h2 id="t-trabalhos">Trabalhos</h2><span class="nota">saindo do forno</span><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-torrada" viewBox="0 0 142 149" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-torrada"/></svg><span class="enfeitinhos v2" aria-hidden="true"><svg class="mini" viewBox="0 0 143 196" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-brilho-a"/></svg></span></div><div class="liza-extra liza-lanche" aria-hidden="true"><img class="foto-liza" src="img/liza-foto-lambendo.webp" alt="" width="340" height="250" loading="lazy" decoding="async"><span class="nota">esperando o próximo projeto</span></div></div>
-    <p class="gal-lead">Sites e materiais que eu fiz para pequenos negócios. Arraste para o lado ou use as setas; cada trabalho abre com tudo o que foi entregue.</p>
+    <p class="gal-lead">Sites e materiais que eu fiz para pequenos negócios. Os trabalhos passam enquanto você rola a página; se preferir, arraste ou use as setas.</p>
     <div class="tb-carrossel">
-      <ul class="tb-trilho" id="tb-trilho" tabindex="0" aria-label="Trabalhos. Role para o lado para ver todos.">
+      <ul class="tb-trilho" id="tb-trilho" tabindex="0" aria-label="Trabalhos principais. Role para o lado para ver todos.">
       <li class="proj proj--mini" data-video="img/abertura-jambo.mp4">
         <div class="proj-tela" aria-hidden="true">
           <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">jambo-3cc.pages.dev</span></span>
@@ -1264,9 +1267,9 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       <li class="proj proj--mini proj--mini-seu">
         <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela-cadente"/></svg></span>
         <div class="proj-texto">
-          <h3><a class="proj-link" href="#pedir-proposta">O próximo pode ser o seu</a></h3>
-          <p>Me conta do seu negócio e eu mando uma proposta por escrito.</p>
-          <span class="mini-abrir" aria-hidden="true">Pedir proposta</span>
+          <h3><a class="proj-link" href="#pedir-diagnostico">O próximo pode ser o seu</a></h3>
+          <p>Me conta do seu negócio e eu te mando um diagnóstico gratuito, em PDF.</p>
+          <span class="mini-abrir" aria-hidden="true">Pedir diagnóstico</span>
         </div>
       </li>
       </ul>
@@ -1510,9 +1513,9 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
   <div class="wrap contato-grade">
     <div>
       <h2 id="t-contato">Bora tirar sua ideia do papel?</h2>
-      <p>Me conta o que o seu negócio precisa e eu mando uma proposta sem compromisso, pelo formulário, pelo WhatsApp ou por e-mail.</p>
+      <p>Me conta o que o seu negócio precisa e eu te mando um diagnóstico gratuito em PDF: o que já funciona, o que pode melhorar e como eu posso ajudar. Pelo formulário, pelo WhatsApp ou por e-mail.</p>
       <div class="acoes">
-        <a class="btn btn-secundario" href="#pedir-proposta">Pedir proposta</a>
+        <a class="btn btn-secundario" href="#pedir-diagnostico">Pedir diagnóstico</a>
         <a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia!%20Quero%20um%20or%C3%A7amento.">Chamar no WhatsApp</a>
         <a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com">Mandar e-mail</a>
       </div>
@@ -1537,10 +1540,10 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 <div class="sp-plano destaque"><h3>Presença</h3><p class="sp-preco">R$&nbsp;1.080<small>pagamento único</small></p><ul><li>Tudo do Essencial</li><li>Textos escritos por mim</li><li>Artes para divulgar o site</li></ul></div>
 <div class="sp-plano"><h3>Marca Completa</h3><p class="sp-preco">R$&nbsp;1.850<small>pagamento único</small></p><ul><li>Tudo do Presença</li><li>Kit visual (logo, cores, fontes)</li><li>Acessibilidade avançada com relatório</li><li>Uma página extra</li></ul></div>
 </div></div>
-    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Proposta</strong>Mando o que está incluído, o preço e o prazo, tudo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Em até 10 dias úteis depois de receber tudo, faço o site e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
+    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Diagnóstico</strong>Te mando um PDF gratuito com o que já funciona no seu negócio, o que pode melhorar e as opções para resolver, com preço e prazo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Em até 10 dias úteis depois de receber tudo, faço o site e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
   </div>
   <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores dos pacotes estão acima, e o orçamento final depende dos adicionais. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Site%20para%20o%20seu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Site%20para%20o%20seu%20neg%C3%B3cio">Mandar e-mail</a></div>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Site%20para%20o%20seu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Site%20para%20o%20seu%20neg%C3%B3cio">Mandar e-mail</a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 <article class="servico-pagina sp cor-azul" id="servico-cardapio-whatsapp" aria-labelledby="servico-cardapio-whatsapp-t" tabindex="-1">
@@ -1568,10 +1571,10 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     <div class="sp-bloco"><h2 class="sp-h">Quanto custa</h2><div class="sp-planos sp-planos-1">
 <div class="sp-plano destaque"><h3>Cardápio com pedido</h3><p class="sp-preco">R$&nbsp;1.060<small>pagamento único</small></p><ul><li>Tudo do site Essencial, com o Perfil no Google de bônus</li><li>Até 20 itens com foto e preço (mais itens, no orçamento)</li><li>Carrinho com total na hora</li><li>Pedido pronto no seu WhatsApp</li><li>QR code para imprimir</li></ul></div>
 </div><p class="sp-nota-preco">Valores de referência. O orçamento final, por escrito, depende do tamanho do seu pedido.</p></div>
-    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Proposta</strong>Mando o que está incluído, o preço e o prazo, tudo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
+    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Diagnóstico</strong>Te mando um PDF gratuito com o que já funciona no seu negócio, o que pode melhorar e as opções para resolver, com preço e prazo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Card%C3%A1pio%20ou%20cat%C3%A1logo%20com%20pedido%20pelo%20WhatsApp." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Card%C3%A1pio%20ou%20cat%C3%A1logo%20com%20pedido%20pelo%20WhatsApp">Mandar e-mail</a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Card%C3%A1pio%20ou%20cat%C3%A1logo%20com%20pedido%20pelo%20WhatsApp." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Card%C3%A1pio%20ou%20cat%C3%A1logo%20com%20pedido%20pelo%20WhatsApp">Mandar e-mail</a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 <article class="servico-pagina sp cor-rosa" id="servico-presenca-digital" aria-labelledby="servico-presenca-digital-t" tabindex="-1">
@@ -1601,10 +1604,10 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     <div class="sp-bloco"><h2 class="sp-h">Quanto custa</h2><div class="sp-planos sp-planos-1">
 <div class="sp-plano destaque"><h3>WhatsApp Business, com o Google de bônus</h3><p class="sp-preco">R$&nbsp;320<small>pagamento único</small></p><ul><li>Guia de configuração do WhatsApp Business</li><li>Bônus: textos do Perfil de Empresa no Google</li><li>Acompanhamento e conferência final</li></ul></div>
 </div><p class="sp-nota-preco">Já tem site ou cardápio comigo? Aí o Perfil no Google já veio junto, e o WhatsApp Business sai por R$ 180. O Perfil no Google é um bônus dos meus serviços e não é vendido sozinho.</p></div>
-    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Proposta</strong>Mando o que está incluído, o preço e o prazo, tudo por escrito.</li><li><strong>Você me envia</strong>As informações, as fotos e a lista de produtos. O prazo começa a contar quando eu recebo tudo.</li><li><strong>Guia pronto</strong>Te entrego o guia em PDF com todos os textos e o passo a passo.</li><li><strong>Você configura</strong>Leva cerca de 1 hora para o WhatsApp e 30 minutos para o Google, mais o tempo de verificação do Google. Eu tiro as dúvidas pelo WhatsApp.</li><li><strong>Conferência</strong>Revisamos juntos pelo checklist. Contas, senhas e dados ficam só com você.</li></ol></div>
+    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Diagnóstico</strong>Te mando um PDF gratuito com o que já funciona no seu negócio, o que pode melhorar e as opções para resolver, com preço e prazo por escrito.</li><li><strong>Você me envia</strong>As informações, as fotos e a lista de produtos. O prazo começa a contar quando eu recebo tudo.</li><li><strong>Guia pronto</strong>Te entrego o guia em PDF com todos os textos e o passo a passo.</li><li><strong>Você configura</strong>Leva cerca de 1 hora para o WhatsApp e 30 minutos para o Google, mais o tempo de verificação do Google. Eu tiro as dúvidas pelo WhatsApp.</li><li><strong>Conferência</strong>Revisamos juntos pelo checklist. Contas, senhas e dados ficam só com você.</li></ol></div>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Presen%C3%A7a%20digital%3A%20WhatsApp%20Business%20e%20Google." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Presen%C3%A7a%20digital%3A%20WhatsApp%20Business%20e%20Google">Mandar e-mail</a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Presen%C3%A7a%20digital%3A%20WhatsApp%20Business%20e%20Google." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Presen%C3%A7a%20digital%3A%20WhatsApp%20Business%20e%20Google">Mandar e-mail</a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 <article class="servico-pagina sp cor-azul" id="servico-materiais" aria-labelledby="servico-materiais-t" tabindex="-1">
@@ -1633,10 +1636,10 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 <div class="sp-plano"><h3>Cardápio ou tabela</h3><p class="sp-preco"><span class="sp-apartir">a partir de</span>R$&nbsp;175<small>1 página · com 2 páginas, R$ 210</small></p><ul><li>Versão para imprimir</li><li>Versão leve para o celular</li><li>PDF acessível</li></ul></div>
 <div class="sp-plano destaque"><h3>Catálogo, manual ou apresentação</h3><p class="sp-preco"><span class="sp-apartir">exemplo com 8 páginas</span>R$&nbsp;420<small>R$ 140 de base + R$ 35 por página</small></p><ul><li>Diagramação com a sua marca</li><li>Revisão de texto</li><li>PDF acessível</li><li>Cada página: R$ 35 (da 11ª em diante, R$ 25)</li></ul></div>
 </div><p class="sp-nota-preco">Valores de referência. O orçamento final, por escrito, depende do tamanho do seu pedido.</p></div>
-    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Proposta</strong>Mando o que está incluído, o preço e o prazo, tudo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
+    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Diagnóstico</strong>Te mando um PDF gratuito com o que já funciona no seu negócio, o que pode melhorar e as opções para resolver, com preço e prazo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Materiais%20digitais%20e%20impressos." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Materiais%20digitais%20e%20impressos">Mandar e-mail</a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Materiais%20digitais%20e%20impressos." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Materiais%20digitais%20e%20impressos">Mandar e-mail</a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 <article class="servico-pagina sp cor-rosa" id="servico-planilhas" aria-labelledby="servico-planilhas-t" tabindex="-1">
@@ -1666,10 +1669,10 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 <div class="sp-plano"><h3>Uma planilha</h3><p class="sp-preco">R$&nbsp;180<small>pagamento único</small></p><ul><li>Caixa, estoque, clientes, pedidos ou preço</li><li>Aba "Como usar"</li><li>Chamada rápida de explicação</li></ul></div>
 <div class="sp-plano destaque"><h3>Kit com 3 planilhas</h3><p class="sp-preco">R$&nbsp;490<small>pagamento único</small></p><ul><li>Escolha 3 das planilhas</li><li>10% de desconto a partir de 3 planilhas</li><li>Tudo ligado e com o mesmo visual</li><li>Chamada de explicação</li></ul></div>
 </div><p class="sp-nota-preco">Valores de referência. O orçamento final, por escrito, depende do tamanho do seu pedido.</p></div>
-    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Proposta</strong>Mando o que está incluído, o preço e o prazo, tudo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
+    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Diagnóstico</strong>Te mando um PDF gratuito com o que já funciona no seu negócio, o que pode melhorar e as opções para resolver, com preço e prazo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Planilhas%20de%20controle." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Planilhas%20de%20controle">Mandar e-mail</a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Planilhas%20de%20controle." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Planilhas%20de%20controle">Mandar e-mail</a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 <article class="servico-pagina sp cor-azul" id="servico-manutencao" aria-labelledby="servico-manutencao-t" tabindex="-1">
@@ -1687,10 +1690,10 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 <div class="sp-plano"><h3>Básica</h3><p class="sp-preco">R$&nbsp;79<small>por mês</small></p><ul><li>Até 3 alterações no mês</li><li>Verificação mensal do site</li><li>Lembrete do domínio</li></ul></div>
 <div class="sp-plano destaque"><h3>Completa</h3><p class="sp-preco">R$&nbsp;129<small>por mês</small></p><ul><li>Até 8 alterações no mês</li><li>Verificação mensal do site</li><li>Lembrete do domínio</li><li>Ajustes de acessibilidade</li></ul></div>
 </div><p class="sp-nota-preco">Valores de referência. O orçamento final, por escrito, depende do tamanho do seu pedido.</p></div>
-    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Proposta</strong>Mando o que está incluído, o preço e o prazo, tudo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
+    <div class="sp-bloco"><h2 class="sp-h">Como funciona</h2><ol class="sp-passos"><li><strong>Conversa</strong>Você me conta o que precisa pelo formulário, pelo WhatsApp ou por e-mail.</li><li><strong>Diagnóstico</strong>Te mando um PDF gratuito com o que já funciona no seu negócio, o que pode melhorar e as opções para resolver, com preço e prazo por escrito.</li><li><strong>Você me envia</strong>Os materiais e informações que eu pedir (textos, fotos, logo ou acessos). O prazo começa a contar quando eu recebo tudo.</li><li><strong>Criação</strong>Faço o trabalho e te mostro para ajustes.</li><li><strong>Entrega</strong>Testado e pronto, com um manual em PDF de como usar. O que é do seu negócio fica no seu nome.</li></ol></div>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Manuten%C3%A7%C3%A3o%20mensal." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Manuten%C3%A7%C3%A3o%20mensal">Mandar e-mail</a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer saber o preço para o seu caso?</h2><p>Os valores de referência estão acima. Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Manuten%C3%A7%C3%A3o%20mensal." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Manuten%C3%A7%C3%A3o%20mensal">Mandar e-mail</a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 <article class="servico-pagina sp galeria-pagina" id="todos-os-trabalhos" aria-labelledby="todos-os-trabalhos-t" tabindex="-1">
@@ -1778,9 +1781,9 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       <article class="proj proj--seu">
         <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela-cadente"/></svg></span>
         <div class="proj-texto">
-          <h3><a class="proj-link" href="#pedir-proposta">Pode ser o seu</a></h3>
-          <p>Me conta do seu negócio e eu mando uma proposta por escrito.</p>
-          <span class="proj-abrir" aria-hidden="true">Pedir proposta</span>
+          <h3><a class="proj-link" href="#pedir-diagnostico">Pode ser o seu</a></h3>
+          <p>Me conta do seu negócio e eu te mando um diagnóstico gratuito, em PDF.</p>
+          <span class="proj-abrir" aria-hidden="true">Pedir diagnóstico</span>
         </div>
       </article>
     </div>
@@ -1844,8 +1847,8 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     </div>
     <p class="tr-outro">Veja também o <a href="#trabalho-cafe-vagar">Café Vagar</a>, um site cinematográfico, o <a href="#trabalho-fio">fio</a>, um estúdio de sobrancelhas, e a <a href="#trabalho-black-garage">Black Garage</a>, em que o carro se abre na rolagem.</p>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20JAMBO%20Açaí%20%26%20Gelato%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20JAMBO%20Açaí%20%26%20Gelato%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 
@@ -1889,8 +1892,8 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     </div>
     <p class="tr-outro">Veja também o <a href="#trabalho-jambo">JAMBO</a>, um cardápio com montador de copo, o <a href="#trabalho-fio">fio</a>, um estúdio de sobrancelhas, e a <a href="#trabalho-black-garage">Black Garage</a>, em que o carro se abre na rolagem.</p>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20Café%20Vagar%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20Café%20Vagar%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 
@@ -1940,8 +1943,8 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     </div>
     <p class="tr-outro">Veja também o <a href="#trabalho-jambo">JAMBO</a>, um cardápio com montador de copo, o <a href="#trabalho-cafe-vagar">Café Vagar</a>, um site cinematográfico, e a <a href="#trabalho-black-garage">Black Garage</a>, em que o carro se abre na rolagem.</p>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20fio%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20fio%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 
@@ -1991,28 +1994,28 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     </div>
     <p class="tr-outro">Veja também o <a href="#trabalho-jambo">JAMBO</a>, um cardápio com montador de copo, o <a href="#trabalho-cafe-vagar">Café Vagar</a>, uma cafeteria em que a rolagem conta uma história, e o <a href="#trabalho-fio">fio</a>, um estúdio de sobrancelhas.</p>
   </div>
-  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu mando uma proposta por escrito, sem compromisso. Respondo em até um dia útil.</p>
-    <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20Black%20Garage%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20Black%20Garage%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 
-<article class="servico-pagina sp cor-rosa" id="pedir-proposta" aria-labelledby="pedir-proposta-t" tabindex="-1">
+<article class="servico-pagina sp cor-rosa" id="pedir-diagnostico" aria-labelledby="pedir-diagnostico-t" tabindex="-1">
   <div class="wrap">
     <a class="sp-voltar" href="#contato">← Voltar para o site</a>
     <div class="pp-grade">
-        <header class="sp-hero pp-cabeca"><p class="sp-rotulo">sem compromisso</p><h1 id="pedir-proposta-t">Pedir uma proposta</h1><p class="sp-intro">Responda algumas perguntas rápidas sobre o seu negócio. Leva uns 2 minutos e não obriga você a nada.</p></header>
+        <header class="sp-hero pp-cabeca"><p class="sp-rotulo">gratuito e sem compromisso</p><h1 id="pedir-diagnostico-t">Pedir um diagnóstico</h1><p class="sp-intro">Responda algumas perguntas rápidas sobre o seu negócio. Leva uns 2 minutos, é gratuito e não obriga você a nada.</p></header>
       <div class="pp-folha">
-        <iframe id="pp-form" data-tally-src="https://tally.so/embed/bZerg0?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" height="640" title="Formulário de pedido de proposta"></iframe>
-        <p class="pp-aviso">Ao enviar, suas respostas chegam só para mim, pelo Tally, e servem só para preparar a proposta. Veja a <a href="#privacidade">Política de privacidade</a>.</p>
+        <iframe id="pp-form" data-tally-src="https://tally.so/embed/bZerg0?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" height="640" title="Formulário de pedido de diagnóstico"></iframe>
+        <p class="pp-aviso">Ao enviar, suas respostas chegam só para mim, pelo Tally, e servem só para preparar o seu diagnóstico. Veja a <a href="#privacidade">Política de privacidade</a>.</p>
         <p class="pp-abrir">O formulário não apareceu? <a href="https://tally.so/r/bZerg0" target="_blank" rel="noopener">Abra numa nova aba<span class="sr-only"> (abre em nova aba)</span></a>.</p>
       </div>
       <div class="pp-como">
         <ol class="pp-passos">
           <li><strong>Você responde</strong>Nome, WhatsApp, o que o negócio faz e o que você gostaria de ter.</li>
-          <li><strong>Eu analiso</strong>Olho o seu negócio com calma e penso na solução mais simples que resolve.</li>
-          <li><strong>Você recebe a proposta</strong>Pelo WhatsApp, em até 3 dias úteis, com opções e preços por escrito.</li>
+          <li><strong>Eu analiso</strong>Olho com calma o seu Instagram, o Google e o site, se tiver: o que já funciona e o que pode melhorar.</li>
+          <li><strong>Você recebe o diagnóstico</strong>Um PDF pelo WhatsApp, em até 3 dias úteis, com o que eu vi, as soluções e as opções com preço por escrito. Ele é seu, mesmo que você não contrate.</li>
         </ol>
-        <p class="pp-conversa">Prefere conversar? <a href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia!%20Quero%20uma%20proposta." target="_blank" rel="noopener">Me chame no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+        <p class="pp-conversa">Prefere conversar? <a href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia!%20Quero%20um%20diagn%C3%B3stico." target="_blank" rel="noopener">Me chame no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>.</p>
       </div>
     </div>
   </div>
@@ -2044,7 +2047,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       </ul>
       <h2 class="sp-h">O que ainda tem limitação</h2>
       <ul class="doc-lista">
-        <li>O formulário de "Pedir proposta" é do Tally, outra empresa, e a acessibilidade dele depende dela. Se tiver qualquer dificuldade, você pode me pedir a proposta pelo WhatsApp ou por e-mail.</li>
+        <li>O formulário de "Pedir diagnóstico" é do Tally, outra empresa, e a acessibilidade dele depende dela. Se tiver qualquer dificuldade, você pode me pedir o diagnóstico pelo WhatsApp ou por e-mail.</li>
       </ul>
       <h2 class="sp-h">Encontrou alguma barreira?</h2>
       <p>Me conte o que aconteceu e em qual parte do site, que eu corrijo e te respondo: WhatsApp <a href="https://wa.me/5548984395620" target="_blank" rel="noopener">(48) 98439-5620<span class="sr-only"> (abre em nova aba)</span></a> ou e-mail <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a>.</p>
@@ -2054,13 +2057,13 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 <article class="servico-pagina sp cor-rosa doc-pagina" id="privacidade" aria-labelledby="privacidade-t" tabindex="-1">
   <div class="wrap">
     <a class="sp-voltar" href="#inicio">← Voltar para o site</a>
-    <header class="sp-hero"><p class="sp-rotulo">seus dados</p><h1 id="privacidade-t">Política de privacidade</h1><p class="sp-intro">Em poucas palavras: eu só peço o que preciso para preparar a sua proposta, não vendo nem compartilho seus dados com ninguém para propaganda, e você pode pedir para apagar quando quiser.</p></header>
+    <header class="sp-hero"><p class="sp-rotulo">seus dados</p><h1 id="privacidade-t">Política de privacidade</h1><p class="sp-intro">Em poucas palavras: eu só peço o que preciso para preparar o seu diagnóstico, não vendo nem compartilho seus dados com ninguém para propaganda, e você pode pedir para apagar quando quiser.</p></header>
     <div class="sp-bloco doc-texto">
       <h2 class="sp-h">Quem cuida dos seus dados</h2>
       <p>Letícia Beatriz Souza, pessoa física, de Palhoça (SC). Para qualquer assunto sobre os seus dados: <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a> ou WhatsApp <a href="https://wa.me/5548984395620" target="_blank" rel="noopener">(48) 98439-5620<span class="sr-only"> (abre em nova aba)</span></a>.</p>
       <h2 class="sp-h">Quais dados eu recebo e para quê</h2>
       <ul class="doc-lista">
-        <li><strong>Formulário "Pedir proposta":</strong> seu nome, WhatsApp, nome e cidade do negócio, o que o negócio faz, o que você gostaria de ter, quanto pensa investir e, se quiser, o seu Instagram ou site. Uso só para analisar o seu pedido e te mandar a proposta. Antes de enviar, você confirma que concorda com esse uso.</li>
+        <li><strong>Formulário "Pedir diagnóstico":</strong> seu nome, WhatsApp, nome e cidade do negócio, o que o negócio faz, o que você gostaria de ter, quanto pensa investir e, se quiser, o seu Instagram ou site. Uso só para analisar o seu pedido e te mandar o diagnóstico. Antes de enviar, você confirma que concorda com esse uso.</li>
         <li><strong>Mensagens por WhatsApp ou e-mail:</strong> os botões do site só abrem o seu aplicativo com uma mensagem pronta. Nada fica salvo no site; eu recebo apenas o que você decidir enviar.</li>
         <li><strong>Visitas ao site:</strong> para saber quantas pessoas visitam e quais páginas são mais vistas, uso o Cloudflare Web Analytics, que não usa cookies e não identifica você.</li>
         <li><strong>Suas escolhas no menu de acessibilidade</strong> ficam guardadas só no seu navegador. Eu não recebo essas informações.</li>
@@ -2076,7 +2079,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       </ul>
       <p>Alguns desses serviços guardam dados fora do Brasil, como permite a Lei Geral de Proteção de Dados (LGPD). Eu não vendo, não alugo e não repasso seus dados para propaganda.</p>
       <h2 class="sp-h">Por quanto tempo eu guardo</h2>
-      <p>Se a proposta não virar serviço, apago seus dados em até 6 meses. Se virar, guardo enquanto durar o serviço e depois apenas o que a lei me obriga a guardar, como os recibos.</p>
+      <p>Se o diagnóstico não virar serviço, apago seus dados em até 6 meses. Se virar, guardo enquanto durar o serviço e depois apenas o que a lei me obriga a guardar, como os recibos.</p>
       <h2 class="sp-h">Seus direitos</h2>
       <p>Pela LGPD, você pode, a qualquer momento: saber se eu tenho dados seus, ver quais são, corrigir, pedir que eu apague e retirar a sua concordância. É só me mandar um e-mail ou uma mensagem no WhatsApp.</p>
       <h2 class="sp-h">Cookies</h2>
@@ -2196,6 +2199,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     var paginas=[].slice.call(document.querySelectorAll('.servico-pagina')); if(!paginas.length) return;
     var tituloBase=document.title, raiz=document.documentElement, ultimaPos=0;
     function rota(){
+      if(location.hash==='#pedir-proposta'){ history.replaceState(null,'','#pedir-diagnostico'); }
       var h=location.hash.slice(1), alvo=null;
       paginas.forEach(function(p){ if(p.id===h) alvo=p; });
       paginas.forEach(function(p){ p.classList.toggle('ativa', p===alvo); });
@@ -2213,11 +2217,11 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     }
     addEventListener('hashchange',rota); rota();
   })();
-  // formulário do Tally: só carrega quando a pessoa abre "Pedir proposta"
+  // formulário do Tally: só carrega quando a pessoa abre "Pedir diagnóstico"
   (function(){
     var f=document.getElementById('pp-form'); if(!f) return; var carregado=false;
     function carrega(){
-      if(carregado || location.hash!=='#pedir-proposta') return; carregado=true;
+      if(carregado || (location.hash!=='#pedir-diagnostico' && location.hash!=='#pedir-proposta')) return; carregado=true;
       var sc=document.createElement('script'); sc.src='https://tally.so/widgets/embed.js'; sc.async=true;
       sc.onload=function(){ if(window.Tally) window.Tally.loadEmbeds(); else f.src=f.dataset.tallySrc; };
       sc.onerror=function(){ f.src=f.dataset.tallySrc; };
@@ -2349,7 +2353,8 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       {c:'Qual o prazo?',k:['prazo','demora','tempo','dias','quando fica','rapido','entrega','pronto','urgente','pressa'],r:'O site fica pronto em até 10 dias úteis depois que eu recebo os seus materiais: os textos, as fotos e a logo, se você tiver. Se for urgente, me conta na conversa que eu vejo o que dá para fazer.'},
       {c:'Tem mensalidade?',k:['mensalidade','mensal','todo mes','assinatura','custo fixo','pagar todo'],r:'Não tem mensalidade obrigatória: você paga o site uma vez e ele é seu. O único custo fixo é o domínio, cerca de R$ 40 por ano. Se quiser alguém cuidando das alterações, existe a manutenção mensal, opcional, a partir de R$ 79 por mês.'},
       {c:'Que serviços você faz?',k:['servico','servicos','oferece','o que voce faz','trabalha com','faz o que'],r:'Eu faço: site para o seu negócio, cardápio ou catálogo com pedido pelo WhatsApp, guia de configuração do WhatsApp Business e do Google, materiais digitais e impressos (cardápios, catálogos, manuais), planilhas de controle e manutenção mensal. Cada um tem uma página explicando tudo na seção Serviços.'},
-      {c:'Como começo?',k:['comecar','contratar','fechar','processo','etapas','passo','como funciona','proximo passo'],r:'É simples: você me conta o que precisa pelo WhatsApp ou e-mail, eu mando uma proposta por escrito com o que está incluído, o preço e o prazo, faço o trabalho, te mostro para ajustes e entrego testado, com orientação de como usar.'},
+      {c:'O diagnóstico é grátis?',k:['diagnostico','gratis','gratuito','analise do meu negocio','avaliacao'],r:'Sim, é gratuito e sem compromisso. Você responde umas perguntas rápidas e eu olho o seu Instagram, o Google e o site, se tiver. Em até 3 dias úteis te mando um PDF pelo WhatsApp com o que já funciona, o que pode melhorar e as opções para resolver, com preço e prazo. Ele é seu, mesmo que você não contrate.'},
+      {c:'Como começo?',k:['comecar','contratar','fechar','processo','etapas','passo','como funciona','proximo passo'],r:'É simples: você me conta o que precisa pelo WhatsApp ou e-mail, eu te mando um diagnóstico gratuito em PDF com o que já funciona, o que pode melhorar e as opções com o que está incluído, o preço e o prazo, faço o trabalho, te mostro para ajustes e entrego testado, com orientação de como usar.'},
       {c:'Atende minha cidade?',k:['cidade','atende','longe','distancia','estado','onde voce','brasil','presencial','palhoca','florianopolis','sao jose','santa catarina','a distancia'],r:'Atendo pequenos negócios de todo o Brasil, à distância. A gente combina tudo pelo WhatsApp ou por e-mail, com vídeos curtos que você vê na hora que puder.'},
       {k:['dominio','com.br','endereco do site','registro.br','url','nome do site'],r:'O domínio é o endereço do site, tipo seunegocio.com.br. Ele fica no seu nome (CPF ou CNPJ) e é pago por você direto no Registro.br, cerca de R$ 40 por ano. Eu te ajudo a registrar e a ativar a renovação automática. Se você já tem um domínio, dá para usar.'},
       {k:['hospedagem','servidor','fica no ar','sair do ar','hospedar'],r:'A hospedagem é gratuita (uso a Cloudflare Pages), com cadeado de segurança. O site fica no ar enquanto o domínio estiver renovado.'},
@@ -2388,7 +2393,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       {k:['quem e voce','sobre voce','leticia','formacao','experiencia','estudou'],r:'A Letícia é de Palhoça (SC), está no último semestre de Sistemas de Informação, tem formação técnica em desenvolvimento de sistemas e pesquisa acessibilidade. Tem mais na seção "Curiosa desde pequena", com os links do LinkedIn e do Lattes.'},
       {k:['liza','cachorro','cachorra','labradora','au'],r:'Sou eu! A Liza, labradora de 15 anos e gerente de qualidade da Letícia. Supervisiono tudo, principalmente os lanches.'},
       {k:['horario','atendimento','responde','resposta','fim de semana','sabado','domingo'],r:'A Letícia responde em até um dia útil, pelo WhatsApp ou e-mail.'},
-      {k:['personalizado','orcamento personalizado','sob medida','fora da lista','nao esta na lista','combinacao','diferente'],r:'Se o que você precisa não está nos pacotes, eu monto um orçamento personalizado: você me conta o que imagina e eu mando uma proposta por escrito, sem compromisso. É só usar o "Precisa de algo que não está na lista?", na seção Serviços.'},
+      {k:['personalizado','orcamento personalizado','sob medida','fora da lista','nao esta na lista','combinacao','diferente'],r:'Se o que você precisa não está nos pacotes, eu monto um orçamento personalizado: você me conta o que imagina e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. É só usar o "Precisa de algo que não está na lista?", na seção Serviços.'},
       {k:['desconto','promocao','mais barato','negociar'],r:'Os valores e as condições são combinados na proposta. Me conta o que você precisa e a Letícia vê a melhor opção para o seu caso.'},
       {k:['seguranca','invadir','hacker','virus','https','cadeado'],r:'Sites estáticos têm pouca coisa para alguém atacar: não têm login nem banco de dados. E todos têm o cadeado de site seguro (HTTPS).'},
       {k:['contato','telefone','numero','email','falar com'],r:'WhatsApp: (48) 98439-5620. E-mail: leticiabeasouza@gmail.com. Instagram: @leticiabeatriz.dev. Ou toque em "Falar com a Letícia".'},
@@ -2489,6 +2494,23 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
   a.addEventListener('click',function(){ tr.scrollBy({left:-passo(),behavior:reduz?'auto':'smooth'}); });
   p.addEventListener('click',function(){ tr.scrollBy({left:passo(),behavior:reduz?'auto':'smooth'}); });
   tr.addEventListener('scroll',estado,{passive:true}); addEventListener('resize',estado); estado();
+  /* Anda sozinho enquanto a página rola. O carrossel mostra só os 5 trabalhos principais (mais o cartão "O próximo pode ser o seu").
+     Para de andar quando a pessoa usa o carrossel (arrastar, setas, teclado, foco) e volta depois que a seção sai da tela. */
+  var raiz=document.documentElement, rm=matchMedia('(prefers-reduced-motion: reduce)'), mao=false, pedido=false;
+  function pode(){ return !rm.matches && !raiz.classList.contains('a-parar') && !mao; }
+  function anda(){
+    pedido=false;
+    var r=tr.getBoundingClientRect(), vh=innerHeight, max=tr.scrollWidth-tr.clientWidth;
+    if(r.bottom<0 || r.top>vh){ mao=false; tr.classList.remove('tb-anda'); return; }
+    if(!pode() || max<=0){ tr.classList.remove('tb-anda'); return; }
+    var t=(vh-r.top)/(vh+r.height); t=Math.min(1,Math.max(0,(t-.15)/.55));
+    tr.classList.add('tb-anda'); tr.scrollLeft=t*max;
+  }
+  function pede(){ if(!pedido){ pedido=true; requestAnimationFrame(anda); } }
+  function assume(){ mao=true; tr.classList.remove('tb-anda'); }
+  ['pointerdown','wheel','touchstart','keydown','focusin'].forEach(function(ev){ tr.addEventListener(ev,assume,{passive:true}); });
+  [a,p].forEach(function(b){ b.addEventListener('pointerdown',assume); b.addEventListener('focus',assume); });
+  addEventListener('scroll',pede,{passive:true}); addEventListener('resize',pede); pede();
 })();
 </script>
 <script>
