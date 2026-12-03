@@ -1042,7 +1042,7 @@ html.liza-andando .passeio.esperando{opacity:0;pointer-events:none}
 .proj-selo{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border-radius:999px;background:var(--creme);color:var(--cereja);font-size:14px;line-height:22px;font-weight:700;border:2px solid var(--cereja);transition:opacity .3s}
 .proj-selo svg{width:16px;height:16px}
 .proj.tocando .proj-selo{opacity:0}
-.proj-texto h3{margin:0 0 8px;font-family:var(--font-display);font-size:clamp(28px,calc(3 * var(--vw)),40px);line-height:1.05;letter-spacing:-.01em}
+.proj-texto h3,.proj-texto h2{margin:0 0 8px;font-family:var(--font-display);font-size:clamp(28px,calc(3 * var(--vw)),40px);line-height:1.05;letter-spacing:-.01em}
 .proj-texto>p{margin:0 0 18px;max-width:46ch}
 .proj-link{color:var(--cereja);text-decoration:none}
 .proj-link::after{content:"";position:absolute;inset:0;z-index:2;border-radius:18px}
@@ -1074,6 +1074,30 @@ html.liza-andando .passeio.esperando{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.proj-tela,.proj-papeis img,.proj-poster,.proj-selo,.proj-abrir{transition:none}}
 html.a-parar .proj-tela,html.a-parar .proj-papeis img{transition:none}
 html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important;color:#000!important}
+/* Trabalhos na página inicial: uma linha em carrossel; a galeria completa fica em #todos-os-trabalhos (desde 03/12/2026) */
+.gal-lead{margin:0;max-width:60ch;color:var(--texto-suave);font-size:17px}
+.tb-carrossel{margin-top:28px}
+.tb-trilho{list-style:none;display:flex;gap:36px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:20px 16px 30px;margin:0 -16px;scrollbar-width:thin;scrollbar-color:var(--morango) transparent}
+.tb-trilho:focus-visible{outline:3px solid var(--cereja);outline-offset:4px;border-radius:12px}
+.proj--mini{flex:0 0 min(400px,82%);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px}
+.proj--mini .proj-tela{box-shadow:6px 6px 0 var(--cereja);border-radius:16px}
+.proj--mini .proj-texto h3{font-size:clamp(24px,calc(2.2 * var(--vw)),30px);margin-bottom:6px}
+.proj--mini .proj-texto>p{margin:0 0 12px;font-size:16px;line-height:1.5;color:var(--texto-suave)}
+.proj--mini .proj-link::after{border-radius:16px}
+.mini-abrir{font-weight:700;color:var(--cereja);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.proj--mini:hover .mini-abrir{text-decoration-color:var(--morango)}
+.proj--mini-seu{justify-content:center;gap:14px;padding:28px 28px 30px;background:var(--rosa);border:3px solid var(--cereja);border-radius:var(--raio-blob);box-shadow:6px 6px 0 var(--cereja);align-self:stretch;flex-basis:min(300px,82%)}
+.proj--mini-seu .proj-seu-rabisco{width:84px}
+.proj--mini-seu .proj-link::after{border-radius:var(--raio-blob)}
+.tb-rodape{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:4px}
+.tb-rodape .carrossel-ctrl{margin-top:0}
+.tb-conta{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--cereja);color:var(--creme);font-size:15px;line-height:1}
+.galeria-pagina .gal-dica{margin-top:24px}
+.galeria-pagina .galeria{margin-bottom:96px}
+html.a-contraste .proj--mini-seu{background:#fff!important}
+html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
+@media (prefers-reduced-motion:reduce){.tb-trilho{scroll-behavior:auto}}
+@media (max-width:480px){.tb-rodape{flex-direction:column;align-items:flex-start}}
 
 /* Tela de cada trabalho (#trabalho-...) */
 .tr-palco{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center;padding:24px 0 16px}
@@ -1324,92 +1348,78 @@ html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important
 <section id="trabalhos" aria-labelledby="t-trabalhos">
   <div class="wrap">
     <div class="cabeca"><h2 id="t-trabalhos">Trabalhos</h2><span class="nota">saindo do forno</span><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-torrada" viewBox="0 0 142 149" aria-hidden="true" focusable="false"><use href="img/rabiscos.svg#r-torrada"/></svg><span class="enfeitinhos v2" aria-hidden="true"><svg class="mini" viewBox="0 0 143 196" focusable="false"><use href="img/rabiscos.svg#r-brilho-a"/></svg></span></div><div class="liza-extra liza-lanche" aria-hidden="true"><img class="foto-liza" src="img/liza-foto-lambendo.webp" alt="" width="340" height="250" loading="lazy" decoding="async"><span class="nota">esperando o próximo projeto</span></div></div>
-    <p class="gal-dica"><span class="gal-dica-mouse">Passe o mouse num trabalho para ver a abertura do site. Clique para ver tudo o que foi entregue.</span><span class="gal-dica-toque">A abertura de cada site toca uma vez quando o trabalho aparece na tela. Toque para ver tudo o que foi entregue.</span></p>
-    <div class="galeria">
-      <article class="proj proj--jambo" data-video="img/abertura-jambo.mp4">
-        <div class="proj-figura">
-          <span class="proj-papeis" aria-hidden="true"><img src="img/kit-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/planilhas-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/cardapio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
-          <div class="proj-tela" aria-hidden="true">
-            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">jambo-3cc.pages.dev</span></span>
-            <span class="proj-quadro">
-              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-              <img class="proj-poster" src="img/abertura-jambo.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
-            </span>
-          </div>
+    <p class="gal-lead">Sites e materiais que eu fiz para pequenos negócios. Arraste para o lado ou use as setas; cada trabalho abre com tudo o que foi entregue.</p>
+    <div class="tb-carrossel">
+      <ul class="tb-trilho" id="tb-trilho" tabindex="0" aria-label="Trabalhos. Role para o lado para ver todos.">
+      <li class="proj proj--mini" data-video="img/abertura-jambo.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">jambo-3cc.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-jambo.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
         </div>
         <div class="proj-texto">
           <h3><a class="proj-link" href="#trabalho-jambo">JAMBO Açaí &amp; Gelato<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
           <p>Cardápio com montador de copo: o cliente escolhe tudo e o pedido chega pronto no WhatsApp.</p>
-          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site com editor</li><li>Cardápio impresso</li><li>Planilhas</li><li>Kit WhatsApp e Google</li><li>Manuais</li></ul>
-          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
-      </article>
-      <article class="proj proj--cafe" data-video="img/abertura-cafe-vagar.mp4">
-        <div class="proj-figura">
-          <span class="proj-papeis" aria-hidden="true"><img src="img/cafe-manual-p2.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/cafe-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
-          <div class="proj-tela" aria-hidden="true">
-            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">cafevagar.pages.dev</span></span>
-            <span class="proj-quadro">
-              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-              <img class="proj-poster" src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
-            </span>
-          </div>
+      </li>
+      <li class="proj proj--mini" data-video="img/abertura-cafe-vagar.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">cafevagar.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
         </div>
         <div class="proj-texto">
           <h3><a class="proj-link" href="#trabalho-cafe-vagar">Café Vagar<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
           <p>Uma cafeteria contada como um filme: ao rolar, a xícara vira relógio e o tempo passa.</p>
-          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site cinematográfico</li><li>Manual do site</li></ul>
-          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
-      </article>
-      <article class="proj proj--fio" data-video="img/abertura-fio.mp4">
-        <div class="proj-figura">
-          <span class="proj-papeis" aria-hidden="true"><img src="img/fio-relatorio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/fio-manual-p2.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/fio-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
-          <div class="proj-tela" aria-hidden="true">
-            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">fio-d5h.pages.dev</span></span>
-            <span class="proj-quadro">
-              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-              <img class="proj-poster" src="img/abertura-fio.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
-            </span>
-          </div>
+      </li>
+      <li class="proj proj--mini" data-video="img/abertura-fio.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">fio-d5h.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-fio.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
         </div>
         <div class="proj-texto">
           <h3><a class="proj-link" href="#trabalho-fio">fio · estúdio de sobrancelhas<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
           <p>Um estúdio que mede antes de desenhar: ao rolar, os três pontos da sobrancelha aparecem e a foto vira um quadro em arco.</p>
-          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site de uma página</li><li>Manual do site</li><li>Relatório de acessibilidade</li></ul>
-          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
-      </article>
-      <article class="proj proj--bg" data-video="img/abertura-black-garage.mp4">
-        <div class="proj-figura">
-          <span class="proj-papeis" aria-hidden="true"><img src="img/bg-relatorio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/bg-manual-p2.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/bg-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
-          <div class="proj-tela" aria-hidden="true">
-            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">black-garage.pages.dev</span></span>
-            <span class="proj-quadro">
-              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-              <img class="proj-poster" src="img/abertura-black-garage.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
-            </span>
-          </div>
+      </li>
+      <li class="proj proj--mini" data-video="img/abertura-black-garage.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">black-garage.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-black-garage.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
         </div>
         <div class="proj-texto">
           <h3><a class="proj-link" href="#trabalho-black-garage">Black Garage · estética automotiva<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
           <p>Um site cinematográfico: ao rolar, o carro gira, abre o capô e as portas, e cada parte mostra o serviço que cuida dela.</p>
-          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site cinematográfico</li><li>Manual do site</li><li>Relatório de acessibilidade</li></ul>
-          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
-      </article>
-      <article class="proj proj--seu">
+      </li>
+      <li class="proj proj--mini proj--mini-seu">
         <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos.svg#r-estrela-cadente"/></svg></span>
         <div class="proj-texto">
-          <h3><a class="proj-link" href="#pedir-proposta">Pode ser o seu</a></h3>
+          <h3><a class="proj-link" href="#pedir-proposta">O próximo pode ser o seu</a></h3>
           <p>Me conta do seu negócio e eu mando uma proposta por escrito.</p>
-          <span class="proj-abrir" aria-hidden="true">Pedir proposta</span>
+          <span class="mini-abrir" aria-hidden="true">Pedir proposta</span>
         </div>
-      </article>
+      </li>
+      </ul>
+      <div class="tb-rodape">
+        <div class="carrossel-ctrl"><button type="button" class="tb-ant" aria-controls="tb-trilho"><span class="sr-only">Trabalho anterior</span><span aria-hidden="true">←</span></button><button type="button" class="tb-prox" aria-controls="tb-trilho"><span class="sr-only">Próximo trabalho</span><span aria-hidden="true">→</span></button></div>
+        <a class="btn btn-secundario tb-todos" href="#todos-os-trabalhos">Ver todos os trabalhos <span class="tb-conta">4</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1675,9 +1685,102 @@ html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important
     <div class="sp-botoes"><a class="btn" href="#pedir-proposta">Pedir proposta</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20no%20seu%20site%20e%20quero%20saber%20mais%20sobre%3A%20Manuten%C3%A7%C3%A3o%20mensal." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-secundario" href="mailto:leticiabeasouza@gmail.com?subject=Or%C3%A7amento%3A%20Manuten%C3%A7%C3%A3o%20mensal">Mandar e-mail</a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
+<article class="servico-pagina sp galeria-pagina" id="todos-os-trabalhos" aria-labelledby="todos-os-trabalhos-t" tabindex="-1">
+  <div class="wrap">
+    <a class="sp-voltar" href="#trabalhos">← Voltar para o início</a>
+    <header class="sp-hero"><svg class="sp-rabisco" viewBox="0 0 79 99" aria-hidden="true" focusable="false"><use href="img/rabiscos.svg#r-espiral"/></svg><p class="sp-rotulo">galeria</p><h1 id="todos-os-trabalhos-t">Todos os trabalhos</h1><p class="sp-intro">Cada trabalho mostra o site e os materiais que foram entregues junto: manuais, cardápio, planilhas e relatórios de acessibilidade.</p></header>
+    <p class="gal-dica"><span class="gal-dica-mouse">Passe o mouse num trabalho para ver a abertura do site. Clique para ver tudo o que foi entregue.</span><span class="gal-dica-toque">A abertura de cada site toca uma vez quando o trabalho aparece na tela. Toque para ver tudo o que foi entregue.</span></p>
+    <div class="galeria">
+      <article class="proj proj--jambo" data-video="img/abertura-jambo.mp4">
+        <div class="proj-figura">
+          <span class="proj-papeis" aria-hidden="true"><img src="img/kit-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/planilhas-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/cardapio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <div class="proj-tela" aria-hidden="true">
+            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">jambo-3cc.pages.dev</span></span>
+            <span class="proj-quadro">
+              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+              <img class="proj-poster" src="img/abertura-jambo.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
+            </span>
+          </div>
+        </div>
+        <div class="proj-texto">
+          <h2><a class="proj-link" href="#trabalho-jambo">JAMBO Açaí &amp; Gelato<span class="sr-only">: ver o projeto e os materiais</span></a></h2>
+          <p>Cardápio com montador de copo: o cliente escolhe tudo e o pedido chega pronto no WhatsApp.</p>
+          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site com editor</li><li>Cardápio impresso</li><li>Planilhas</li><li>Kit WhatsApp e Google</li><li>Manuais</li></ul>
+          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </article>
+      <article class="proj proj--cafe" data-video="img/abertura-cafe-vagar.mp4">
+        <div class="proj-figura">
+          <span class="proj-papeis" aria-hidden="true"><img src="img/cafe-manual-p2.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/cafe-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <div class="proj-tela" aria-hidden="true">
+            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">cafevagar.pages.dev</span></span>
+            <span class="proj-quadro">
+              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+              <img class="proj-poster" src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
+            </span>
+          </div>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-cafe-vagar">Café Vagar<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Uma cafeteria contada como um filme: ao rolar, a xícara vira relógio e o tempo passa.</p>
+          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site cinematográfico</li><li>Manual do site</li></ul>
+          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </article>
+      <article class="proj proj--fio" data-video="img/abertura-fio.mp4">
+        <div class="proj-figura">
+          <span class="proj-papeis" aria-hidden="true"><img src="img/fio-relatorio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/fio-manual-p2.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/fio-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <div class="proj-tela" aria-hidden="true">
+            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">fio-d5h.pages.dev</span></span>
+            <span class="proj-quadro">
+              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+              <img class="proj-poster" src="img/abertura-fio.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
+            </span>
+          </div>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-fio">fio · estúdio de sobrancelhas<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Um estúdio que mede antes de desenhar: ao rolar, os três pontos da sobrancelha aparecem e a foto vira um quadro em arco.</p>
+          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site de uma página</li><li>Manual do site</li><li>Relatório de acessibilidade</li></ul>
+          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </article>
+      <article class="proj proj--bg" data-video="img/abertura-black-garage.mp4">
+        <div class="proj-figura">
+          <span class="proj-papeis" aria-hidden="true"><img src="img/bg-relatorio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/bg-manual-p2.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/bg-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <div class="proj-tela" aria-hidden="true">
+            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">black-garage.pages.dev</span></span>
+            <span class="proj-quadro">
+              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+              <img class="proj-poster" src="img/abertura-black-garage.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
+            </span>
+          </div>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-black-garage">Black Garage · estética automotiva<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Um site cinematográfico: ao rolar, o carro gira, abre o capô e as portas, e cada parte mostra o serviço que cuida dela.</p>
+          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site cinematográfico</li><li>Manual do site</li><li>Relatório de acessibilidade</li></ul>
+          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </article>
+      <article class="proj proj--seu">
+        <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos.svg#r-estrela-cadente"/></svg></span>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#pedir-proposta">Pode ser o seu</a></h3>
+          <p>Me conta do seu negócio e eu mando uma proposta por escrito.</p>
+          <span class="proj-abrir" aria-hidden="true">Pedir proposta</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</article>
 <article class="servico-pagina sp cor-rosa trabalho-pagina" id="trabalho-jambo" aria-labelledby="trabalho-jambo-t" tabindex="-1">
   <div class="wrap">
-    <a class="sp-voltar" href="#trabalhos">← Voltar para os trabalhos</a>
+    <a class="sp-voltar" href="#todos-os-trabalhos">← Voltar para os trabalhos</a>
     <header class="sp-hero"><svg class="sp-rabisco" viewBox="0 0 79 99" aria-hidden="true" focusable="false"><use href="img/rabiscos.svg#r-espiral"/></svg><p class="sp-rotulo">trabalho</p><h1 id="trabalho-jambo-t">JAMBO Açaí &amp; Gelato</h1><p class="sp-intro">Uma loja de açaí com cardápio que monta o copo: o cliente escolhe base, tamanho e toppings, e o pedido chega pronto no WhatsApp da loja.</p><p class="sp-para"><strong>Marca fictícia.</strong> Criei o JAMBO para mostrar todos os meus serviços num negócio só, do site às planilhas. Preços, endereço e telefone da loja são de exemplo; o trabalho é de verdade.</p></header>
     <div class="tr-palco">
       <figure class="tr-figura">
@@ -1740,7 +1843,7 @@ html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important
 
 <article class="servico-pagina sp cor-azul trabalho-pagina" id="trabalho-cafe-vagar" aria-labelledby="trabalho-cafe-vagar-t" tabindex="-1">
   <div class="wrap">
-    <a class="sp-voltar" href="#trabalhos">← Voltar para os trabalhos</a>
+    <a class="sp-voltar" href="#todos-os-trabalhos">← Voltar para os trabalhos</a>
     <header class="sp-hero"><svg class="sp-rabisco" viewBox="0 0 79 99" aria-hidden="true" focusable="false"><use href="img/rabiscos.svg#r-espiral"/></svg><p class="sp-rotulo">trabalho</p><h1 id="trabalho-cafe-vagar-t">Café Vagar</h1><p class="sp-intro">Uma cafeteria de bairro contada como um filme curto: ao rolar, a xícara vira relógio, os números caem e fica só o café.</p><p class="sp-para"><strong>Marca fictícia.</strong> As fotos e o vídeo foram gerados com inteligência artificial; o relógio é desenho feito em código, por cima da foto, para ficar nítido em qualquer tela.</p></header>
     <div class="tr-palco">
       <figure class="tr-figura">
@@ -1785,7 +1888,7 @@ html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important
 
 <article class="servico-pagina sp cor-rosa trabalho-pagina" id="trabalho-fio" aria-labelledby="trabalho-fio-t" tabindex="-1">
   <div class="wrap">
-    <a class="sp-voltar" href="#trabalhos">← Voltar para os trabalhos</a>
+    <a class="sp-voltar" href="#todos-os-trabalhos">← Voltar para os trabalhos</a>
     <header class="sp-hero"><svg class="sp-rabisco" viewBox="0 0 79 99" aria-hidden="true" focusable="false"><use href="img/rabiscos.svg#r-espiral"/></svg><p class="sp-rotulo">trabalho</p><h1 id="trabalho-fio-t">fio · estúdio de sobrancelhas</h1><p class="sp-intro">Um site de uma página para um estúdio que mede o rosto antes de tirar qualquer fio: a abertura desenha as linhas-guia e os três pontos da sobrancelha, e os serviços mostram tempo e preço lado a lado.</p><p class="sp-para"><strong>Marca fictícia.</strong> A Joana, o endereço, os horários e os preços são inventados, e as imagens foram geradas com inteligência artificial. O trabalho é de verdade.</p></header>
     <div class="tr-palco">
       <figure class="tr-figura">
@@ -1836,7 +1939,7 @@ html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important
 
 <article class="servico-pagina sp cor-azul trabalho-pagina" id="trabalho-black-garage" aria-labelledby="trabalho-black-garage-t" tabindex="-1">
   <div class="wrap">
-    <a class="sp-voltar" href="#trabalhos">← Voltar para os trabalhos</a>
+    <a class="sp-voltar" href="#todos-os-trabalhos">← Voltar para os trabalhos</a>
     <header class="sp-hero"><svg class="sp-rabisco" viewBox="0 0 79 99" aria-hidden="true" focusable="false"><use href="img/rabiscos.svg#r-espiral"/></svg><p class="sp-rotulo">trabalho</p><h1 id="trabalho-black-garage-t">Black Garage · estética automotiva</h1><p class="sp-intro">Um site cinematográfico de uma página para um estúdio de estética automotiva: a rolagem conduz um vídeo em que o carro gira e se abre, e seis etiquetas ligam cada parte ao serviço, com tempo e preço logo abaixo.</p><p class="sp-para"><strong>Marca fictícia.</strong> O endereço, os horários e os preços são inventados, e as imagens e o vídeo foram gerados com inteligência artificial e retocados para apagar marcas de carro. O trabalho é de verdade.</p></header>
     <div class="tr-palco">
       <figure class="tr-figura">
@@ -2356,6 +2459,19 @@ html.a-contraste .proj-url,html.a-contraste .proj-selo{background:#fff!important
   var a=document.querySelector('.sv-ant'), p=document.querySelector('.sv-prox');
   var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function passo(){ var c=tr.querySelector('.serv'); return c ? c.getBoundingClientRect().width+28 : 300; }
+  function estado(){ a.disabled = tr.scrollLeft<4; p.disabled = tr.scrollLeft+tr.clientWidth >= tr.scrollWidth-4; }
+  a.addEventListener('click',function(){ tr.scrollBy({left:-passo(),behavior:reduz?'auto':'smooth'}); });
+  p.addEventListener('click',function(){ tr.scrollBy({left:passo(),behavior:reduz?'auto':'smooth'}); });
+  tr.addEventListener('scroll',estado,{passive:true}); addEventListener('resize',estado); estado();
+})();
+</script>
+<script>
+/* Trabalhos na página inicial: setas do carrossel */
+(function(){
+  var tr=document.getElementById('tb-trilho'); if(!tr) return;
+  var a=document.querySelector('.tb-ant'), p=document.querySelector('.tb-prox');
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function passo(){ var c=tr.querySelector('.proj--mini'); return c ? c.getBoundingClientRect().width+36 : 400; }
   function estado(){ a.disabled = tr.scrollLeft<4; p.disabled = tr.scrollLeft+tr.clientWidth >= tr.scrollWidth-4; }
   a.addEventListener('click',function(){ tr.scrollBy({left:-passo(),behavior:reduz?'auto':'smooth'}); });
   p.addEventListener('click',function(){ tr.scrollBy({left:passo(),behavior:reduz?'auto':'smooth'}); });
