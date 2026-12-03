@@ -105,7 +105,7 @@ Não precisa instalar nada além disso: o site não tem dependências.
 | Trabalhos da galeria | `index.html`, seção `#trabalhos`: copie um `<article class="proj">` (vídeo em `data-video`, prévia `img/abertura-<nome>.webp` e `.mp4`, 960 × 600) e crie a tela do projeto copiando um `<article id="trabalho-...">`. PDFs em `docs/` |
 | Perguntas da Liza | `index.html`, lista de perguntas no script das dúvidas (palavras-chave e resposta) |
 | WhatsApp e e-mail | `index.html` (procure `wa.me/` e `mailto:`) e a ficha do Google (`application/ld+json`) |
-| Desenhos | `img/rabiscos.svg` (cada desenho é um símbolo `r-<nome>`) |
+| Desenhos | `img/rabiscos-AAAA-MM-DD.svg` (cada desenho é um símbolo `r-<nome>`; ao mudar o arquivo, troque a data no nome e nos links do `index.html`, porque o navegador guarda as imagens por 30 dias) |
 | Card de compartilhamento | `img/compartilhar.jpg` (1200 × 630) e as tags `og:` e `twitter:` no `<head>` do `index.html` |
 | Ícones | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` e `site.webmanifest` (gerados a partir do logo "</>") |
 | Endereço do site | `index.html` (`canonical`, `og:url`, `og:image` e `application/ld+json`), `sitemap.xml` e `robots.txt` |
@@ -116,7 +116,7 @@ Não precisa instalar nada além disso: o site não tem dependências.
 ```
 index.html     a página inteira: HTML, CSS e JavaScript
 404.html       página de "não encontrado", com a Liza
-img/           fotos, recortes, desenhos (rabiscos.svg), fotos dos trabalhos e card de compartilhamento
+img/           fotos, recortes, desenhos (rabiscos-AAAA-MM-DD.svg), fotos dos trabalhos e card de compartilhamento
 docs/          imagens deste README (vitrine e prints)
 favicon.svg    ícone da aba (e favicon.ico para navegadores antigos)
 apple-touch-icon.png, icon-*.png   ícones da tela inicial (iPhone e Android)
