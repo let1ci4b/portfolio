@@ -645,6 +645,7 @@ html.js .passo-painel.anima{animation:passo-entra .35s ease}
 html.liza-andando .trilha-liza{display:block}
 .passeio{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:80px;background:none;border:0;padding:0;cursor:pointer;display:none!important;z-index:45}
 html.liza-andando .passeio{display:block!important}
+.passeio.presa{position:fixed!important}
 html.liza-andando .ajuda-fixa{display:none}
 .ajuda-fixa{position:fixed;left:14px;bottom:18px;z-index:46;display:flex;align-items:center;gap:6px;background:var(--creme);color:var(--cereja);border:3px solid var(--cereja);border-radius:var(--raio-pilula);padding:4px 14px 4px 4px;font:700 15px var(--font-sans);box-shadow:var(--sombra-adesivo);cursor:pointer}
 .ajuda-fixa img{width:40px;height:40px;object-fit:cover;object-position:50% 30%;border-radius:50%}
@@ -2291,7 +2292,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     var cam=document.getElementById('trilha-caminho');
     var grande=matchMedia('(min-width:1280px)');
     var amostras=[], paradas=[], total=0, atual=0, alvo=0, andou=0, ativo=false, raf=null, ultX=null, ns='http://www.w3.org/2000/svg', pontos=null, listaP=[], mostrados=0;
-    var cao=document.getElementById('cao-hero'), escala=1, emPin=false, perto=false;
+    var cao=document.getElementById('cao-hero'), escala=1, emPin=false, perto=false, yPin=0, presa=false;
     function monta(){
       ativo = grande.matches && !reduz && !document.documentElement.classList.contains('a-parar');
       document.documentElement.classList.toggle('liza-andando', ativo);
@@ -2343,7 +2344,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         // ponto dos pés da Liza: ao lado do meio dos cartões, na posição em que a seção fica travada
         var rt=tp.tr.getBoundingClientRect(), rw=tp.wrap.getBoundingClientRect();
         var yCar=tp.fixo+(rt.top-rw.top)+rt.height*0.62;
-        alvo=compExato(scrollY+yCar);
+        alvo=compExato(scrollY+yCar); yPin=yCar;
         if(scrollY>=tp.inicio-1){ emPin=true; atual=alvo; } else { emPin=false; perto=true; }
         return;
       }
@@ -2367,8 +2368,18 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       atual+=Math.sign(dif)*Math.min(Math.abs(dif),Math.max(3,Math.abs(dif)*(perto?0.4:0.08)));
       pas.classList.add('andando'); desenha(); raf=requestAnimationFrame(passo);
     }
-    function rolou(){ if(!ativo) return; calcAlvo(); if(emPin){ if(raf){ cancelAnimationFrame(raf); raf=null; } pas.classList.remove('andando'); desenha(); return; } if(!raf) raf=requestAnimationFrame(passo); }
-    var t; function remonta(){ clearTimeout(t); t=setTimeout(monta,200); }
+    /* 03/12: com a tela travada, a Liza fica presa à tela (position fixed): ela não precisa se mexer a cada rolagem e não treme */
+    function prende(){
+      var p=cam.getPointAtLength(Math.max(0,Math.min(total,atual))), w=pas.offsetWidth, h=pas.offsetHeight;
+      pas.classList.add('presa'); presa=true;
+      pas.style.transform='translate('+(p.x-w/2)+'px,'+(yPin-h+10)+'px)';
+      if(atual>andou){ andou=atual; revela(); }
+    }
+    function solta(){ if(presa){ presa=false; pas.classList.remove('presa'); desenha(); } }
+    function rolou(){ if(!ativo) return; calcAlvo();
+      if(emPin){ if(raf){ cancelAnimationFrame(raf); raf=null; } pas.classList.remove('andando'); if(!presa) prende(); else if(atual>andou){ andou=atual; revela(); } return; }
+      solta(); if(!raf) raf=requestAnimationFrame(passo); }
+    var t; function remonta(){ clearTimeout(t); t=setTimeout(function(){ solta(); monta(); rolou(); },200); }
     addEventListener('scroll',rolou,{passive:true}); addEventListener('resize',remonta); addEventListener('load',remonta);
     if(grande.addEventListener) grande.addEventListener('change',remonta);
     document.addEventListener('liza:remonta',remonta);
