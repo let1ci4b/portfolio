@@ -2291,7 +2291,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     var cam=document.getElementById('trilha-caminho');
     var grande=matchMedia('(min-width:1280px)');
     var amostras=[], paradas=[], total=0, atual=0, alvo=0, andou=0, ativo=false, raf=null, ultX=null, ns='http://www.w3.org/2000/svg', pontos=null, listaP=[], mostrados=0;
-    var cao=document.getElementById('cao-hero'), escala=1;
+    var cao=document.getElementById('cao-hero'), escala=1, emPin=false, perto=false;
     function monta(){
       ativo = grande.matches && !reduz && !document.documentElement.classList.contains('a-parar');
       document.documentElement.classList.toggle('liza-andando', ativo);
@@ -2324,6 +2324,9 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     }
     function revela(){ while(mostrados<listaP.length && listaP[mostrados].l<=andou){ listaP[mostrados].el.setAttribute('visibility','visible'); mostrados++; } }
     function compAltura(y){ var lo=0,hi=amostras.length-1; while(lo<hi){ var m=(lo+hi)>>1; if(amostras[m].y<y) lo=m+1; else hi=m; } return amostras[lo]; }
+    function compExato(y){ var lo=0,hi=amostras.length-1; while(lo<hi){ var m=(lo+hi)>>1; if(amostras[m].y<y) lo=m+1; else hi=m; }
+      var c=amostras[lo], a=amostras[Math.max(0,lo-1)]; if(!c) return 0; if(c===a || c.y===a.y) return c.l;
+      return a.l+(y-a.y)/(c.y-a.y)*(c.l-a.l); }
     function encolhe(){
       var pr=Math.max(0,Math.min(1,scrollY/380));
       cao.style.scale = ativo ? String(1-(1-escala)*pr) : '';
@@ -2334,6 +2337,17 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     }
     function calcAlvo(){
       if(!amostras.length) return;
+      // 03/12: com a tela travada nos trabalhos, a Liza fica parada ao lado do carrossel
+      var tp=window.tbPin;
+      if(tp && scrollY>=tp.inicio-500 && scrollY<=tp.inicio+tp.max+1){
+        // ponto dos pés da Liza: ao lado do meio dos cartões, na posição em que a seção fica travada
+        var rt=tp.tr.getBoundingClientRect(), rw=tp.wrap.getBoundingClientRect();
+        var yCar=tp.fixo+(rt.top-rw.top)+rt.height*0.62;
+        alvo=compExato(scrollY+yCar);
+        if(scrollY>=tp.inicio-1){ emPin=true; atual=alvo; } else { emPin=false; perto=true; }
+        return;
+      }
+      emPin=false; perto=false;
       if(!encolhe()){ alvo=0; return; }
       var y=scrollY+innerHeight*0.5;
       for(var k=0;k<paradas.length;k++){ if(Math.abs(y-paradas[k])<170){ y=paradas[k]; break; } }
@@ -2350,10 +2364,10 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     function passo(){
       var dif=alvo-atual;
       if(Math.abs(dif)<1){ atual=alvo; pas.classList.remove('andando'); desenha(); raf=null; return; }
-      atual+=Math.sign(dif)*Math.min(Math.abs(dif),Math.max(3,Math.abs(dif)*0.08));
+      atual+=Math.sign(dif)*Math.min(Math.abs(dif),Math.max(3,Math.abs(dif)*(perto?0.4:0.08)));
       pas.classList.add('andando'); desenha(); raf=requestAnimationFrame(passo);
     }
-    function rolou(){ if(!ativo) return; calcAlvo(); if(!raf) raf=requestAnimationFrame(passo); }
+    function rolou(){ if(!ativo) return; calcAlvo(); if(emPin){ if(raf){ cancelAnimationFrame(raf); raf=null; } pas.classList.remove('andando'); desenha(); return; } if(!raf) raf=requestAnimationFrame(passo); }
     var t; function remonta(){ clearTimeout(t); t=setTimeout(monta,200); }
     addEventListener('scroll',rolou,{passive:true}); addEventListener('resize',remonta); addEventListener('load',remonta);
     if(grande.addEventListener) grande.addEventListener('change',remonta);
@@ -2521,7 +2535,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
   var sec=document.getElementById('trabalhos'), wrap=sec.querySelector(':scope > .wrap'), topo=document.querySelector('header.topo');
   var raiz=document.documentElement, rm=matchMedia('(prefers-reduced-motion: reduce)');
   var preso=false, max=0, inicio=0, meu=false, pedido=false;
-  function solta(){ preso=false; sec.classList.remove('tb-pin','tb-compacto','tb-enxuto'); sec.style.removeProperty('--tb-w'); sec.style.height=''; tr.classList.remove('tb-anda'); }
+  function solta(){ preso=false; window.tbPin=null; sec.classList.remove('tb-pin','tb-compacto','tb-enxuto'); sec.style.removeProperty('--tb-w'); sec.style.height=''; tr.classList.remove('tb-anda'); }
   function medir(){
     solta();
     if(rm.matches || raiz.classList.contains('a-parar')) return;
@@ -2541,7 +2555,8 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     sec.style.height=(sec.getBoundingClientRect().height+max)+'px';
     sec.classList.add('tb-pin'); tr.classList.add('tb-anda');
     inicio=sec.getBoundingClientRect().top+scrollY+padTop-fixo;
-    preso=true; anda();
+    preso=true; window.tbPin={inicio:inicio,max:max,fixo:fixo,tr:tr,wrap:wrap}; anda();
+    document.dispatchEvent(new Event('liza:remonta'));
   }
   function anda(){
     pedido=false; if(!preso) return;
@@ -2558,7 +2573,8 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
   addEventListener('scroll',pede,{passive:true});
   var t; addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(medir,150); });
   if(rm.addEventListener) rm.addEventListener('change',medir);
-  new MutationObserver(medir).observe(raiz,{attributes:true,attributeFilter:['class']});
+  var ultParar=raiz.classList.contains('a-parar');
+  new MutationObserver(function(){ var p=raiz.classList.contains('a-parar'); if(p!==ultParar){ ultParar=p; medir(); } }).observe(raiz,{attributes:true,attributeFilter:['class']});
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
   addEventListener('load',medir); medir();
 })();
