@@ -71,6 +71,21 @@ h3{font-size:26px;line-height:32px}
 /* topo */
 header.topo{position:sticky;top:0;z-index:50;background:rgba(255,246,238,.92);backdrop-filter:blur(6px);border-bottom:2px dashed rgba(107,30,46,.25)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:var(--espaco-4)}
+/* 03/12: botão principal sempre visível no topo (seção 12 do padrão) */
+.topo .marca{margin-right:auto}
+.topo-cta{min-height:44px;padding:8px 18px;font-size:16px;box-shadow:3px 3px 0 var(--cereja)}
+.topo-cta .cta-curto{display:none}
+@media (max-width:520px){
+  .topo .wrap{gap:8px}
+  .topo-cta{padding:8px 14px;font-size:15px}
+  .topo-cta .cta-longo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .topo-cta .cta-curto{display:inline}
+  .topo .menu-abrir{width:46px;height:46px;padding:0;justify-content:center}
+  .menu-abrir .menu-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:374px){.topo .marca{font-size:17px;gap:5px}.topo .marca .logo-codigo{width:26px}}
+@media (min-width:901px) and (max-width:1180px){.topo .wrap{gap:10px}.topo .menu-lista a{font-size:16px;padding-left:7px;padding-right:7px}.topo-cta{padding:8px 14px}}
+@media (min-width:901px) and (max-width:990px){.topo .menu-lista a{font-size:15px;padding-left:5px;padding-right:5px}.topo .marca{font-size:20px}}
 .marca{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--cereja);text-decoration:none;display:flex;align-items:center;gap:8px}
 .marca .doodle{width:34px}
 .marca .logo-codigo{width:40px;height:auto;color:var(--bordo);overflow:visible}
@@ -1139,17 +1154,18 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="#inicio"><svg class="logo-codigo" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#lapis-fita)"><path d="M17 9.5 4.5 22.4 17.6 34.8"/><path d="M47 9 59.4 22 46.4 35.2"/><path d="M36.8 4.2 27.4 40"/></g><circle cx="58" cy="6" r="2.6" fill="var(--morango)"/><circle cx="52.5" cy="3.2" r="1.6" fill="var(--morango)"/></svg>Letícia Beatriz</a>
-    <button class="menu-abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="menu-icone" aria-hidden="true"></span>Menu</button>
+    <button class="menu-abrir" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="menu-icone" aria-hidden="true"></span><span class="menu-texto">Menu</span></button>
     <nav aria-label="Principal" id="menu-principal" class="menu">
       <ul class="menu-lista">
+        <li><a href="#trabalhos">Trabalhos</a></li>
         <li class="tem-sub"><a href="#servicos">Serviços</a><button class="sub-abrir" type="button" aria-expanded="false" aria-controls="sub-servicos"><span class="sr-only">Mostrar a lista de serviços</span><span aria-hidden="true">▾</span></button>
           <ul class="submenu" id="sub-servicos"><li><a href="#servico-site-institucional">Site para o seu negócio</a></li><li><a href="#servico-cardapio-whatsapp">Cardápio com pedido pelo WhatsApp</a></li><li><a href="#servico-presenca-digital">WhatsApp Business e Google</a></li><li><a href="#servico-materiais">Materiais digitais e impressos</a></li><li><a href="#servico-planilhas">Planilhas de controle</a></li><li><a href="#servico-manutencao">Manutenção mensal</a></li><li><a href="#outro-pedido">Orçamento personalizado</a></li></ul></li>
         <li><a href="#beneficios">Por que ter um site</a></li>
-        <li><a href="#trabalhos">Trabalhos</a></li>
         <li><a href="#sobre">Sobre mim</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
+    <a class="btn btn-principal topo-cta" href="#pedir-proposta"><span class="cta-longo">Pedir proposta</span><span class="cta-curto" aria-hidden="true">Proposta</span></a>
   </div>
 </header>
 
@@ -1183,46 +1199,82 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
   </div>
 </section>
 
-
-<section class="beneficios" id="beneficios" aria-labelledby="t-benef"><div class="ponte fita-1" aria-hidden="true"><svg viewBox="0 0 600 170" focusable="false"><use href="#fita"/></svg></div>
+<section id="trabalhos" aria-labelledby="t-trabalhos">
   <div class="wrap">
-    <div class="benef-topo">
-      <div>
-        <div class="cabeca"><h2 id="t-benef">Estar na internet não é gasto. É investimento.</h2><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-celular" viewBox="0 0 94 160" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-celular"/></svg><span class="enfeitinhos " aria-hidden="true"><svg class="mini" viewBox="0 0 129 200" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-seta-cima"/></svg></span></div></div>
-        <p class="lead-sec">Seu cliente já está procurando você no celular. A pergunta é: ele encontra o seu negócio ou o do concorrente?</p>
-        <ul class="vantagens">
-          <li><strong>Aparece no Google e no Maps</strong> quando alguém procura o que você faz.</li>
-          <li><strong>Passa confiança</strong> antes mesmo do primeiro contato.</li>
-          <li><strong>Leva direto pro seu WhatsApp</strong> com um toque.</li>
-          <li><strong>Trabalha 24 horas</strong>, inclusive quando você está fechado.</li>
-          <li><strong>Atende todo mundo</strong>, inclusive clientes com deficiência e idosos.</li>
-          <li><strong>É seu de verdade</strong>: você paga o site uma vez, sem mensalidade. O domínio (o endereço do site) e o perfil no Google ficam no seu nome; a hospedagem e o código ficam comigo, sem custo, e passam para contas suas quando você pedir. Só o domínio tem custo anual, cerca de R$ 40.</li>
-        </ul>
+    <div class="cabeca"><h2 id="t-trabalhos">Trabalhos</h2><span class="nota">saindo do forno</span><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-torrada" viewBox="0 0 142 149" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-torrada"/></svg><span class="enfeitinhos v2" aria-hidden="true"><svg class="mini" viewBox="0 0 143 196" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-brilho-a"/></svg></span></div><div class="liza-extra liza-lanche" aria-hidden="true"><img class="foto-liza" src="img/liza-foto-lambendo.webp" alt="" width="340" height="250" loading="lazy" decoding="async"><span class="nota">esperando o próximo projeto</span></div></div>
+    <p class="gal-lead">Sites e materiais que eu fiz para pequenos negócios. Arraste para o lado ou use as setas; cada trabalho abre com tudo o que foi entregue.</p>
+    <div class="tb-carrossel">
+      <ul class="tb-trilho" id="tb-trilho" tabindex="0" aria-label="Trabalhos. Role para o lado para ver todos.">
+      <li class="proj proj--mini" data-video="img/abertura-jambo.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">jambo-3cc.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-jambo.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-jambo">JAMBO Açaí &amp; Gelato<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Cardápio com montador de copo: o cliente escolhe tudo e o pedido chega pronto no WhatsApp.</p>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </li>
+      <li class="proj proj--mini" data-video="img/abertura-cafe-vagar.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">cafevagar.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-cafe-vagar">Café Vagar<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Uma cafeteria contada como um filme: ao rolar, a xícara vira relógio e o tempo passa.</p>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </li>
+      <li class="proj proj--mini" data-video="img/abertura-fio.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">fio-d5h.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-fio.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-fio">fio · estúdio de sobrancelhas<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Um estúdio que mede antes de desenhar: ao rolar, os três pontos da sobrancelha aparecem e a foto vira um quadro em arco.</p>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </li>
+      <li class="proj proj--mini" data-video="img/abertura-black-garage.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">black-garage.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-black-garage.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-black-garage">Black Garage · estética automotiva<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Um site cinematográfico: ao rolar, o carro gira, abre o capô e as portas, e cada parte mostra o serviço que cuida dela.</p>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </li>
+      <li class="proj proj--mini proj--mini-seu">
+        <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela-cadente"/></svg></span>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#pedir-proposta">O próximo pode ser o seu</a></h3>
+          <p>Me conta do seu negócio e eu mando uma proposta por escrito.</p>
+          <span class="mini-abrir" aria-hidden="true">Pedir proposta</span>
+        </div>
+      </li>
+      </ul>
+      <div class="tb-rodape">
+        <div class="carrossel-ctrl"><button type="button" class="tb-ant" aria-controls="tb-trilho"><span class="sr-only">Trabalho anterior</span><span aria-hidden="true">←</span></button><button type="button" class="tb-prox" aria-controls="tb-trilho"><span class="sr-only">Próximo trabalho</span><span aria-hidden="true">→</span></button></div>
+        <a class="btn btn-secundario tb-todos" href="#todos-os-trabalhos">Ver todos os trabalhos <span class="tb-conta">4</span></a>
       </div>
-      <div class="apresenta"><div class="desenhar cadeira-mesa" aria-hidden="true"><svg viewBox="-30 0 150 115" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><defs><filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale=".35"/></filter></defs><g filter="url(#lapis)">
-<path d="M46 57 C46.6 46 47.2 36 48 26.5 M78 56 C78.6 45 79.3 35 80 25"/>
-<path d="M47.6 27 C54 22.6 72 21.4 80.2 25.4 M47.3 32.6 C54 28.4 72 27.2 79.8 31"/>
-<path d="M63.6 23.6 C63.4 35 63.3 46 63.2 56"/>
-<path d="M32 64 L64.5 62.8 L78.3 55.8 L45.8 57 Z"/>
-<path d="M35.5 62.3 L68 61 M39 60.6 L71.4 59.3 M42.4 58.8 L74.8 57.6" stroke-width=".7"/>
-<path d="M32.2 64.6 C31.6 77 31 89 30.2 101.4 M64.6 63.4 C65.1 76 65.6 89 66.2 101.4 M46.2 57.6 C46.9 70 47.6 83 48.3 95.6 M78.4 56.4 C79.2 69 80 82 80.8 95.6"/>
-<path d="M30.9 86 L65.7 85.6 L80.2 80.6 L47.6 81 Z" stroke-width=".75"/>
-<ellipse cx="6" cy="54" rx="14" ry="3.6"/>
-<path d="M-8 54.2 C-7.8 55.8 -1.6 57.4 6 57.4 C13.6 57.4 19.8 55.8 20 54.2" stroke-width=".75"/>
-<path d="M4.4 57.4 C4.2 70 3.8 84 2.8 96.4 C1.8 99.2 -1.8 100.8 -5.2 101.2 M7.6 57.4 C7.8 70 8.2 84 9.2 96.4 C10.2 99.2 13.8 100.8 17.2 101.2"/>
-<path d="M2.6 98 C4.2 99.2 7.8 99.2 9.4 98" stroke-width=".7"/>
-</g><svg class="vasinho" x="-2.0" y="39.13" width="16" height="15.67" viewBox="0 0 196 192"><use href="img/rabiscos-2026-12-03.svg#r-vaso" fill="currentColor" stroke="none"/></svg></svg></div><img class="recorte" loading="lazy" decoding="async" src="img/eu-bracos-recorte.webp" srcset="img/eu-bracos-recorte-680.webp 680w, img/eu-bracos-recorte.webp 980w" sizes="(max-width: 768px) 340px, 430px" alt="Letícia sentada numa cadeirinha, ao lado de uma mesinha com um vaso de flores, sorrindo com os braços abertos como quem apresenta algo." width="980" height="1000"><p class="nota-numeros" aria-hidden="true"><span class="nota">olha esses números!</span><span class="desenhar seta-baixo"><svg class="doodle rabisco r-seta" viewBox="0 0 102 121" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-seta"/></svg></span></p></div>
     </div>
-    <ul class="numeros">
-      <li class="num caramelo"><span class="valor">82%</span><span class="desc">dos pequenos negócios têm o WhatsApp como principal canal de vendas. Por isso todo site meu leva direto para o seu WhatsApp.</span><span class="fonte">Sebrae, 2026</span></li>
-      <li class="num azul"><span class="valor">10%</span><span class="desc">dos pequenos negócios têm site próprio. Quem tem um, aparece onde os outros não estão.</span><span class="fonte">Sebrae</span></li>
-      <li class="num rosa"><span class="valor">96%</span><span class="desc">das pessoas leem as avaliações do Google antes de escolher uma loja. Perfil no Google e site trabalham juntos.</span><span class="fonte">Reclame Aqui e Harmo, 2025</span></li>
-      <li class="num creme"><span class="valor">2,7x</span><span class="desc">mais chances de o cliente achar seu negócio confiável com o Perfil de Empresa completo no Google.</span><span class="fonte">Google</span></li>
-      <li class="num azul"><span class="valor">2,9%</span><span class="desc">dos sites brasileiros passaram em todos os testes de acessibilidade. Quase ninguém faz direito, e isso é uma chance para você.</span><span class="fonte">Movimento Web para Todos, 2024</span></li>
-      <li class="num rosa"><span class="valor">45%</span><span class="desc">das pessoas com deficiência no Brasil têm 60 anos ou mais. Site acessível também é site para o seu cliente mais velho.</span><span class="fonte">IBGE, Censo 2022</span></li>
-    </ul>
-
-    <p class="fontes-dados">Fontes: <a href="https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/">Sebrae, Pesquisa Pulso dos Pequenos Negócios</a> · <a href="https://diariodocomercio.com.br/negocios/pequenos-negocios-perfis-redes-sociais/">Sebrae, Transformação Digital nos Pequenos Negócios</a> · <a href="https://mercadoeconsumo.com.br/26/03/2025/noticias-varejo/reclame-aqui-96-dos-consumidores-leem-avaliacoes-no-google-antes-de-comprar/">Reclame Aqui e Harmo, Decisão Local 2025</a> · <a href="https://www.shopify.com/br/blog/perfil-da-empresa-no-google">Google, citado pela Shopify</a> · <a href="https://canaltech.com.br/internet/menos-de-3-dos-sites-brasileiros-sao-acessiveis-para-pessoas-com-deficiencia/">Movimento Web para Todos e BigDataCorp</a> · <a href="https://www.cnnbrasil.com.br/saude/brasil-tem-144-milhoes-de-pessoas-com-deficiencia-diz-ibge/">IBGE, Censo 2022</a>.</p>
   </div>
 </section>
 
@@ -1315,115 +1367,6 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
   </div>
 </section>
 
-<section class="acess escuro" aria-labelledby="t-acess"><div class="ponte grande-estrela" aria-hidden="true"><svg viewBox="0 0 307 240" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela" fill="currentColor"/></svg></div>
-  <div class="wrap">
-    <div class="desenhar"><svg class="doodle " viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g filter="url(#wob)"><circle cx="100" cy="100" r="72"/><circle cx="100" cy="58" r="10" fill="currentColor" stroke="none"/><path d="M60 80 C80 88 120 88 140 80 M100 88 V122 M100 122 L82 154 M100 122 L118 154" stroke-width="6"/></g></svg></div>
-    <div>
-      <p class="voce-sabia">Você sabia?</p>
-      <p class="grande">14,4 milhões</p>
-      <h2 id="t-acess">de brasileiros têm alguma deficiência. Quase metade deles tem 60 anos ou mais.</h2>
-      <p>Para muitas dessas pessoas, procurar um negócio na internet é difícil: letra miúda, pouco contraste, botões pequenos e páginas que não funcionam sem o mouse. Quem facilita esse caminho sai na frente e conquista um público que a concorrência deixa de fora. E a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm">Lei Brasileira de Inclusão (art. 63)</a> diz que os sites de empresas com sede ou representação no Brasil precisam ser acessíveis.</p>
-      <p>Por isso, tudo que eu entrego, do site ao cardápio em PDF, já sai com contraste certo, letra fácil de ler, navegação por teclado e descrição nas imagens. Eu sigo a norma brasileira de acessibilidade para sites (ABNT NBR 17225) e a internacional (WCAG), direto no código, sem depender de “botãozinho”. Este site também: experimente o botão de acessibilidade no canto da tela.</p>
-      <p class="fonte-acess">Fonte: <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/43463-censo-2022-brasil-tem-14-4-milhoes-de-pessoas-com-deficiencia">IBGE, Censo 2022</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="toolkit" id="ferramentas" aria-labelledby="t-tool"><div class="ponte fita-3" aria-hidden="true"><svg viewBox="0 0 600 170" focusable="false"><use href="#fita"/></svg></div><div class="ponte grande-espiral" aria-hidden="true"><svg viewBox="0 0 200 154" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-ferramentas" fill="currentColor"/></svg></div>
-  <div class="wrap">
-    <div class="cabeca"><h2 id="t-tool">Caixa de ferramentas</h2><span class="nota">o que eu uso no dia a dia</span><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-engrenagem" viewBox="0 0 134 130" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-engrenagem"/></svg></div></div>
-    <div class="tool-grade">
-      <div class="tool-grupo"><h3>Desenvolvimento</h3><ul class="fitas"><li>HTML</li><li>CSS Grid</li><li>JavaScript</li><li>Vite</li><li>Node.js e npm</li><li>Git e GitHub</li></ul></div>
-      <div class="tool-grupo"><h3>Acessibilidade</h3><ul class="fitas"><li>WCAG 2.2</li><li>ABNT NBR 17225</li><li>Lei Brasileira de Inclusão</li><li>PDF acessível</li></ul></div>
-      <div class="tool-grupo"><h3>Testes de qualidade</h3><ul class="fitas"><li>Validador W3C</li><li>html-validate</li><li>axe</li><li>WAVE</li><li>Lighthouse</li><li>PageSpeed Insights</li></ul></div>
-      <div class="tool-grupo"><h3>Publicação</h3><ul class="fitas"><li>Cloudflare Pages</li><li>Cloudflare Web Analytics</li><li>Registro.br</li><li>Pages CMS (edição pelo cliente)</li></ul></div>
-      <div class="tool-grupo"><h3>Google, WhatsApp e redes</h3><ul class="fitas"><li>Perfil de Empresa no Google</li><li>WhatsApp Business</li><li>Instagram</li><li>Metricool</li></ul></div>
-      <div class="tool-grupo"><h3>Design e imagens</h3><ul class="fitas"><li>Figma</li><li>Canva</li><li>PENUP</li><li>Gemini (imagens com IA)</li><li>Veo (vídeo com IA)</li><li>ffmpeg</li></ul></div>
-      <div class="tool-grupo"><h3>Planilhas e automação</h3><ul class="fitas"><li>Google Planilhas</li><li>Google Apps Script</li><li>Excel</li></ul></div>
-      <div class="tool-grupo"><h3>Organização e atendimento</h3><ul class="fitas"><li>Claude e Claude Code</li><li>Notion</li><li>Tally (formulários)</li><li>Google Drive</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="trabalhos" aria-labelledby="t-trabalhos">
-  <div class="wrap">
-    <div class="cabeca"><h2 id="t-trabalhos">Trabalhos</h2><span class="nota">saindo do forno</span><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-torrada" viewBox="0 0 142 149" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-torrada"/></svg><span class="enfeitinhos v2" aria-hidden="true"><svg class="mini" viewBox="0 0 143 196" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-brilho-a"/></svg></span></div><div class="liza-extra liza-lanche" aria-hidden="true"><img class="foto-liza" src="img/liza-foto-lambendo.webp" alt="" width="340" height="250" loading="lazy" decoding="async"><span class="nota">esperando o próximo projeto</span></div></div>
-    <p class="gal-lead">Sites e materiais que eu fiz para pequenos negócios. Arraste para o lado ou use as setas; cada trabalho abre com tudo o que foi entregue.</p>
-    <div class="tb-carrossel">
-      <ul class="tb-trilho" id="tb-trilho" tabindex="0" aria-label="Trabalhos. Role para o lado para ver todos.">
-      <li class="proj proj--mini" data-video="img/abertura-jambo.mp4">
-        <div class="proj-tela" aria-hidden="true">
-          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">jambo-3cc.pages.dev</span></span>
-          <span class="proj-quadro">
-            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-            <img class="proj-poster" src="img/abertura-jambo.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-          </span>
-        </div>
-        <div class="proj-texto">
-          <h3><a class="proj-link" href="#trabalho-jambo">JAMBO Açaí &amp; Gelato<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
-          <p>Cardápio com montador de copo: o cliente escolhe tudo e o pedido chega pronto no WhatsApp.</p>
-          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
-        </div>
-      </li>
-      <li class="proj proj--mini" data-video="img/abertura-cafe-vagar.mp4">
-        <div class="proj-tela" aria-hidden="true">
-          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">cafevagar.pages.dev</span></span>
-          <span class="proj-quadro">
-            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-            <img class="proj-poster" src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-          </span>
-        </div>
-        <div class="proj-texto">
-          <h3><a class="proj-link" href="#trabalho-cafe-vagar">Café Vagar<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
-          <p>Uma cafeteria contada como um filme: ao rolar, a xícara vira relógio e o tempo passa.</p>
-          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
-        </div>
-      </li>
-      <li class="proj proj--mini" data-video="img/abertura-fio.mp4">
-        <div class="proj-tela" aria-hidden="true">
-          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">fio-d5h.pages.dev</span></span>
-          <span class="proj-quadro">
-            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-            <img class="proj-poster" src="img/abertura-fio.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-          </span>
-        </div>
-        <div class="proj-texto">
-          <h3><a class="proj-link" href="#trabalho-fio">fio · estúdio de sobrancelhas<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
-          <p>Um estúdio que mede antes de desenhar: ao rolar, os três pontos da sobrancelha aparecem e a foto vira um quadro em arco.</p>
-          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
-        </div>
-      </li>
-      <li class="proj proj--mini" data-video="img/abertura-black-garage.mp4">
-        <div class="proj-tela" aria-hidden="true">
-          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">black-garage.pages.dev</span></span>
-          <span class="proj-quadro">
-            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-            <img class="proj-poster" src="img/abertura-black-garage.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-          </span>
-        </div>
-        <div class="proj-texto">
-          <h3><a class="proj-link" href="#trabalho-black-garage">Black Garage · estética automotiva<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
-          <p>Um site cinematográfico: ao rolar, o carro gira, abre o capô e as portas, e cada parte mostra o serviço que cuida dela.</p>
-          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
-        </div>
-      </li>
-      <li class="proj proj--mini proj--mini-seu">
-        <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela-cadente"/></svg></span>
-        <div class="proj-texto">
-          <h3><a class="proj-link" href="#pedir-proposta">O próximo pode ser o seu</a></h3>
-          <p>Me conta do seu negócio e eu mando uma proposta por escrito.</p>
-          <span class="mini-abrir" aria-hidden="true">Pedir proposta</span>
-        </div>
-      </li>
-      </ul>
-      <div class="tb-rodape">
-        <div class="carrossel-ctrl"><button type="button" class="tb-ant" aria-controls="tb-trilho"><span class="sr-only">Trabalho anterior</span><span aria-hidden="true">←</span></button><button type="button" class="tb-prox" aria-controls="tb-trilho"><span class="sr-only">Próximo trabalho</span><span aria-hidden="true">→</span></button></div>
-        <a class="btn btn-secundario tb-todos" href="#todos-os-trabalhos">Ver todos os trabalhos <span class="tb-conta">4</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="entrega" id="entrega" aria-labelledby="t-entrega">
   <div class="wrap">
     <div class="cabeca"><h2 id="t-entrega">O que vem junto com o site</h2><span class="nota">um exemplo de verdade</span></div>
@@ -1435,6 +1378,59 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         <p><a class="btn btn-principal" href="docs/manual-do-site-jambo-exemplo.pdf" target="_blank" rel="noopener">Ver o manual de exemplo<span class="sr-only"> (abre em nova aba)</span></a> <span class="entrega-arquivo">PDF · 28 páginas · 3 MB</span></p>
       </div>
       <ul class="entrega-paginas"><li><img src="img/manual-capa.webp" alt="Capa do manual do JAMBO, com o título Manual do site." width="480" height="679" loading="lazy" decoding="async"></li><li><img src="img/manual-editor.webp" alt="Página do manual que ensina a mudar um preço, com os prints do editor marcados em amarelo." width="480" height="679" loading="lazy" decoding="async"></li><li><img src="img/manual-erro.webp" alt="Página do manual que explica o que fazer quando a publicação é bloqueada, com o e-mail de aviso." width="480" height="679" loading="lazy" decoding="async"></li><li><img src="img/manual-garantia.webp" alt="Página do manual sobre a garantia de 30 dias." width="480" height="679" loading="lazy" decoding="async"></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="beneficios" id="beneficios" aria-labelledby="t-benef"><div class="ponte fita-1" aria-hidden="true"><svg viewBox="0 0 600 170" focusable="false"><use href="#fita"/></svg></div>
+  <div class="wrap">
+    <div class="benef-topo">
+      <div>
+        <div class="cabeca"><h2 id="t-benef">Quem procura no celular precisa achar você.</h2><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-celular" viewBox="0 0 94 160" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-celular"/></svg><span class="enfeitinhos " aria-hidden="true"><svg class="mini" viewBox="0 0 129 200" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-seta-cima"/></svg></span></div></div>
+        <p class="lead-sec">Seu cliente já está procurando você no celular. A pergunta é: ele encontra o seu negócio ou o do concorrente?</p>
+        <ul class="vantagens">
+          <li><strong>Aparece no Google e no Maps</strong> quando alguém procura o que você faz.</li>
+          <li><strong>Passa confiança</strong> antes mesmo do primeiro contato.</li>
+          <li><strong>Leva direto pro seu WhatsApp</strong> com um toque.</li>
+          <li><strong>Trabalha 24 horas</strong>, inclusive quando você está fechado.</li>
+          <li><strong>Atende todo mundo</strong>, inclusive clientes com deficiência e idosos.</li>
+          <li><strong>É seu de verdade</strong>: você paga o site uma vez, sem mensalidade. O domínio (o endereço do site) e o perfil no Google ficam no seu nome; a hospedagem e o código ficam comigo, sem custo, e passam para contas suas quando você pedir. Só o domínio tem custo anual, cerca de R$ 40.</li>
+        </ul>
+      </div>
+      <div class="apresenta"><div class="desenhar cadeira-mesa" aria-hidden="true"><svg viewBox="-30 0 150 115" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><defs><filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale=".35"/></filter></defs><g filter="url(#lapis)">
+<path d="M46 57 C46.6 46 47.2 36 48 26.5 M78 56 C78.6 45 79.3 35 80 25"/>
+<path d="M47.6 27 C54 22.6 72 21.4 80.2 25.4 M47.3 32.6 C54 28.4 72 27.2 79.8 31"/>
+<path d="M63.6 23.6 C63.4 35 63.3 46 63.2 56"/>
+<path d="M32 64 L64.5 62.8 L78.3 55.8 L45.8 57 Z"/>
+<path d="M35.5 62.3 L68 61 M39 60.6 L71.4 59.3 M42.4 58.8 L74.8 57.6" stroke-width=".7"/>
+<path d="M32.2 64.6 C31.6 77 31 89 30.2 101.4 M64.6 63.4 C65.1 76 65.6 89 66.2 101.4 M46.2 57.6 C46.9 70 47.6 83 48.3 95.6 M78.4 56.4 C79.2 69 80 82 80.8 95.6"/>
+<path d="M30.9 86 L65.7 85.6 L80.2 80.6 L47.6 81 Z" stroke-width=".75"/>
+<ellipse cx="6" cy="54" rx="14" ry="3.6"/>
+<path d="M-8 54.2 C-7.8 55.8 -1.6 57.4 6 57.4 C13.6 57.4 19.8 55.8 20 54.2" stroke-width=".75"/>
+<path d="M4.4 57.4 C4.2 70 3.8 84 2.8 96.4 C1.8 99.2 -1.8 100.8 -5.2 101.2 M7.6 57.4 C7.8 70 8.2 84 9.2 96.4 C10.2 99.2 13.8 100.8 17.2 101.2"/>
+<path d="M2.6 98 C4.2 99.2 7.8 99.2 9.4 98" stroke-width=".7"/>
+</g><svg class="vasinho" x="-2.0" y="39.13" width="16" height="15.67" viewBox="0 0 196 192"><use href="img/rabiscos-2026-12-03.svg#r-vaso" fill="currentColor" stroke="none"/></svg></svg></div><img class="recorte" loading="lazy" decoding="async" src="img/eu-bracos-recorte.webp" srcset="img/eu-bracos-recorte-680.webp 680w, img/eu-bracos-recorte.webp 980w" sizes="(max-width: 768px) 340px, 430px" alt="Letícia sentada numa cadeirinha, ao lado de uma mesinha com um vaso de flores, sorrindo com os braços abertos como quem apresenta algo." width="980" height="1000"><p class="nota-numeros" aria-hidden="true"><span class="nota">olha esses números!</span><span class="desenhar seta-baixo"><svg class="doodle rabisco r-seta" viewBox="0 0 102 121" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-seta"/></svg></span></p></div>
+    </div>
+    <ul class="numeros">
+      <li class="num caramelo"><span class="valor">82%</span><span class="desc">dos pequenos negócios têm o WhatsApp como principal canal de vendas. Por isso todo site meu leva direto para o seu WhatsApp.</span><span class="fonte">Sebrae, 2026</span></li>
+      <li class="num azul"><span class="valor">10%</span><span class="desc">dos pequenos negócios têm site próprio. Quem tem um, aparece onde os outros não estão.</span><span class="fonte">Sebrae</span></li>
+      <li class="num rosa"><span class="valor">96%</span><span class="desc">das pessoas leem as avaliações do Google antes de escolher uma loja. Perfil no Google e site trabalham juntos.</span><span class="fonte">Reclame Aqui e Harmo, 2025</span></li>
+    </ul>
+
+    <p class="fontes-dados">Fontes: <a href="https://agenciasebrae.com.br/dados/whatsapp-se-consolida-nas-vendas-on-line-enquanto-facebook-e-lojas-proprias-perdem-folego/">Sebrae, Pesquisa Pulso dos Pequenos Negócios</a> · <a href="https://diariodocomercio.com.br/negocios/pequenos-negocios-perfis-redes-sociais/">Sebrae, Transformação Digital nos Pequenos Negócios</a> · <a href="https://mercadoeconsumo.com.br/26/03/2025/noticias-varejo/reclame-aqui-96-dos-consumidores-leem-avaliacoes-no-google-antes-de-comprar/">Reclame Aqui e Harmo, Decisão Local 2025</a>.</p>
+  </div>
+</section>
+
+<section class="acess escuro" aria-labelledby="t-acess"><div class="ponte grande-estrela" aria-hidden="true"><svg viewBox="0 0 307 240" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela" fill="currentColor"/></svg></div>
+  <div class="wrap">
+    <div class="desenhar"><svg class="doodle " viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g filter="url(#wob)"><circle cx="100" cy="100" r="72"/><circle cx="100" cy="58" r="10" fill="currentColor" stroke="none"/><path d="M60 80 C80 88 120 88 140 80 M100 88 V122 M100 122 L82 154 M100 122 L118 154" stroke-width="6"/></g></svg></div>
+    <div>
+      <p class="voce-sabia">Você sabia?</p>
+      <p class="grande">14,4 milhões</p>
+      <h2 id="t-acess">de brasileiros têm alguma deficiência. Quase metade deles tem 60 anos ou mais.</h2>
+      <p>Para muitas dessas pessoas, procurar um negócio na internet é difícil: letra miúda, pouco contraste, botões pequenos e páginas que não funcionam sem o mouse. Quem facilita esse caminho sai na frente e conquista um público que a concorrência deixa de fora. E a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm">Lei Brasileira de Inclusão (art. 63)</a> diz que os sites de empresas com sede ou representação no Brasil precisam ser acessíveis.</p>
+      <p>Por isso, tudo que eu entrego, do site ao cardápio em PDF, já sai com contraste certo, letra fácil de ler, navegação por teclado e descrição nas imagens. Eu sigo a norma brasileira de acessibilidade para sites (ABNT NBR 17225) e a internacional (WCAG), direto no código, sem depender de “botãozinho”. Este site também: experimente o botão de acessibilidade no canto da tela.</p>
+      <p class="fonte-acess">Fonte: <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/43463-censo-2022-brasil-tem-14-4-milhoes-de-pessoas-com-deficiencia">IBGE, Censo 2022</a>.</p>
     </div>
   </div>
 </section>
@@ -1475,6 +1471,18 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         </ul>
         <div class="liza-segue" aria-hidden="true"><span class="liza-mancha"><img class="foto-liza" src="img/liza-foto-coelho.webp" alt="" width="300" height="347" loading="lazy" decoding="async"></span><span class="nota">e a Liza segue aqui comigo</span></div>
       </div>
+  </div>
+</section>
+
+<section class="toolkit" id="ferramentas" aria-labelledby="t-tool"><div class="ponte fita-3" aria-hidden="true"><svg viewBox="0 0 600 170" focusable="false"><use href="#fita"/></svg></div><div class="ponte grande-espiral" aria-hidden="true"><svg viewBox="0 0 200 154" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-ferramentas" fill="currentColor"/></svg></div>
+  <div class="wrap">
+    <div class="cabeca"><h2 id="t-tool">Caixa de ferramentas</h2><span class="nota">o que eu uso no dia a dia</span><div class="desenhar cab-rabisco"><svg class="doodle rabisco r-engrenagem" viewBox="0 0 134 130" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-engrenagem"/></svg></div></div>
+    <div class="tool-grade">
+      <div class="tool-grupo"><h3>Sites</h3><ul class="fitas"><li>HTML, CSS e JavaScript</li><li>Git e GitHub</li><li>Cloudflare Pages</li><li>Pages CMS (edição pelo cliente)</li></ul></div>
+      <div class="tool-grupo"><h3>Acessibilidade e testes</h3><ul class="fitas"><li>WCAG 2.2</li><li>ABNT NBR 17225</li><li>WAVE e axe</li><li>Validador W3C</li><li>PageSpeed Insights</li></ul></div>
+      <div class="tool-grupo"><h3>Google e WhatsApp</h3><ul class="fitas"><li>Perfil de Empresa no Google</li><li>WhatsApp Business</li><li>Registro.br</li></ul></div>
+      <div class="tool-grupo"><h3>Imagens, planilhas e organização</h3><ul class="fitas"><li>Figma</li><li>Imagens e vídeos com IA</li><li>Google Planilhas e Apps Script</li><li>Notion</li><li>Claude</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -1637,7 +1645,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     <header class="sp-hero"><svg class="sp-rabisco" viewBox="0 0 238 180" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-planilha"/></svg><p class="sp-rotulo">serviço</p><h1 id="servico-planilhas-t">Planilhas de controle</h1><p class="sp-intro">Planilhas prontas para usar, com fórmulas que fazem as contas sozinhas e uma aba explicando tudo.</p><p class="sp-para"><strong>Para quem é:</strong> Quem ainda controla tudo no caderno ou de cabeça e quer mais organização, sem complicação.</p></header>
     <div class="sp-bloco"><h2 class="sp-h">O que dá para fazer</h2><ul class="sp-etiquetas"><li>Fluxo de caixa simples: entradas, saídas e saldo do mês</li><li>Controle de estoque com aviso de item acabando</li><li>Agenda ou cadastro de clientes</li><li>Controle de pedidos e encomendas</li><li>Cálculo de preço de venda: custo e margem</li></ul></div>
     <div class="sp-bloco sp-colunas">
-      <div><h2 class="sp-h">O que está incluído</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Planilha no Google Planilhas ou no Excel</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Abas e fórmulas prontas</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Campos protegidos para as fórmulas não estragarem</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aba &quot;Como usar&quot; com instruções</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 rodada de ajustes</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Uma chamada rápida para explicar como usar</li></ul></div>
+      <div><h2 class="sp-h">O que está incluído</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Planilha no Google Planilhas ou no Excel</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Abas e fórmulas prontas</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Campos protegidos para as fórmulas não estragarem</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Aba &quot;Como usar&quot; com instruções</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 rodada de ajustes</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Um vídeo curto explicando como usar</li></ul></div>
       <div><div class="sp-bilhete"><h2>Não está incluído</h2><ul class="sp-lista nao"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Sistema de gestão</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Integração com banco ou maquininha</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Contabilidade</li></ul></div><div class="sp-bilhete sp-b2"><h2>Você me envia</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Como você controla hoje e o que quer acompanhar</li></ul></div></div>
     </div>
 
@@ -2109,7 +2117,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 </div>
 <div class="guia-leitura" id="guia" aria-hidden="true"></div>
 <aside aria-label="Ajuda">
-<svg class="trilha-liza" id="trilha-liza" aria-hidden="true" focusable="false"><defs><mask id="trilha-mascara" maskUnits="userSpaceOnUse"><path id="trilha-revela" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask></defs><path id="trilha-caminho" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 15" mask="url(#trilha-mascara)"/></svg>
+<svg class="trilha-liza" id="trilha-liza" aria-hidden="true" focusable="false"><path id="trilha-caminho" fill="none" stroke="none"/></svg>
 <button type="button" class="passeio" id="passeio" aria-haspopup="dialog" aria-controls="faq"><span class="ajuda" aria-hidden="true">precisa de ajuda?</span><span class="sr-only">Precisa de ajuda? Abrir perguntas frequentes</span><span class="trote"><img class="cao-svg foto-liza" src="img/cao-moletom-recorte-480.webp" alt="" width="480" height="584"></span></button>
 <button type="button" class="ajuda-fixa" id="ajuda-fixa" aria-haspopup="dialog" aria-controls="faq"><img src="img/liza-foto-rosto.webp" alt="" width="260" height="304"><span>Dúvidas?</span></button>
 <dialog class="faq" id="faq" aria-labelledby="faq-titulo">
@@ -2257,9 +2265,9 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
   // Liza: passeio pela página com trilha pontilhada
   (function(){
     var pas=document.getElementById('passeio'), svg=document.getElementById('trilha-liza');
-    var cam=document.getElementById('trilha-caminho'), rev=document.getElementById('trilha-revela');
+    var cam=document.getElementById('trilha-caminho');
     var grande=matchMedia('(min-width:1280px)');
-    var amostras=[], paradas=[], total=0, atual=0, alvo=0, andou=0, ativo=false, raf=null, ultX=null;
+    var amostras=[], paradas=[], total=0, atual=0, alvo=0, andou=0, ativo=false, raf=null, ultX=null, ns='http://www.w3.org/2000/svg', pontos=null, listaP=[], mostrados=0;
     var cao=document.getElementById('cao-hero'), escala=1;
     function monta(){
       ativo = grande.matches && !reduz && !document.documentElement.classList.contains('a-parar');
@@ -2281,12 +2289,17 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         var y1=Math.max(p.y+40,p.fim), y2=prox.y; var meio=(y1+y2)/2;
         d+=' L'+p.x+' '+y1+' C'+p.x+' '+meio+' '+prox.x+' '+meio+' '+prox.x+' '+(y2-30)+' L'+prox.x+' '+y2;
       });
-      cam.setAttribute('d',d); rev.setAttribute('d',d);
+      cam.setAttribute('d',d);
       total=cam.getTotalLength(); amostras=[];
       for(var l=0;l<=total;l+=6){ var q=cam.getPointAtLength(l); amostras.push({l:l,x:q.x,y:q.y}); }
-      rev.style.strokeDasharray=andou+' '+(total+50);
+      // 03/12: a trilha vira pontinhos soltos; cada passo pinta só os pontos novos (rolagem mais leve)
+      if(pontos) pontos.remove();
+      pontos=document.createElementNS(ns,'g'); pontos.setAttribute('fill','currentColor'); listaP=[]; mostrados=0;
+      for(var l2=0;l2<=total;l2+=15){ var q2=cam.getPointAtLength(l2), c=document.createElementNS(ns,'circle'); c.setAttribute('cx',q2.x.toFixed(1)); c.setAttribute('cy',q2.y.toFixed(1)); c.setAttribute('r','2.25'); c.setAttribute('visibility','hidden'); pontos.appendChild(c); listaP.push({l:l2,el:c}); }
+      svg.appendChild(pontos); revela();
       calcAlvo(); if(!atual){ atual=alvo; } desenha();
     }
+    function revela(){ while(mostrados<listaP.length && listaP[mostrados].l<=andou){ listaP[mostrados].el.setAttribute('visibility','visible'); mostrados++; } }
     function compAltura(y){ var lo=0,hi=amostras.length-1; while(lo<hi){ var m=(lo+hi)>>1; if(amostras[m].y<y) lo=m+1; else hi=m; } return amostras[lo]; }
     function encolhe(){
       var pr=Math.max(0,Math.min(1,scrollY/380));
@@ -2309,7 +2322,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       pas.style.transform='translate('+(p.x-w/2)+'px,'+(p.y-h+10)+'px)';
       if(ultX!==null && Math.abs(p.x-ultX)>0.5) pas.classList.toggle('volta', p.x<ultX);
       ultX=p.x;
-      if(atual>andou){ andou=atual; rev.style.strokeDasharray=andou+' '+(total+50); }
+      if(atual>andou){ andou=atual; revela(); }
     }
     function passo(){
       var dif=alvo-atual;
@@ -2337,7 +2350,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       {c:'Tem mensalidade?',k:['mensalidade','mensal','todo mes','assinatura','custo fixo','pagar todo'],r:'Não tem mensalidade obrigatória: você paga o site uma vez e ele é seu. O único custo fixo é o domínio, cerca de R$ 40 por ano. Se quiser alguém cuidando das alterações, existe a manutenção mensal, opcional, a partir de R$ 79 por mês.'},
       {c:'Que serviços você faz?',k:['servico','servicos','oferece','o que voce faz','trabalha com','faz o que'],r:'Eu faço: site para o seu negócio, cardápio ou catálogo com pedido pelo WhatsApp, guia de configuração do WhatsApp Business e do Google, materiais digitais e impressos (cardápios, catálogos, manuais), planilhas de controle e manutenção mensal. Cada um tem uma página explicando tudo na seção Serviços.'},
       {c:'Como começo?',k:['comecar','contratar','fechar','processo','etapas','passo','como funciona','proximo passo'],r:'É simples: você me conta o que precisa pelo WhatsApp ou e-mail, eu mando uma proposta por escrito com o que está incluído, o preço e o prazo, faço o trabalho, te mostro para ajustes e entrego testado, com orientação de como usar.'},
-      {c:'Atende minha cidade?',k:['cidade','atende','longe','distancia','estado','onde voce','brasil','presencial','palhoca','florianopolis','sao jose','santa catarina','a distancia'],r:'Atendo pequenos negócios de todo o Brasil, à distância. A gente combina tudo pelo WhatsApp, e-mail ou chamada de vídeo.'},
+      {c:'Atende minha cidade?',k:['cidade','atende','longe','distancia','estado','onde voce','brasil','presencial','palhoca','florianopolis','sao jose','santa catarina','a distancia'],r:'Atendo pequenos negócios de todo o Brasil, à distância. A gente combina tudo pelo WhatsApp ou por e-mail, com vídeos curtos que você vê na hora que puder.'},
       {k:['dominio','com.br','endereco do site','registro.br','url','nome do site'],r:'O domínio é o endereço do site, tipo seunegocio.com.br. Ele fica no seu nome (CPF ou CNPJ) e é pago por você direto no Registro.br, cerca de R$ 40 por ano. Eu te ajudo a registrar e a ativar a renovação automática. Se você já tem um domínio, dá para usar.'},
       {k:['hospedagem','servidor','fica no ar','sair do ar','hospedar'],r:'A hospedagem é gratuita (uso a Cloudflare Pages), com cadeado de segurança. O site fica no ar enquanto o domínio estiver renovado.'},
       {k:['pagamento','pagar','pix','cartao','parcela','parcelar','entrada','boleto'],r:'A forma de pagamento e se dá para dividir são combinadas na proposta, antes de começar. Tudo fica por escrito.'},
@@ -2354,7 +2367,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       {k:['cardapio','delivery','pedido','restaurante','lanchonete','confeitaria','catalogo'],r:'Tenho o cardápio ou catálogo com pedido pelo WhatsApp: o cliente escolhe os itens no site, vê o total e o pedido chega pronto no seu WhatsApp. Não tem taxa por pedido. Os detalhes estão em Serviços.'},
       {k:['whatsapp business','respostas rapidas','mensagem automatica','catalogo do whatsapp','etiquetas','listas'],r:'Eu preparo um guia de configuração do seu WhatsApp Business com tudo pronto: textos do perfil, catálogo, mensagem de boas-vindas e de ausência, respostas rápidas e listas para organizar as conversas. Você configura nas suas contas, comigo acompanhando, porque as contas e os dados dos clientes têm que ficar só com você. Os textos do Perfil de Empresa no Google vêm de bônus.'},
       {k:['google','maps','aparecer','busca','seo','pesquisa','encontrar','avaliacoes','perfil de empresa'],r:'O site é feito para aparecer bem no Google. E todo site, cardápio ou WhatsApp Business que eu faço vem com o seu Perfil de Empresa no Google de bônus, aquele que aparece no Maps. Ainda te ensino a pedir avaliações.'},
-      {k:['planilha','planilhas','excel','estoque','caixa','fluxo','financeiro'],r:'Faço planilhas prontas no Google Planilhas ou no Excel: fluxo de caixa, estoque com aviso de item acabando, cadastro de clientes, controle de pedidos e cálculo de preço. Vem com instruções e uma chamada para explicar.'},
+      {k:['planilha','planilhas','excel','estoque','caixa','fluxo','financeiro'],r:'Faço planilhas prontas no Google Planilhas ou no Excel: fluxo de caixa, estoque com aviso de item acabando, cadastro de clientes, controle de pedidos e cálculo de preço. Vem com instruções e um vídeo curto explicando como usar.'},
       {k:['manual','pdf','folheto','apresentacao','cartao de visita','impresso','impressao','tabela de precos'],r:'Faço materiais como cardápio, catálogo, tabela de preços, manual para funcionários, guia para clientes e apresentação da empresa, em PDF acessível e com versão para imprimir. A impressão fica com a gráfica de sua preferência.'},
       {k:['manutencao','suporte','cuidar','depois de pronto','acompanhamento'],r:'A manutenção mensal é opcional: inclui alterações no mês (textos, preços, fotos, horário), verificação de que o site está funcionando e lembrete da renovação do domínio.'},
       {k:['loja','loja virtual','loja online','vender online','venda online','carrinho de compra','ecommerce','e-commerce','pagamento online'],r:'Eu não programo loja com pagamento online, porque isso exige cuidados de segurança com dados de quem compra. Para venda online, o mais seguro é uma plataforma pronta, como a Nuvemshop. Se quiser, me conta pelo "Precisa de algo que não está na lista?".'},
