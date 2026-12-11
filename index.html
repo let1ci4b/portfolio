@@ -1042,7 +1042,9 @@ html.liza-andando .passeio.esperando{opacity:0;pointer-events:none}
 .proj--bg{grid-column:8 / 13;margin-top:120px}
 .proj--fervo{grid-column:1 / 8}
 .proj--fervo .proj-tela{transform:rotate(-1deg)}
-.proj--seu{grid-column:8 / 13;margin-top:120px;align-self:start;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--rosa);border:3px solid var(--cereja);border-radius:var(--raio-blob);padding:28px 32px;box-shadow:8px 8px 0 var(--cereja)}
+.proj--atrio{grid-column:8 / 13;margin-top:120px}
+.proj--atrio .proj-tela{transform:rotate(1.2deg)}
+.proj--seu{grid-column:4 / 10;margin-top:0;align-self:start;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--rosa);border:3px solid var(--cereja);border-radius:var(--raio-blob);padding:28px 32px;box-shadow:8px 8px 0 var(--cereja)}
 .proj--seu .proj-seu-rabisco{width:110px}
 .proj-figura{position:relative;isolation:isolate;padding-top:76px}
 .proj-papeis{position:absolute;top:0;right:-1%;width:42%;height:70%;z-index:-1;pointer-events:none}
@@ -1090,7 +1092,7 @@ html.liza-andando .passeio.esperando{opacity:0;pointer-events:none}
 .proj--seu .proj-texto>p{margin-bottom:16px}
 @media (max-width:900px){
   .galeria{grid-template-columns:minmax(0,1fr);gap:64px;margin-top:40px}
-  .proj--jambo,.proj--cafe,.proj--fio,.proj--bg,.proj--fervo,.proj--seu{grid-column:1 / -1;margin-top:0}
+  .proj--jambo,.proj--cafe,.proj--fio,.proj--bg,.proj--fervo,.proj--atrio,.proj--seu{grid-column:1 / -1;margin-top:0}
   .proj--seu{grid-template-columns:minmax(0,96px) minmax(0,1fr);padding:24px;gap:20px}
 }
 @media (max-width:480px){
@@ -1292,20 +1294,6 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
           <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
       </li>
-      <li class="proj proj--mini" data-video="img/abertura-cafe-vagar.mp4">
-        <div class="proj-tela" aria-hidden="true">
-          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">cafevagar.pages.dev</span></span>
-          <span class="proj-quadro">
-            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
-            <img class="proj-poster" src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-          </span>
-        </div>
-        <div class="proj-texto">
-          <h3><a class="proj-link" href="#trabalho-cafe-vagar">Café Vagar<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
-          <p>Uma cafeteria contada como um filme: ao rolar, a xícara vira relógio e o tempo passa.</p>
-          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
-        </div>
-      </li>
       <li class="proj proj--mini" data-video="img/abertura-fio.mp4">
         <div class="proj-tela" aria-hidden="true">
           <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">fio-d5h.pages.dev</span></span>
@@ -1348,6 +1336,20 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
           <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
       </li>
+      <li class="proj proj--mini" data-video="img/abertura-atrio.mp4">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">atrio-dk1.pages.dev</span></span>
+          <span class="proj-quadro">
+            <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+            <img class="proj-poster" src="img/abertura-atrio.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-atrio">Átrio Imóveis · imobiliária<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Ao rolar, a câmera desce do terreno até a casa; tem vitrine com filtros e a proposta chega numa planilha.</p>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </li>
       <li class="proj proj--mini proj--mini-seu">
         <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela-cadente"/></svg></span>
         <div class="proj-texto">
@@ -1359,7 +1361,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       </ul>
       <div class="tb-rodape">
         <div class="carrossel-ctrl"><button type="button" class="tb-ant" aria-controls="tb-trilho"><span class="sr-only">Trabalho anterior</span><span aria-hidden="true">←</span></button><button type="button" class="tb-prox" aria-controls="tb-trilho"><span class="sr-only">Próximo trabalho</span><span aria-hidden="true">→</span></button></div>
-        <a class="btn btn-secundario tb-todos" href="#todos-os-trabalhos">Ver todos os trabalhos <span class="tb-conta">4</span></a>
+        <a class="btn btn-secundario tb-todos" href="#todos-os-trabalhos">Ver todos os trabalhos <span class="tb-conta">6</span></a>
       </div>
     </div>
   </div>
@@ -1644,7 +1646,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       <div><div class="sp-bilhete"><h2>Não está incluído</h2><ul class="sp-lista nao"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Filmagem ou fotografia profissional</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Criação de logo (dá para adicionar o kit visual)</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Loja virtual</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Login ou pagamento online</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.4 19.2 18.8M18.6 4.8 5.6 19.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Mais de 5 partes além da abertura (cada parte a mais é adicional)</li></ul></div><div class="sp-bilhete sp-b2"><h2>Você me envia</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Informações sobre o negócio (ou os textos prontos)</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Fotos e vídeos reais, se você tiver</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sites ou imagens que você gosta, como referência</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Logo, se você tiver</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Número do WhatsApp e e-mail</li></ul></div><p class="sp-obs sp-obs-lado">Imagem ilustrativa de produto é sempre fiel ao produto real, aprovada por você e marcada como ilustrativa no site. Um site com movimento é mais pesado e pode demorar um pouco mais para abrir em internet lenta; a acessibilidade continua garantida.</p></div>
     </div>
 
-    <section class="sp-bloco" aria-labelledby="cine-feitos"><h2 class="sp-h" id="cine-feitos">Sites cinematográficos que eu fiz</h2><p>Toque em um para ver o projeto e o que foi entregue.</p><ul class="sp-trabs"><li class="sp-trab"><img src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div><span class="sp-trab-tipo">Site cinematográfico</span><h3><a href="#trabalho-cafe-vagar">Café Vagar<span class="sr-only">: ver o projeto</span></a></h3><p>Uma cafeteria contada como um filme: ao rolar, a xícara vira relógio e o tempo passa.</p></div></li><li class="sp-trab"><img src="img/abertura-black-garage.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div><span class="sp-trab-tipo">Site cinematográfico</span><h3><a href="#trabalho-black-garage">Black Garage · estética automotiva<span class="sr-only">: ver o projeto</span></a></h3><p>Ao rolar, o carro gira, abre o capô e as portas, e cada parte mostra o serviço que cuida dela.</p></div></li><li class="sp-trab"><img src="img/abertura-fervo.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div><span class="sp-trab-tipo">Site cinematográfico com pedido</span><h3><a href="#trabalho-fervo">Fervo · kombucha de frutas<span class="sr-only">: ver o projeto</span></a></h3><p>Uma lata em 3D que troca de sabor na rolagem e uma caixa que a pessoa monta e manda pelo WhatsApp.</p></div></li></ul></section>
+    <section class="sp-bloco" aria-labelledby="cine-feitos"><h2 class="sp-h" id="cine-feitos">Sites cinematográficos que eu fiz</h2><p>Toque em um para ver o projeto e o que foi entregue.</p><ul class="sp-trabs"><li class="sp-trab"><img src="img/abertura-cafe-vagar.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div><span class="sp-trab-tipo">Site cinematográfico</span><h3><a href="#trabalho-cafe-vagar">Café Vagar<span class="sr-only">: ver o projeto</span></a></h3><p>Uma cafeteria contada como um filme: ao rolar, a xícara vira relógio e o tempo passa.</p></div></li><li class="sp-trab"><img src="img/abertura-black-garage.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div><span class="sp-trab-tipo">Site cinematográfico</span><h3><a href="#trabalho-black-garage">Black Garage · estética automotiva<span class="sr-only">: ver o projeto</span></a></h3><p>Ao rolar, o carro gira, abre o capô e as portas, e cada parte mostra o serviço que cuida dela.</p></div></li><li class="sp-trab"><img src="img/abertura-atrio.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div><span class="sp-trab-tipo">Site cinematográfico com várias páginas</span><h3><a href="#trabalho-atrio">Átrio Imóveis · imobiliária<span class="sr-only">: ver o projeto</span></a></h3><p>A câmera desce do terreno até a casa, e a proposta chega numa planilha com painel.</p></div></li><li class="sp-trab"><img src="img/abertura-fervo.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><div><span class="sp-trab-tipo">Site cinematográfico com pedido</span><h3><a href="#trabalho-fervo">Fervo · kombucha de frutas<span class="sr-only">: ver o projeto</span></a></h3><p>Uma lata em 3D que troca de sabor na rolagem e uma caixa que a pessoa monta e manda pelo WhatsApp.</p></div></li></ul></section>
     <div class="sp-bloco"><h2 class="sp-h">Quanto custa</h2><div class="sp-planos sp-planos-1">
 <div class="sp-plano destaque"><h3>Site Cinematográfico</h3><p class="sp-preco">R$&nbsp;2.190<small>pagamento único</small></p><ul><li>Conceito e direção de arte</li><li>Abertura com movimento</li><li>Mais até 5 partes e 2 movimentos especiais</li><li>Imagens ilustrativas e 1 vídeo com IA</li><li>Acessibilidade completa (WCAG 2.2 AA)</li></ul></div>
 </div><p class="sp-nota-preco">Em promoção por tempo limitado: com 25% de desconto, sai por R$ 1.640 (<a href="#promocoes">ver as condições</a>). Para ver um pronto, abra a <a href="#trabalho-black-garage">Black Garage</a> ou o <a href="#trabalho-cafe-vagar">Café Vagar</a>.</p></div>
@@ -1936,6 +1938,25 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
           <h3><a class="proj-link" href="#trabalho-fervo">Fervo · kombucha de frutas<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
           <p>Uma lata em 3D que troca de sabor na rolagem, um quiz e uma caixa que a pessoa monta e manda pelo WhatsApp.</p>
           <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site em 3D</li><li>Kit Divulgação</li><li>Kit WhatsApp e Google</li><li>Manual e relatório</li></ul>
+          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </article>
+      <article class="proj proj--atrio" data-video="img/abertura-atrio.mp4">
+        <div class="proj-figura">
+          <span class="proj-papeis" aria-hidden="true"><img src="img/atrio-planilhas-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/atrio-relatorio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"><img src="img/atrio-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <div class="proj-tela" aria-hidden="true">
+            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">atrio-dk1.pages.dev</span></span>
+            <span class="proj-quadro">
+              <video class="proj-video" muted playsinline preload="none" width="960" height="600" tabindex="-1"></video>
+              <img class="proj-poster" src="img/abertura-atrio.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="proj-selo"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>abertura animada</span>
+            </span>
+          </div>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-atrio">Átrio Imóveis · imobiliária<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>Ao rolar, a câmera desce do terreno até a casa. Tem vitrine com busca e filtros, uma página para cada imóvel e a proposta chega numa planilha com painel.</p>
+          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site com várias páginas</li><li>Planilha com painel</li><li>Kit WhatsApp e Google</li><li>Manuais e relatório</li></ul>
           <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
       </article>
@@ -2257,10 +2278,74 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       <div><h2 class="sp-h">O que o site faz</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>A lata em 3D troca de sabor junto com a rolagem: o fundo, as frutas e o mascote mudam com ela</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Um quiz de três perguntas mostra o sabor de cada pessoa e põe a lata na caixa</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>A caixa de 6 ou 12 latas soma o total e manda a lista pronta para o WhatsApp</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Para quem pede menos movimento, os sabores viram abas e nada se mexe sozinho</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Em aparelho sem 3D, a lata aparece em imagem e todo o resto funciona igual</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menu de acessibilidade, efeitos sonoros só depois de ligar o som e navegação pelo teclado</li></ul></div>
       <div><div class="sp-bilhete"><h2>Como eu testei</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teste automático de acessibilidade (axe, WCAG 2.2 AA) nas 5 páginas, em 7 situações, sem problemas</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Validadores de HTML (W3C e html-validate) sem erros</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Só pelo teclado: 49 paradas, todas com foco visível e contraste medido</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Texto a 160% e tela de 320 pixels sem nada passar da tela</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Versão sem movimento e aparelho sem 3D conferidos</li></ul></div></div>
     </div>
-    <p class="tr-outro">Veja também o <a href="#trabalho-jambo">JAMBO</a>, um cardápio com montador de copo, a <a href="#trabalho-black-garage">Black Garage</a>, em que o carro se abre na rolagem, e o <a href="#trabalho-fio">fio</a>, um estúdio de sobrancelhas.</p>
+    <p class="tr-outro">Veja também o <a href="#trabalho-jambo">JAMBO</a>, um cardápio com montador de copo, a <a href="#trabalho-black-garage">Black Garage</a>, em que o carro se abre na rolagem, e a <a href="#trabalho-atrio">Átrio</a>, uma imobiliária com vitrine de imóveis.</p>
   </div>
   <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
     <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20Fervo%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
+    <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
+</article>
+
+<article class="servico-pagina sp cor-azul trabalho-pagina" id="trabalho-atrio" aria-labelledby="trabalho-atrio-t" tabindex="-1">
+  <div class="wrap">
+    <a class="sp-voltar" href="#todos-os-trabalhos">← Voltar para os trabalhos</a>
+    <header class="sp-hero"><svg class="sp-rabisco" viewBox="0 0 79 99" aria-hidden="true" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-espiral"/></svg><p class="sp-rotulo">trabalho</p><h1 id="trabalho-atrio-t">Átrio Imóveis · imobiliária</h1><p class="sp-intro">Um site de várias páginas para uma imobiliária pequena: a abertura desce da vista de cima do terreno até a fachada da casa, a vitrine tem busca e filtros, cada imóvel tem a sua página com os ambientes, e a proposta chega numa planilha com painel.</p><p class="sp-para"><strong>Marca fictícia.</strong> Criei a Átrio para mostrar um site com várias páginas, vitrine de imóveis e formulário ligado a uma planilha. Imóveis, bairros, preços e contatos são inventados, e as fotos foram geradas com inteligência artificial. O trabalho é de verdade.</p></header>
+    <div class="tr-palco">
+      <figure class="tr-figura">
+        <div class="proj-tela tr-tela">
+          <span class="proj-barra" aria-hidden="true"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">atrio-dk1.pages.dev</span></span>
+          <span class="proj-quadro"><video class="tr-video" id="trabalho-atrio-video" muted playsinline preload="none" width="960" height="600" poster="img/abertura-atrio.webp" aria-describedby="trabalho-atrio-leg"><source src="img/abertura-atrio.mp4" type="video/mp4"></video></span>
+        </div>
+        <figcaption id="trabalho-atrio-leg">O site no computador, rolando: a vista de cima do terreno, a divisa do lote desenhada em tracejado, a câmera descendo até a casa em traço e depois em foto, na frente da palavra ÁTRIO.</figcaption>
+      </figure>
+      <div class="tr-acoes">
+        <button class="btn btn-secundario tr-play" type="button" aria-pressed="false" aria-controls="trabalho-atrio-video"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="tr-play-txt">Ver a abertura</span></button>
+        <a class="btn btn-principal" href="https://atrio-dk1.pages.dev/" target="_blank" rel="noopener">Abrir o site no ar<span class="sr-only"> (abre em nova aba)</span></a>
+        <p class="tr-nota">O vídeo tem 6 segundos e não tem som. No site, a câmera desce junto com a rolagem.</p>
+      </div>
+    </div>
+    <div class="sp-bloco"><h2 class="sp-h" id="trabalho-atrio-mat">Tudo o que foi entregue</h2>
+      <ul class="tr-materiais">
+        <li class="mat">
+          <span class="mat-folha"><img src="img/trabalho-atrio-440.webp" alt="" width="440" height="551" loading="lazy" decoding="async"></span>
+          <h3><a class="mat-link" href="https://atrio-dk1.pages.dev/" target="_blank" rel="noopener">O site<span class="sr-only">: Abrir o site (abre em nova aba)</span></a></h3>
+          <p>Início com a abertura, vitrine com busca e filtros, 6 páginas de imóvel, proposta por tipo, Sobre e as páginas de privacidade e acessibilidade.</p>
+          <p class="mat-meta"><span>Site no ar</span><span class="mat-acao" aria-hidden="true">Abrir o site</span></p>
+        </li>
+        <li class="mat">
+          <span class="mat-folha"><img src="img/atrio-manual-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <h3><a class="mat-link" href="docs/manual-do-site-atrio-exemplo.pdf" target="_blank" rel="noopener">Manual do site<span class="sr-only">: Abrir o PDF (abre em nova aba)</span></a></h3>
+          <p>Como o site funciona, como chegam os pedidos de visita e as propostas, como cuidar dos dados de quem escreve, como aparecer no Google e a garantia de 30 dias.</p>
+          <p class="mat-meta"><span>PDF · 20 páginas · 1,7 MB</span><span class="mat-acao" aria-hidden="true">Abrir o PDF</span></p>
+        </li>
+        <li class="mat">
+          <span class="mat-folha"><img src="img/atrio-planilhas-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <h3><a class="mat-link" href="docs/planilhas-atrio-manual-exemplo.pdf" target="_blank" rel="noopener">Manual das planilhas<span class="sr-only">: Abrir o PDF (abre em nova aba)</span></a></h3>
+          <p>Como as propostas chegam na planilha e no e-mail, como acompanhar cada uma, o Painel do mês, as visitas por imóvel e por que planilha não é banco de dados.</p>
+          <p class="mat-meta"><span>PDF · 13 páginas · 0,9 MB</span><span class="mat-acao" aria-hidden="true">Abrir o PDF</span></p>
+        </li>
+        <li class="mat">
+          <span class="mat-folha"><img src="img/atrio-relatorio-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <h3><a class="mat-link" href="docs/relatorio-acessibilidade-atrio-exemplo.pdf" target="_blank" rel="noopener">Relatório de acessibilidade<span class="sr-only">: Abrir o PDF (abre em nova aba)</span></a></h3>
+          <p>O que o site cumpre da WCAG 2.2 nível AA, critério por critério, incluindo a abertura, os filtros e o formulário, e como eu testei.</p>
+          <p class="mat-meta"><span>PDF · 15 páginas · 1,5 MB</span><span class="mat-acao" aria-hidden="true">Abrir o PDF</span></p>
+        </li>
+        <li class="mat">
+          <span class="mat-folha"><img src="img/atrio-kit-p1.webp" alt="" width="480" height="680" loading="lazy" decoding="async"></span>
+          <h3><a class="mat-link" href="docs/kit-whatsapp-google-atrio-exemplo.pdf" target="_blank" rel="noopener">Kit WhatsApp e Google<span class="sr-only">: Abrir o PDF (abre em nova aba)</span></a></h3>
+          <p>O passo a passo e os textos prontos para a imobiliária atender pelo WhatsApp Business e aparecer no Google Maps.</p>
+          <p class="mat-meta"><span>PDF · 17 páginas · 1,1 MB</span><span class="mat-acao" aria-hidden="true">Abrir o PDF</span></p>
+        </li>
+      </ul>
+    </div>
+    <div class="sp-bloco tr-custo"><h2 class="sp-h" id="trabalho-atrio-custo">Quanto custaria</h2><p class="tr-custo-intro">Se este fosse um cliente de verdade, sairia assim, pelos preços de hoje. O manual, o relatório de acessibilidade e o kit WhatsApp e Google vêm sem custo em todo site. O domínio fica à parte, cerca de R$ 40 por ano, pago direto no Registro.br.</p><table aria-labelledby="trabalho-atrio-custo"><thead><tr><th scope="col">O que entrou</th><th scope="col">Valor</th></tr></thead><tbody><tr><th scope="row">Site Cinematográfico<small>Conceito, abertura com movimento, direção de arte, imagens ilustrativas, 2 movimentos especiais e formulário</small></th><td>R$ 2.190</td></tr><tr><th scope="row">4 páginas a mais<small>Vitrine, página do imóvel (o mesmo modelo para todos), proposta e Sobre</small></th><td>R$ 840</td></tr><tr><th scope="row">Planilha das propostas<small>Painel do mês, visitas por imóvel e aviso por e-mail</small></th><td>R$ 180</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>R$ 3.210</td></tr><tr class="tr-promo"><th scope="row">Na promoção, com 25% <a href="#promocoes">(ver as condições)</a></th><td>R$ 2.410</td></tr></tfoot></table></div>
+    <div class="sp-bloco sp-colunas">
+      <div><h2 class="sp-h">O que o site faz</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ao rolar, a divisa do lote se desenha, a câmera desce e a casa aparece em traço e depois em foto, na frente da palavra ÁTRIO</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vitrine com busca e filtros por tipo, cidade e valor; a contagem é anunciada para leitores de tela e o endereço guarda os filtros</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cada imóvel tem a sua página: a foto do ambiente de um lado e a mesma foto desfocada do outro, com a lista de ambientes</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>A proposta muda as perguntas conforme o tipo, grava numa planilha com painel e avisa por e-mail, sem login nem banco de dados</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Só o bairro aparece; o endereço exato fica para a visita agendada</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menu de acessibilidade e, para quem pede menos movimento, a abertura já aparece parada no quadro final</li></ul></div>
+      <div><div class="sp-bilhete"><h2>Como eu testei</h2><ul class="sp-lista ok"><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Teste automático de acessibilidade (axe, WCAG 2.2 AA) nas 10 páginas, no celular e no computador, sem problemas</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Validadores de HTML (W3C e html-validate) sem erros</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Primeira carga com menos de 1 MB em todas as páginas</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Texto a 160% sem nada cortado e sem rolagem para o lado no celular</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tudo alcançável pelo teclado, com foco sempre visível</li><li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 13.2 9.4 19 20.8 4.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Formulário testado de ponta a ponta: a proposta chegou na planilha e o aviso, no e-mail</li></ul></div></div>
+    </div>
+    <p class="tr-outro">Veja também a <a href="#trabalho-fervo">Fervo</a>, uma kombucha com a lata em 3D, a <a href="#trabalho-black-garage">Black Garage</a>, em que o carro se abre na rolagem, e o <a href="#trabalho-cafe-vagar">Café Vagar</a>, uma cafeteria em que a rolagem conta uma história.</p>
+  </div>
+  <div class="sp-chamada"><div class="wrap"><h2>Quer um assim para o seu negócio?</h2><p>Me conta o que você precisa e eu te mando um diagnóstico gratuito em PDF, com as opções e os preços para o seu caso, sem compromisso. Respondo em até um dia útil.</p>
+    <div class="sp-botoes"><a class="btn" href="#pedir-diagnostico">Pedir diagnóstico</a><a class="btn btn-secundario" href="https://wa.me/5548984395620?text=Oi%2C%20Let%C3%ADcia%21%20Vi%20o%20trabalho%20%C3%81trio%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></div>
     <p class="sp-contato">WhatsApp: (48) 98439-5620 · E-mail: leticiabeasouza@gmail.com</p></div></div>
 </article>
 
@@ -2678,7 +2763,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       {k:['menu de acessibilidade','aumentar letra','aumento a letra','aumentar a letra','letra','letras','zoom','enxergar','ler melhor','contraste','fonte','ajustar o site','preferencias','configurar'],r:'Neste site você pode ajustar o tamanho das letras, o contraste, o espaçamento, parar as animações e mais. É só tocar no botão redondo com o bonequinho, no canto da tela.'},
       {k:['celular','mobile','smartphone','responsivo','tablet'],r:'Todo site é feito pensando primeiro no celular, porque é por ele que a maioria das pessoas procura um negócio. Testo em dois celulares antes de entregar.'},
       {k:['idioma','ingles','espanhol','outra lingua','traducao','gringo','turista'],r:'Por enquanto eu faço os sites só em português. Se o seu negócio precisa de outro idioma, me conta no diagnóstico que eu avalio.'},
-      {k:['exemplo','exemplos','portfolio','trabalhos','ja fez','clientes'],r:'Estão na seção Trabalhos: o Café Vagar, um site de cafeteria em que a rolagem conta uma história, o JAMBO, um cardápio de açaí com montador de copo e pedido pelo WhatsApp, o fio, um estúdio de sobrancelhas com agendamento pelo WhatsApp, a Black Garage, uma estética automotiva em que o carro se abre na rolagem, e a Fervo, uma kombucha com a lata em 3D que troca de sabor. Este próprio site também mostra o meu jeito de trabalhar.'},
+      {k:['exemplo','exemplos','portfolio','trabalhos','ja fez','clientes'],r:'Estão na seção Trabalhos: o Café Vagar, um site de cafeteria em que a rolagem conta uma história, o JAMBO, um cardápio de açaí com montador de copo e pedido pelo WhatsApp, o fio, um estúdio de sobrancelhas com agendamento pelo WhatsApp, a Black Garage, uma estética automotiva em que o carro se abre na rolagem, a Fervo, uma kombucha com a lata em 3D que troca de sabor, e a Átrio, uma imobiliária com vitrine de imóveis e proposta que chega numa planilha. Este próprio site também mostra o meu jeito de trabalhar.'},
       {k:['quem e voce','sobre voce','leticia','formacao','experiencia','estudou'],r:'A Letícia é de Palhoça (SC), está no último semestre de Sistemas de Informação, tem formação técnica em desenvolvimento de sistemas e pesquisa acessibilidade. Tem mais na seção "Curiosa desde pequena", com os links do LinkedIn e do Lattes.'},
       {k:['liza','cachorro','cachorra','labradora','au'],r:'Sou eu! A Liza, labradora de 15 anos e gerente de qualidade da Letícia. Supervisiono tudo, principalmente os lanches.'},
       {k:['horario','atendimento','responde','resposta','fim de semana','sabado','domingo'],r:'A Letícia responde em até um dia útil, pelo WhatsApp ou e-mail.'},
