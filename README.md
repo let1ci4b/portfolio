@@ -58,7 +58,7 @@
 
 ## Qualidade
 
-Testes feitos em 23/11/2026, no computador, com a página servida localmente.
+Testes feitos em 11/12/2026, no computador, com a página servida localmente.
 
 | Teste | Resultado |
 |---|---|
