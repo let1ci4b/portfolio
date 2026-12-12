@@ -6,7 +6,7 @@
 
 **Site da minha marca: sites, cardápios com pedido pelo WhatsApp, materiais e planilhas simples e acessíveis para pequenos negócios de todo o Brasil**
 
-[**Ver o site**](https://portfolio-85x.pages.dev/) &nbsp;·&nbsp; [Declaração de acessibilidade](https://portfolio-85x.pages.dev/#acessibilidade-declaracao) &nbsp;·&nbsp; [Privacidade](https://portfolio-85x.pages.dev/#privacidade)
+[**Ver o site**](https://leticiabeatriz.dev.br/) &nbsp;·&nbsp; [Declaração de acessibilidade](https://leticiabeatriz.dev.br/#acessibilidade-declaracao) &nbsp;·&nbsp; [Privacidade](https://leticiabeatriz.dev.br/#privacidade)
 
 ![Status](https://img.shields.io/badge/status-em_construção-F6DCDD?style=flat-square&labelColor=6B1E2E)
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-6B1E2E?style=flat-square)
@@ -128,7 +128,7 @@ sitemap.xml    lista de páginas para o Google
 
 ## Publicar
 
-**Cloudflare Pages (oficial):** cada envio para a branch `main` publica o site em https://portfolio-85x.pages.dev/ em cerca de 1 minuto.
+**Cloudflare Pages (oficial):** cada envio para a branch `main` publica o site em https://leticiabeatriz.dev.br/ (domínio próprio; o endereço antigo portfolio-85x.pages.dev continua funcionando, mas fica fora do Google) em cerca de 1 minuto.
 
 Para refazer o projeto no Cloudflare:
 

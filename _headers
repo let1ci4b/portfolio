@@ -1,2 +1,9 @@
 /img/*
   Cache-Control: public, max-age=2592000
+
+# Endereço antigo e prévias do Cloudflare fora do Google (o oficial é leticiabeatriz.dev.br)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
