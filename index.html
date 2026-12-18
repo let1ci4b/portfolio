@@ -808,7 +808,7 @@ html.vendo-servico #conteudo > :not(.servicos-paginas),html.vendo-servico .trilh
 .sp-botoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .sp-chamada .btn{border-color:var(--creme);background:var(--creme);color:var(--cereja)}
 .sp-contato{margin-top:18px;font-size:16px}
-/* pedir diagnóstico: formulário do Tally num bilhete de papel */
+/* pedir diagnóstico: formulário próprio num bilhete de papel */
 .pp-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"cabeca folha" "como folha";grid-template-rows:auto 1fr;column-gap:56px;align-items:start;padding:12px 0 64px}
 .pp-cabeca{grid-area:cabeca}.pp-como{grid-area:como}.pp-folha{grid-area:folha}
 .pp-passos{list-style:none;padding:0;margin:28px 0 0;counter-reset:pp}
@@ -820,7 +820,26 @@ html.vendo-servico #conteudo > :not(.servicos-paginas),html.vendo-servico .trilh
 .pp-conversa a{color:var(--vinho);font-weight:700}
 .pp-folha{background:#fff;padding:40px 28px 24px;box-shadow:0 14px 30px rgba(74,20,32,.14);position:relative;border-radius:4px 8px 6px 10px}
 .pp-folha::before{content:"";position:absolute;top:-14px;left:40%;width:110px;height:28px;background:rgba(199,223,236,.9);transform:rotate(-4deg)}
-.pp-folha iframe{display:block;width:100%;min-height:640px;border:0}
+.pp-form{display:flex;flex-direction:column;gap:4px}
+.pp-form>label{font-weight:700;margin-top:14px}
+.pp-form>label:first-child{margin-top:0}
+.pp-form>input{font:inherit;padding:10px 14px;min-height:48px;border-radius:12px;border:2px solid var(--cereja);background:#fff;color:var(--cereja)}
+.pp-form>input:focus-visible{outline:3px solid var(--vinho);outline-offset:2px}
+.pp-fieldset{border:2px solid var(--cereja);border-radius:16px;padding:14px 16px;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.pp-fieldset[hidden]{display:none}
+.pp-fieldset legend{font-weight:700;padding:0 6px}
+.pp-legenda-nota{font-size:15px;margin:-4px 0 4px;color:var(--texto-suave,var(--cereja))}
+.pp-check,.pp-radio{display:flex;align-items:flex-start;gap:10px;font-weight:400;cursor:pointer}
+.pp-check input,.pp-radio input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--vinho)}
+.pp-concordo{margin-top:16px;font-weight:700}
+.pp-isca{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
+.pp-campo-erro{color:var(--cereja);font-weight:700;margin:10px 0 0;min-height:0}
+.pp-campo-erro:empty{display:none}
+.pp-botoes-form{margin-top:18px}
+.pp-botoes-form button{cursor:pointer;font:inherit;min-height:48px;padding:10px 28px;border-radius:var(--raio-pilula);border:0}
+.pp-botoes-form button:disabled{opacity:.6;cursor:wait}
+.pp-sucesso{padding:8px 0}
+.pp-sucesso h2{font-family:var(--font-display);margin:0 0 8px}
 .pp-abrir{margin:14px 0 0;font-size:16px}
 .pp-abrir a{color:var(--vinho);font-weight:700}
 @media (max-width:860px){.pp-grade{grid-template-columns:1fr;grid-template-areas:"cabeca" "folha" "como";row-gap:36px}.pp-folha{padding:32px 14px 18px;margin:0 -8px}}
@@ -2373,9 +2392,65 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     <div class="pp-grade">
         <header class="sp-hero pp-cabeca"><p class="sp-rotulo">gratuito e sem compromisso</p><h1 id="pedir-diagnostico-t">Pedir um diagnóstico</h1><p class="sp-intro">Responda algumas perguntas rápidas sobre o seu negócio. Leva uns 2 minutos, é gratuito e não obriga você a nada.</p></header>
       <div class="pp-folha">
-        <iframe id="pp-form" data-tally-src="https://tally.so/embed/bZerg0?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" height="640" title="Formulário de pedido de diagnóstico"></iframe>
-        <p class="pp-aviso">Ao enviar, suas respostas chegam só para mim, pelo Tally, e servem só para preparar o seu diagnóstico. Veja a <a href="#privacidade">Política de privacidade</a>.</p>
-        <p class="pp-abrir">O formulário não apareceu? <a href="https://tally.so/r/bZerg0" target="_blank" rel="noopener">Abra numa nova aba<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+        <form class="pp-form" id="pp-form" novalidate>
+          <label for="pp-nome">Seu nome</label>
+          <input id="pp-nome" name="nome" type="text" autocomplete="name" required>
+
+          <label for="pp-whats">WhatsApp</label>
+          <input id="pp-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 90000-0000" required>
+
+          <label for="pp-negocio">Nome do negócio e cidade</label>
+          <input id="pp-negocio" name="negocio" type="text" required>
+
+          <label for="pp-frase">Em uma frase: o que o seu negócio faz?</label>
+          <input id="pp-frase" name="frase" type="text" required>
+
+          <fieldset class="pp-fieldset">
+            <legend>O que você gostaria de ter? (marque quantas quiser)</legend>
+            <label class="pp-check"><input type="checkbox" name="opcoes" value="Um site">Um site</label>
+            <label class="pp-check"><input type="checkbox" name="opcoes" value="Cardápio ou catálogo com pedido pelo WhatsApp">Cardápio ou catálogo com pedido pelo WhatsApp</label>
+            <label class="pp-check"><input type="checkbox" name="opcoes" value="Aparecer no Google Maps e organizar o WhatsApp Business">Aparecer no Google Maps e organizar o WhatsApp Business</label>
+            <label class="pp-check"><input type="checkbox" name="opcoes" value="Material em PDF (cardápio, catálogo, manual)">Material em PDF (cardápio, catálogo, manual)</label>
+            <label class="pp-check"><input type="checkbox" name="opcoes" value="Planilha para organizar o negócio">Planilha para organizar o negócio</label>
+            <label class="pp-check"><input type="checkbox" name="opcoes" value="Não sei, quero uma sugestão">Não sei, quero uma sugestão</label>
+          </fieldset>
+
+          <fieldset class="pp-fieldset" id="pp-fieldset-jeito" hidden>
+            <legend>Qual destes jeitos de site combina mais com você?</legend>
+            <label class="pp-radio"><input type="radio" name="jeito" value="Direto e claro">Direto e claro</label>
+            <label class="pp-radio"><input type="radio" name="jeito" value="Com movimento">Com movimento</label>
+            <label class="pp-radio"><input type="radio" name="jeito" value="Cinematográfico (entra na cena ao rolar)">Cinematográfico (entra na cena ao rolar)</label>
+            <label class="pp-radio"><input type="radio" name="jeito" value="Não sei">Não sei</label>
+          </fieldset>
+
+          <fieldset class="pp-fieldset">
+            <legend>Quanto você pensa em investir?</legend>
+            <p class="pp-legenda-nota">Fique tranquilo(a): isso não limita as suas opções. Todo diagnóstico traz uma opção mais em conta, que funciona bem. A resposta só me ajuda a saber se também vale mostrar opções mais completas.</p>
+            <label class="pp-radio"><input type="radio" name="investimento" value="Até R$ 1.000" required>Até R$ 1.000</label>
+            <label class="pp-radio"><input type="radio" name="investimento" value="De R$ 1.000 a R$ 2.500">De R$ 1.000 a R$ 2.500</label>
+            <label class="pp-radio"><input type="radio" name="investimento" value="Acima de R$ 2.500">Acima de R$ 2.500</label>
+            <label class="pp-radio"><input type="radio" name="investimento" value="Prefiro ver as opções">Prefiro ver as opções</label>
+          </fieldset>
+
+          <label for="pp-instagram">Instagram ou site atual (se tiver)</label>
+          <input id="pp-instagram" name="instagram" type="text">
+
+          <label class="pp-check pp-concordo"><input type="checkbox" id="pp-concordo" name="concordo" required>Concordo que meus dados sejam usados só para preparar o diagnóstico.</label>
+
+          <div class="pp-isca" aria-hidden="true">
+            <label for="pp-site-web">Deixe este campo em branco</label>
+            <input type="text" id="pp-site-web" name="site_web" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" id="pp-abriu-em" name="abriu_em">
+
+          <p class="pp-campo-erro" id="pp-erro" aria-live="assertive"></p>
+          <div class="pp-botoes-form"><button type="submit" class="btn btn-principal" id="pp-enviar">Enviar</button></div>
+        </form>
+        <div class="pp-sucesso" id="pp-sucesso" hidden tabindex="-1" role="status">
+          <h2>Recebi, obrigada!</h2>
+          <p>Te mando o diagnóstico em PDF pelo WhatsApp em até 3 dias úteis. Se eu tiver alguma dúvida, te chamo por lá.</p>
+        </div>
+        <p class="pp-aviso">Ao enviar, suas respostas chegam só para mim e servem só para preparar o seu diagnóstico. Veja a <a href="#privacidade">Política de privacidade</a>.</p>
       </div>
       <div class="pp-como">
         <ol class="pp-passos">
@@ -2413,10 +2488,6 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         <li>navegação só pelo teclado;</li>
         <li>texto a 160% pelo menu, em telas de 320, 375 e 1280&nbsp;px.</li>
       </ul>
-      <h2 class="sp-h">O que ainda tem limitação</h2>
-      <ul class="doc-lista">
-        <li>O formulário de "Pedir diagnóstico" é do Tally, outra empresa, e a acessibilidade dele depende dela. Se tiver qualquer dificuldade, você pode me pedir o diagnóstico pelo WhatsApp ou por e-mail.</li>
-      </ul>
       <h2 class="sp-h">Encontrou alguma barreira?</h2>
       <p>Me conte o que aconteceu e em qual parte do site, que eu corrijo e te respondo: WhatsApp <a href="https://wa.me/5548984395620" target="_blank" rel="noopener">(48) 98439-5620<span class="sr-only"> (abre em nova aba)</span></a> ou e-mail <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a>.</p>
     </div>
@@ -2431,7 +2502,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       <p>Letícia Beatriz Souza, pessoa física, de Palhoça (SC). Para qualquer assunto sobre os seus dados: <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a> ou WhatsApp <a href="https://wa.me/5548984395620" target="_blank" rel="noopener">(48) 98439-5620<span class="sr-only"> (abre em nova aba)</span></a>.</p>
       <h2 class="sp-h">Quais dados eu recebo e para quê</h2>
       <ul class="doc-lista">
-        <li><strong>Formulário "Pedir diagnóstico":</strong> seu nome, WhatsApp, nome e cidade do negócio, o que o negócio faz, o que você gostaria de ter, quanto pensa investir e, se quiser, o seu Instagram ou site. Uso só para analisar o seu pedido e te mandar o diagnóstico. Antes de enviar, você confirma que concorda com esse uso.</li>
+        <li><strong>Formulário "Pedir diagnóstico":</strong> seu nome, WhatsApp, nome e cidade do negócio, o que o negócio faz, o que você gostaria de ter, quanto pensa investir e, se quiser, o seu Instagram ou site. O formulário é meu, dentro do próprio site; as respostas vão direto para uma planilha e um e-mail meus, no Google, sem passar por outra empresa. Uso só para analisar o seu pedido e te mandar o diagnóstico. Antes de enviar, você confirma que concorda com esse uso.</li>
         <li><strong>Mensagens por WhatsApp ou e-mail:</strong> os botões do site só abrem o seu aplicativo com uma mensagem pronta. Nada fica salvo no site; eu recebo apenas o que você decidir enviar.</li>
         <li><strong>Visitas ao site:</strong> para saber quantas pessoas visitam e quais páginas são mais vistas, uso o Cloudflare Web Analytics, que não usa cookies e não identifica você.</li>
         <li><strong>Suas escolhas no menu de acessibilidade</strong> ficam guardadas só no seu navegador. Eu não recebo essas informações.</li>
@@ -2440,8 +2511,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       <h2 class="sp-h">Quem mais tem acesso</h2>
       <p>Só as ferramentas que fazem o site e o formulário funcionarem, e apenas para isso:</p>
       <ul class="doc-lista">
-        <li><strong>Tally</strong>, que recebe as respostas do formulário;</li>
-        <li><strong>Google</strong>, onde ficam o meu e-mail e a planilha com as respostas, e de onde vêm as fontes do site;</li>
+        <li><strong>Google</strong>, onde roda o script que recebe o formulário, onde ficam o meu e-mail e a planilha com as respostas, e de onde vêm as fontes do site;</li>
         <li><strong>Cloudflare</strong>, que hospeda o site e conta as visitas;</li>
         <li><strong>WhatsApp (Meta)</strong>, quando você me chama por lá.</li>
       </ul>
@@ -2585,17 +2655,68 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     }
     addEventListener('hashchange',rota); rota();
   })();
-  // formulário do Tally: só carrega quando a pessoa abre "Pedir diagnóstico"
+  // formulário de pedir diagnóstico: próprio, sem serviço de fora
   (function(){
-    var f=document.getElementById('pp-form'); if(!f) return; var carregado=false;
-    function carrega(){
-      if(carregado || (location.hash!=='#pedir-diagnostico' && location.hash!=='#pedir-proposta')) return; carregado=true;
-      var sc=document.createElement('script'); sc.src='https://tally.so/widgets/embed.js'; sc.async=true;
-      sc.onload=function(){ if(window.Tally) window.Tally.loadEmbeds(); else f.src=f.dataset.tallySrc; };
-      sc.onerror=function(){ f.src=f.dataset.tallySrc; };
-      document.body.appendChild(sc);
+    var form=document.getElementById('pp-form'); if(!form) return;
+    var ENDPOINT='COLOQUE_AQUI_A_URL_DO_APPS_SCRIPT';
+    var erro=document.getElementById('pp-erro');
+    var sucesso=document.getElementById('pp-sucesso');
+    var fieldsetJeito=document.getElementById('pp-fieldset-jeito');
+    var abriuEm=document.getElementById('pp-abriu-em');
+    var enviar=document.getElementById('pp-enviar');
+    abriuEm.value=Date.now();
+
+    function opcoesMarcadas(){
+      return Array.prototype.slice.call(form.querySelectorAll('input[name="opcoes"]:checked')).map(function(i){return i.value;});
     }
-    addEventListener('hashchange',carrega); carrega();
+    function atualizaJeito(){
+      var marcadas=opcoesMarcadas();
+      var mostra=marcadas.indexOf('Um site')>-1 || marcadas.indexOf('Não sei, quero uma sugestão')>-1;
+      fieldsetJeito.hidden=!mostra;
+      var radios=fieldsetJeito.querySelectorAll('input[name="jeito"]');
+      radios.forEach(function(r,i){ r.required = mostra && i===0; });
+    }
+    form.querySelectorAll('input[name="opcoes"]').forEach(function(cb){ cb.addEventListener('change',atualizaJeito); });
+
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      erro.textContent='';
+      var marcadas=opcoesMarcadas();
+      if(marcadas.length===0){
+        erro.textContent='Marque pelo menos uma opção em "O que você gostaria de ter?".';
+        form.querySelector('input[name="opcoes"]').focus();
+        return;
+      }
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      if(ENDPOINT.indexOf('http')!==0){
+        erro.textContent='O formulário ainda não está ligado. Me chame pelo WhatsApp, por favor: (48) 98439-5620.';
+        return;
+      }
+      var dados={
+        nome: form.nome.value.trim(),
+        whatsapp: form.whatsapp.value.trim(),
+        negocio: form.negocio.value.trim(),
+        frase: form.frase.value.trim(),
+        opcoes: marcadas,
+        jeito: fieldsetJeito.hidden ? '' : (form.jeito.value||''),
+        investimento: form.investimento.value||'',
+        instagram: form.instagram.value.trim(),
+        concordo: form.concordo.checked,
+        site_web: form.site_web.value,
+        abriu_em: abriuEm.value
+      };
+      enviar.disabled=true; enviar.textContent='Enviando...';
+      fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
+        .then(function(){
+          form.hidden=true;
+          sucesso.hidden=false;
+          sucesso.focus();
+        })
+        .catch(function(){
+          enviar.disabled=false; enviar.textContent='Enviar';
+          erro.textContent='Não consegui enviar agora. Confira a internet e tente de novo, ou me chame pelo WhatsApp: (48) 98439-5620.';
+        });
+    });
   })();
   // linha do tempo
   var itens = document.querySelectorAll('#caminho li');
