@@ -38,7 +38,7 @@
 
 - **Colagem feita à mão.** Fotos recortadas, rabiscos desenhados por mim e anotações em letra cursiva. A Liza, minha labradora, aparece pela página toda.
 - **Uma tela para cada serviço.** Cada um dos 6 serviços tem a sua página, com o que inclui, o preço, o que o cliente envia e como funciona. As telas abrem por âncora (`#servico-...`), e o botão "voltar" do celular funciona.
-- **Pedir o diagnóstico gratuito sem sair do site.** O formulário do Tally fica embutido numa tela própria (`#pedir-diagnostico`; o endereço antigo `#pedir-proposta` continua funcionando), só carrega quando a pessoa abre essa tela e traz um aviso curto com link para a Política de privacidade.
+- **Pedir o diagnóstico gratuito sem sair do site.** Formulário próprio (sem serviço de fora), numa tela própria (`#pedir-diagnostico`; o endereço antigo `#pedir-proposta` continua funcionando): honeypot e tempo mínimo contra robôs, envio para um Google Apps Script que grava na planilha e manda e-mail, e um aviso curto com link para a Política de privacidade.
 - **Galeria de trabalhos.** Cada trabalho aparece como a tela do site, com os PDFs entregues atrás. Passar o mouse toca a abertura do site (no celular, toca uma vez quando aparece). Clicar abre a tela do projeto com tudo o que foi entregue: site, manuais, cardápio, planilhas e kit, cada um com o PDF.
 - **Perguntas frequentes com a Liza.** Respostas prontas sobre cerca de 50 assuntos, sem inteligência artificial e sem coletar dados.
 - **Menu de acessibilidade.** Texto de 90% a 160%, alto contraste, fonte mais legível, mais espaço entre linhas, destaque de links e parar animações. As escolhas ficam salvas no navegador e são aplicadas antes de a página aparecer. Com texto grande, a galeria vira uma coluna só.
@@ -78,7 +78,7 @@ Testes feitos em 11/12/2026, no computador, com a página servida localmente.
 | **Base** | HTML, CSS e JavaScript escritos à mão, sem framework e sem etapa de montagem: o que está no repositório é o que vai para o ar |
 | **Animações** | CSS e JavaScript próprios (prévias dos trabalhos, Liza que passeia, rabiscos que se desenham) |
 | **Conteúdo** | Tudo no `index.html`. Fontes do Google Fonts: Fraunces (títulos), Atkinson Hyperlegible Next (texto) e Caveat (anotações) |
-| **Formulário** | [Tally](https://tally.so), embutido na tela "Pedir diagnóstico" |
+| **Formulário** | Próprio (HTML/JS), na tela "Pedir diagnóstico"; recebido por um Google Apps Script |
 | **Hospedagem** | [Cloudflare Pages](https://pages.cloudflare.com), publicado a cada envio para a branch `main` |
 | **Métricas** | Cloudflare Web Analytics, que não usa cookies (ligar no painel do Cloudflare, se ainda não estiver ligado) |
 
@@ -142,7 +142,7 @@ Para refazer o projeto no Cloudflare:
 - **Design, código e conteúdo:** Letícia Beatriz.
 - **Fotos e desenhos:** meus. Não podem ser reutilizados sem autorização.
 - **Fontes:** Fraunces, Atkinson Hyperlegible Next e Caveat, pelo Google Fonts, sob a licença SIL Open Font License.
-- **Formulário:** Tally.
+- **Formulário:** próprio, recebido por um Google Apps Script da Letícia.
 
 <br>
 

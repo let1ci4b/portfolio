@@ -807,7 +807,7 @@ html.vendo-servico #conteudo > :not(.servicos-paginas),html.vendo-servico .trilh
 .sp-botoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .sp-chamada .btn{border-color:var(--creme);background:var(--creme);color:var(--cereja)}
 .sp-contato{margin-top:18px;font-size:16px}
-/* pedir diagnóstico: formulário do Tally num bilhete de papel */
+/* pedir diagnóstico: formulário próprio num bilhete de papel */
 .pp-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"cabeca folha" "como folha";grid-template-rows:auto 1fr;column-gap:56px;align-items:start;padding:12px 0 64px}
 .pp-cabeca{grid-area:cabeca}.pp-como{grid-area:como}.pp-folha{grid-area:folha}
 .pp-passos{list-style:none;padding:0;margin:28px 0 0;counter-reset:pp}
@@ -819,7 +819,6 @@ html.vendo-servico #conteudo > :not(.servicos-paginas),html.vendo-servico .trilh
 .pp-conversa a{color:var(--vinho);font-weight:700}
 .pp-folha{background:#fff;padding:40px 28px 24px;box-shadow:0 14px 30px rgba(74,20,32,.14);position:relative;border-radius:4px 8px 6px 10px}
 .pp-folha::before{content:"";position:absolute;top:-14px;left:40%;width:110px;height:28px;background:rgba(199,223,236,.9);transform:rotate(-4deg)}
-.pp-folha iframe{display:block;width:100%;min-height:640px;border:0}
 .pp-abrir{margin:14px 0 0;font-size:16px}
 .pp-abrir a{color:var(--vinho);font-weight:700}
 @media (max-width:860px){.pp-grade{grid-template-columns:1fr;grid-template-areas:"cabeca" "folha" "como";row-gap:36px}.pp-folha{padding:32px 14px 18px;margin:0 -8px}}
