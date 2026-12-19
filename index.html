@@ -1063,6 +1063,8 @@ html.liza-andando .passeio.esperando{opacity:0;pointer-events:none}
 .proj--fervo .proj-tela{transform:rotate(-1deg)}
 .proj--atrio{grid-column:8 / 13;margin-top:120px}
 .proj--atrio .proj-tela{transform:rotate(1.2deg)}
+.proj--prumo{grid-column:1 / 8}
+.proj--prumo .proj-tela{transform:rotate(-1deg)}
 .proj--seu{grid-column:4 / 10;margin-top:0;align-self:start;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--rosa);border:3px solid var(--cereja);border-radius:var(--raio-blob);padding:28px 32px;box-shadow:8px 8px 0 var(--cereja)}
 .proj--seu .proj-seu-rabisco{width:110px}
 .proj-figura{position:relative;isolation:isolate;padding-top:76px}
@@ -1111,7 +1113,7 @@ html.liza-andando .passeio.esperando{opacity:0;pointer-events:none}
 .proj--seu .proj-texto>p{margin-bottom:16px}
 @media (max-width:900px){
   .galeria{grid-template-columns:minmax(0,1fr);gap:64px;margin-top:40px}
-  .proj--jambo,.proj--cafe,.proj--fio,.proj--bg,.proj--fervo,.proj--atrio,.proj--seu{grid-column:1 / -1;margin-top:0}
+  .proj--jambo,.proj--cafe,.proj--fio,.proj--bg,.proj--fervo,.proj--atrio,.proj--prumo,.proj--seu{grid-column:1 / -1;margin-top:0}
   .proj--seu{grid-template-columns:minmax(0,96px) minmax(0,1fr);padding:24px;gap:20px}
 }
 @media (max-width:480px){
@@ -1369,6 +1371,19 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
           <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
       </li>
+      <li class="proj proj--mini">
+        <div class="proj-tela" aria-hidden="true">
+          <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">prumo-dmx.pages.dev</span></span>
+          <span class="proj-quadro">
+            <img class="proj-poster" src="img/abertura-prumo.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-prumo">Prumo Fisioterapia<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>O pacote de entrada, sem adicionais: um consultório com serviços, horários e agendamento pelo WhatsApp.</p>
+          <span class="mini-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </li>
       <li class="proj proj--mini proj--mini-seu">
         <span class="proj-seu-rabisco" aria-hidden="true"><svg class="doodle rabisco r-estrela-cadente" viewBox="0 0 326 306" focusable="false"><use href="img/rabiscos-2026-12-03.svg#r-estrela-cadente"/></svg></span>
         <div class="proj-texto">
@@ -1380,7 +1395,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
       </ul>
       <div class="tb-rodape">
         <div class="carrossel-ctrl"><button type="button" class="tb-ant" aria-controls="tb-trilho"><span class="sr-only">Trabalho anterior</span><span aria-hidden="true">←</span></button><button type="button" class="tb-prox" aria-controls="tb-trilho"><span class="sr-only">Próximo trabalho</span><span aria-hidden="true">→</span></button></div>
-        <a class="btn btn-secundario tb-todos" href="#todos-os-trabalhos">Ver todos os trabalhos <span class="tb-conta">6</span></a>
+        <a class="btn btn-secundario tb-todos" href="#todos-os-trabalhos">Ver todos os trabalhos <span class="tb-conta">7</span></a>
       </div>
     </div>
   </div>
@@ -1987,6 +2002,23 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
           <h3><a class="proj-link" href="#trabalho-atrio">Átrio Imóveis · imobiliária<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
           <p>Ao rolar, a câmera desce do terreno até a casa. Tem vitrine com busca e filtros, uma página para cada imóvel e a proposta chega numa planilha com painel.</p>
           <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site com várias páginas</li><li>Planilha com painel</li><li>Kit WhatsApp e Google</li><li>Manuais e relatório</li></ul>
+          <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
+        </div>
+      </article>
+      <article class="proj proj--prumo">
+        <div class="proj-figura">
+          <span class="proj-papeis" aria-hidden="true"><img src="img/prumo-kit-p1.webp" alt="" width="480" height="679" loading="lazy" decoding="async"><img src="img/prumo-relatorio-p1.webp" alt="" width="480" height="679" loading="lazy" decoding="async"><img src="img/prumo-manual-p1.webp" alt="" width="480" height="679" loading="lazy" decoding="async"></span>
+          <div class="proj-tela" aria-hidden="true">
+            <span class="proj-barra"><span class="proj-bolinhas"><i></i><i></i><i></i></span><span class="proj-url">prumo-dmx.pages.dev</span></span>
+            <span class="proj-quadro">
+              <img class="proj-poster" src="img/abertura-prumo.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+        <div class="proj-texto">
+          <h3><a class="proj-link" href="#trabalho-prumo">Prumo Fisioterapia<span class="sr-only">: ver o projeto e os materiais</span></a></h3>
+          <p>O pacote de entrada, sem nenhum adicional: um consultório com início, serviços, horários, como chegar e agendamento pelo WhatsApp.</p>
+          <ul class="fitas proj-fitas" aria-label="O que foi entregue"><li>Site de uma página</li><li>Kit WhatsApp e Google</li><li>Manual e relatório</li></ul>
           <span class="proj-abrir" aria-hidden="true">Ver o projeto</span>
         </div>
       </article>
