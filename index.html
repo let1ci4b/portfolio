@@ -835,6 +835,15 @@ html.vendo-servico #conteudo > :not(.servicos-paginas),html.vendo-servico .trilh
 .pp-isca{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
 .pp-campo-erro{color:var(--cereja);font-weight:700;margin:10px 0 0;min-height:0}
 .pp-campo-erro:empty{display:none}
+.pp-aviso-obrig{margin:0 0 6px;font-size:16px;color:var(--texto-suave)}
+.pp-obrig{color:var(--vinho);font-weight:700}
+.pp-opcional{font-weight:400;color:var(--texto-suave)}
+.pp-erro-campo{color:var(--cereja);font-weight:700;font-size:16px;line-height:22px;margin:2px 0 0}
+.pp-erro-campo:empty{display:none}
+.pp-erro-campo::before{content:"⚠ "}
+.pp-form>input[aria-invalid="true"]{border-width:3px;background:#fff4f4}
+.pp-fieldset[data-erro="sim"]{border-width:3px;background:#fff4f4}
+.pp-check[data-erro="sim"],.pp-radio[data-erro="sim"]{outline:3px solid var(--cereja);outline-offset:4px;border-radius:6px}
 .pp-botoes-form{margin-top:18px}
 .pp-botoes-form button{cursor:pointer;font:inherit;min-height:48px;padding:10px 28px;border-radius:var(--raio-pilula);border:0}
 .pp-botoes-form button:disabled{opacity:.6;cursor:wait}
@@ -2479,49 +2488,59 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         <header class="sp-hero pp-cabeca"><p class="sp-rotulo">gratuito e sem compromisso</p><h1 id="pedir-diagnostico-t">Pedir um diagnóstico</h1><p class="sp-intro">Responda algumas perguntas rápidas sobre o seu negócio. Leva uns 2 minutos, é gratuito e não obriga você a nada.</p></header>
       <div class="pp-folha">
         <form class="pp-form" id="pp-form" novalidate>
-          <label for="pp-nome">Seu nome</label>
-          <input id="pp-nome" name="nome" type="text" autocomplete="name" required>
+          <p class="pp-aviso-obrig">Os campos com <span class="pp-obrig">*</span> são obrigatórios. Os outros você responde só se quiser.</p>
 
-          <label for="pp-whats">WhatsApp</label>
-          <input id="pp-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 90000-0000" required>
+          <label for="pp-nome">Seu nome <span class="pp-obrig" aria-hidden="true">*</span></label>
+          <input id="pp-nome" name="nome" type="text" autocomplete="name" required aria-required="true" aria-describedby="pp-erro-nome">
+          <p class="pp-erro-campo" id="pp-erro-nome"></p>
 
-          <label for="pp-negocio">Nome do negócio e cidade</label>
-          <input id="pp-negocio" name="negocio" type="text" required>
+          <label for="pp-whats">WhatsApp <span class="pp-obrig" aria-hidden="true">*</span></label>
+          <input id="pp-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 90000-0000" required aria-required="true" aria-describedby="pp-erro-whats">
+          <p class="pp-erro-campo" id="pp-erro-whats"></p>
 
-          <label for="pp-frase">Em uma frase: o que o seu negócio faz?</label>
-          <input id="pp-frase" name="frase" type="text" required>
+          <label for="pp-negocio">Nome do negócio e cidade <span class="pp-obrig" aria-hidden="true">*</span></label>
+          <input id="pp-negocio" name="negocio" type="text" required aria-required="true" aria-describedby="pp-erro-negocio">
+          <p class="pp-erro-campo" id="pp-erro-negocio"></p>
 
-          <fieldset class="pp-fieldset">
-            <legend>O que você gostaria de ter? (marque quantas quiser)</legend>
+          <label for="pp-frase">Em uma frase: o que o seu negócio faz? <span class="pp-obrig" aria-hidden="true">*</span></label>
+          <input id="pp-frase" name="frase" type="text" required aria-required="true" aria-describedby="pp-erro-frase">
+          <p class="pp-erro-campo" id="pp-erro-frase"></p>
+
+          <fieldset class="pp-fieldset" id="pp-fieldset-opcoes" aria-describedby="pp-erro-opcoes">
+            <legend>O que você gostaria de ter? (marque quantas quiser) <span class="pp-obrig" aria-hidden="true">*</span><span class="sr-only"> Obrigatório.</span></legend>
             <label class="pp-check"><input type="checkbox" name="opcoes" value="Um site">Um site</label>
             <label class="pp-check"><input type="checkbox" name="opcoes" value="Cardápio ou catálogo com pedido pelo WhatsApp">Cardápio ou catálogo com pedido pelo WhatsApp</label>
             <label class="pp-check"><input type="checkbox" name="opcoes" value="Aparecer no Google Maps e organizar o WhatsApp Business">Aparecer no Google Maps e organizar o WhatsApp Business</label>
             <label class="pp-check"><input type="checkbox" name="opcoes" value="Material em PDF (cardápio, catálogo, manual)">Material em PDF (cardápio, catálogo, manual)</label>
             <label class="pp-check"><input type="checkbox" name="opcoes" value="Planilha para organizar o negócio">Planilha para organizar o negócio</label>
             <label class="pp-check"><input type="checkbox" name="opcoes" value="Não sei, quero uma sugestão">Não sei, quero uma sugestão</label>
+            <p class="pp-erro-campo" id="pp-erro-opcoes"></p>
           </fieldset>
 
-          <fieldset class="pp-fieldset" id="pp-fieldset-jeito" hidden>
-            <legend>Qual destes jeitos de site combina mais com você?</legend>
+          <fieldset class="pp-fieldset" id="pp-fieldset-jeito" aria-describedby="pp-erro-jeito" hidden>
+            <legend>Qual destes jeitos de site combina mais com você? <span class="pp-obrig" aria-hidden="true">*</span><span class="sr-only"> Obrigatório.</span></legend>
             <label class="pp-radio"><input type="radio" name="jeito" value="Direto e claro">Direto e claro</label>
             <label class="pp-radio"><input type="radio" name="jeito" value="Com movimento">Com movimento</label>
             <label class="pp-radio"><input type="radio" name="jeito" value="Cinematográfico (entra na cena ao rolar)">Cinematográfico (entra na cena ao rolar)</label>
             <label class="pp-radio"><input type="radio" name="jeito" value="Não sei">Não sei</label>
+            <p class="pp-erro-campo" id="pp-erro-jeito"></p>
           </fieldset>
 
-          <fieldset class="pp-fieldset">
-            <legend>Quanto você pensa em investir?</legend>
+          <fieldset class="pp-fieldset" id="pp-fieldset-investimento" aria-describedby="pp-erro-investimento">
+            <legend>Quanto você pensa em investir? <span class="pp-obrig" aria-hidden="true">*</span><span class="sr-only"> Obrigatório.</span></legend>
             <p class="pp-legenda-nota">Fique tranquilo(a): isso não limita as suas opções. Todo diagnóstico traz uma opção mais em conta, que funciona bem. A resposta só me ajuda a saber se também vale mostrar opções mais completas.</p>
-            <label class="pp-radio"><input type="radio" name="investimento" value="Até R$ 1.000" required>Até R$ 1.000</label>
+            <label class="pp-radio"><input type="radio" name="investimento" value="Até R$ 1.000">Até R$ 1.000</label>
             <label class="pp-radio"><input type="radio" name="investimento" value="De R$ 1.000 a R$ 2.500">De R$ 1.000 a R$ 2.500</label>
             <label class="pp-radio"><input type="radio" name="investimento" value="Acima de R$ 2.500">Acima de R$ 2.500</label>
             <label class="pp-radio"><input type="radio" name="investimento" value="Prefiro ver as opções">Prefiro ver as opções</label>
+            <p class="pp-erro-campo" id="pp-erro-investimento"></p>
           </fieldset>
 
-          <label for="pp-instagram">Instagram ou site atual (se tiver)</label>
+          <label for="pp-instagram">Instagram ou site atual <span class="pp-opcional">(opcional)</span></label>
           <input id="pp-instagram" name="instagram" type="text">
 
-          <label class="pp-check pp-concordo"><input type="checkbox" id="pp-concordo" name="concordo" required>Concordo que meus dados sejam usados só para preparar o diagnóstico.</label>
+          <label class="pp-check pp-concordo" id="pp-concordo-label"><input type="checkbox" id="pp-concordo" name="concordo" required aria-required="true" aria-describedby="pp-erro-concordo">Concordo que meus dados sejam usados só para preparar o diagnóstico. <span class="pp-obrig" aria-hidden="true">*</span></label>
+          <p class="pp-erro-campo" id="pp-erro-concordo"></p>
 
           <div class="pp-isca" aria-hidden="true">
             <label for="pp-site-web">Deixe este campo em branco</label>
@@ -2617,7 +2636,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
 
 <footer>
   <div class="wrap">
-    <img class="liza-sono foto-liza" src="img/liza-foto-enrolada.webp" alt="" width="340" height="166" loading="lazy" decoding="async"><div class="rodape-textos"><p>Feito à mão por Letícia Beatriz, com supervisão da Liza. De Palhoça (SC) para todo o Brasil.</p><p>Este site segue as diretrizes de acessibilidade WCAG 2.2.</p><p class="rodape-links"><a href="#acessibilidade-declaracao">Declaração de acessibilidade</a><a href="#privacidade">Política de privacidade</a></p></div>
+    <img class="liza-sono foto-liza" src="img/liza-foto-enrolada.webp" alt="" width="340" height="166" loading="lazy" decoding="async"><div class="rodape-textos"><p>Feito à mão por Letícia Beatriz, com supervisão da Liza. De Palhoça (SC) para todo o Brasil.</p><p>Este site segue as diretrizes de acessibilidade WCAG 2.2.</p><p class="rodape-links"><a href="https://www.instagram.com/leticiabeatriz.dev/" target="_blank" rel="noopener">Instagram: @leticiabeatriz.dev<span class="sr-only"> (abre em nova aba)</span></a><a href="#acessibilidade-declaracao">Declaração de acessibilidade</a><a href="#privacidade">Política de privacidade</a></p></div>
   </div>
 </footer>
 
@@ -2755,25 +2774,102 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
     function opcoesMarcadas(){
       return Array.prototype.slice.call(form.querySelectorAll('input[name="opcoes"]:checked')).map(function(i){return i.value;});
     }
+    var fieldsetOpcoes=document.getElementById('pp-fieldset-opcoes');
+    var fieldsetInvest=document.getElementById('pp-fieldset-investimento');
+    var rotuloConcordo=document.getElementById('pp-concordo-label');
+
+    function marcaErro(alvo,idErro,msg){
+      var cx=document.getElementById(idErro);
+      if(cx) cx.textContent=msg||'';
+      if(!alvo) return;
+      if(alvo.tagName==='INPUT'){ if(msg){ alvo.setAttribute('aria-invalid','true'); } else { alvo.removeAttribute('aria-invalid'); } }
+      else { if(msg){ alvo.setAttribute('data-erro','sim'); } else { alvo.removeAttribute('data-erro'); } }
+    }
+    function limpaErros(){
+      erro.textContent='';
+      ['nome','whats','negocio','frase'].forEach(function(n){
+        marcaErro(document.getElementById('pp-'+n),'pp-erro-'+n,'');
+      });
+      marcaErro(fieldsetOpcoes,'pp-erro-opcoes','');
+      marcaErro(fieldsetJeito,'pp-erro-jeito','');
+      marcaErro(fieldsetInvest,'pp-erro-investimento','');
+      marcaErro(rotuloConcordo,'pp-erro-concordo','');
+      document.getElementById('pp-concordo').removeAttribute('aria-invalid');
+    }
+    function so_digitos(v){ return (v||'').replace(/\D/g,''); }
+
     function atualizaJeito(){
       var marcadas=opcoesMarcadas();
       var mostra=marcadas.indexOf('Um site')>-1 || marcadas.indexOf('Não sei, quero uma sugestão')>-1;
       fieldsetJeito.hidden=!mostra;
-      var radios=fieldsetJeito.querySelectorAll('input[name="jeito"]');
-      radios.forEach(function(r,i){ r.required = mostra && i===0; });
+      if(!mostra) marcaErro(fieldsetJeito,'pp-erro-jeito','');
     }
-    form.querySelectorAll('input[name="opcoes"]').forEach(function(cb){ cb.addEventListener('change',atualizaJeito); });
+    form.querySelectorAll('input[name="opcoes"]').forEach(function(cb){
+      cb.addEventListener('change',function(){ atualizaJeito(); if(opcoesMarcadas().length) marcaErro(fieldsetOpcoes,'pp-erro-opcoes',''); });
+    });
+    form.querySelectorAll('input[name="jeito"]').forEach(function(r){
+      r.addEventListener('change',function(){ marcaErro(fieldsetJeito,'pp-erro-jeito',''); });
+    });
+    form.querySelectorAll('input[name="investimento"]').forEach(function(r){
+      r.addEventListener('change',function(){ marcaErro(fieldsetInvest,'pp-erro-investimento',''); });
+    });
+    document.getElementById('pp-concordo').addEventListener('change',function(){
+      if(this.checked){ marcaErro(rotuloConcordo,'pp-erro-concordo',''); this.removeAttribute('aria-invalid'); }
+    });
+    ['nome','whats','negocio','frase'].forEach(function(n){
+      var campo=document.getElementById('pp-'+n);
+      campo.addEventListener('input',function(){ if(campo.getAttribute('aria-invalid')) marcaErro(campo,'pp-erro-'+n,''); });
+    });
+
+    function confere(){
+      var faltas=[];
+      function pede(id,idErro,msg,nome){
+        var campo=document.getElementById(id);
+        if(!campo.value.trim()){ marcaErro(campo,idErro,msg); faltas.push({el:campo,nome:nome}); return false; }
+        return true;
+      }
+      pede('pp-nome','pp-erro-nome','Escreva o seu nome.','Seu nome');
+      var whats=document.getElementById('pp-whats');
+      if(!whats.value.trim()){
+        marcaErro(whats,'pp-erro-whats','Escreva o seu WhatsApp com DDD, assim: (48) 90000-0000.');
+        faltas.push({el:whats,nome:'WhatsApp'});
+      } else if(so_digitos(whats.value).length<10){
+        marcaErro(whats,'pp-erro-whats','Esse número parece incompleto. Escreva com DDD, assim: (48) 90000-0000.');
+        faltas.push({el:whats,nome:'WhatsApp'});
+      }
+      pede('pp-negocio','pp-erro-negocio','Escreva o nome do negócio e a cidade.','Nome do negócio e cidade');
+      pede('pp-frase','pp-erro-frase','Escreva em uma frase o que o seu negócio faz.','O que o seu negócio faz');
+      if(opcoesMarcadas().length===0){
+        marcaErro(fieldsetOpcoes,'pp-erro-opcoes','Marque pelo menos uma opção.');
+        faltas.push({el:form.querySelector('input[name="opcoes"]'),nome:'O que você gostaria de ter'});
+      }
+      if(!fieldsetJeito.hidden && !form.querySelector('input[name="jeito"]:checked')){
+        marcaErro(fieldsetJeito,'pp-erro-jeito','Escolha um dos jeitos de site. Se estiver em dúvida, marque "Não sei".');
+        faltas.push({el:form.querySelector('input[name="jeito"]'),nome:'Jeito de site'});
+      }
+      if(!form.querySelector('input[name="investimento"]:checked')){
+        marcaErro(fieldsetInvest,'pp-erro-investimento','Escolha uma faixa. Se preferir, marque "Prefiro ver as opções".');
+        faltas.push({el:form.querySelector('input[name="investimento"]'),nome:'Quanto você pensa em investir'});
+      }
+      var concordo=document.getElementById('pp-concordo');
+      if(!concordo.checked){
+        marcaErro(rotuloConcordo,'pp-erro-concordo','Marque esta caixa para eu poder usar os seus dados no diagnóstico.');
+        concordo.setAttribute('aria-invalid','true');
+        faltas.push({el:concordo,nome:'Concordo com o uso dos dados'});
+      }
+      return faltas;
+    }
 
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
-      erro.textContent='';
-      var marcadas=opcoesMarcadas();
-      if(marcadas.length===0){
-        erro.textContent='Marque pelo menos uma opção em "O que você gostaria de ter?".';
-        form.querySelector('input[name="opcoes"]').focus();
+      limpaErros();
+      var faltas=confere();
+      if(faltas.length){
+        var nomes=faltas.map(function(f){return f.nome;}).join('; ');
+        erro.textContent=(faltas.length===1?'Falta 1 resposta: ':'Faltam '+faltas.length+' respostas: ')+nomes+'. Veja as mensagens abaixo de cada pergunta.';
+        faltas[0].el.focus();
         return;
       }
-      if(!form.checkValidity()){ form.reportValidity(); return; }
       if(ENDPOINT.indexOf('http')!==0){
         erro.textContent='O formulário ainda não está ligado. Me chame pelo WhatsApp, por favor: (48) 98464-3055.';
         return;
@@ -2783,7 +2879,7 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         whatsapp: form.whatsapp.value.trim(),
         negocio: form.negocio.value.trim(),
         frase: form.frase.value.trim(),
-        opcoes: marcadas,
+        opcoes: opcoesMarcadas(),
         jeito: fieldsetJeito.hidden ? '' : (form.jeito.value||''),
         investimento: form.investimento.value||'',
         instagram: form.instagram.value.trim(),
@@ -2791,15 +2887,26 @@ html.a-contraste .tb-conta{background:#000!important;color:#fff!important}
         site_web: form.site_web.value,
         abriu_em: abriuEm.value
       };
-      enviar.disabled=true; enviar.textContent='Enviando...';
-      fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
-        .then(function(){
-          form.hidden=true;
-          sucesso.hidden=false;
-          sucesso.focus();
-        })
+      enviar.disabled=true; enviar.setAttribute('aria-busy','true'); enviar.textContent='Enviando...';
+      var pronto=false;
+      function mostraSucesso(){
+        if(pronto) return; pronto=true;
+        clearTimeout(relogio);
+        enviar.disabled=false; enviar.removeAttribute('aria-busy'); enviar.textContent='Enviar';
+        form.hidden=true;
+        sucesso.hidden=false;
+        sucesso.focus();
+      }
+      // O Google não deixa o site ler a resposta (mode 'no-cors'), e às vezes ela nunca chega,
+      // o que deixava o botão em "Enviando..." para sempre. O pedido já foi entregue, então
+      // depois de 5 segundos seguimos em frente e mostramos o agradecimento.
+      var relogio=setTimeout(mostraSucesso,5000);
+      fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
+        .then(mostraSucesso)
         .catch(function(){
-          enviar.disabled=false; enviar.textContent='Enviar';
+          if(pronto) return;
+          pronto=true; clearTimeout(relogio);
+          enviar.disabled=false; enviar.removeAttribute('aria-busy'); enviar.textContent='Enviar';
           erro.textContent='Não consegui enviar agora. Confira a internet e tente de novo, ou me chame pelo WhatsApp: (48) 98464-3055.';
         });
     });
