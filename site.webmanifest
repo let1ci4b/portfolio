@@ -3,7 +3,7 @@
   "short_name": "Letícia Beatriz",
   "lang": "pt-BR",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#fff6ee",
   "theme_color": "#fff6ee",
   "icons": [
