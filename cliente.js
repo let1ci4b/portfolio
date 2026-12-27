@@ -6,6 +6,10 @@
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzixy5Bd-d-bUHKCXEZqTEmZRMR7Ffrz6oR-fm6VoldI9M-In4EwLozcQ7VvtKlRsqj/exec';
 
+  /* O formulário do contrato manda para OUTRA planilha, separada das demais,
+     porque guarda CPF e endereço. Cole aqui o endereço do segundo Apps Script. */
+  var ENDPOINT_CONTRATO = 'COLOQUE_AQUI_A_URL_DO_APPS_SCRIPT_DO_CONTRATO';
+
   /* Link para a pessoa avaliar no Google. Enquanto estiver vazio, o bloco do Google
      nem aparece na página do depoimento — só o formulário. Quando o Perfil de Empresa
      estiver no ar, cole aqui o endereço de avaliação e pronto, não precisa mexer em mais nada. */
@@ -151,6 +155,33 @@
   }
   function soDigitos(v){ return (v || '').replace(/\D/g, ''); }
 
+  /* CPF e CNPJ têm dígitos de conferência: dá para saber que o número está errado
+     sem consultar nada. Vale a pena porque CPF trocado num contrato é problema sério. */
+  function cpfValido(v) {
+    var n = soDigitos(v);
+    if (n.length !== 11 || /^(\d)\1{10}$/.test(n)) return false;
+    for (var t = 9; t < 11; t++) {
+      var soma = 0;
+      for (var i = 0; i < t; i++) soma += parseInt(n[i], 10) * ((t + 1) - i);
+      var d = (soma * 10) % 11 % 10;
+      if (d !== parseInt(n[t], 10)) return false;
+    }
+    return true;
+  }
+  function cnpjValido(v) {
+    var n = soDigitos(v);
+    if (n.length !== 14 || /^(\d)\1{13}$/.test(n)) return false;
+    var calc = function (base) {
+      var pesos = base === 12 ? [5,4,3,2,9,8,7,6,5,4,3,2] : [6,5,4,3,2,9,8,7,6,5,4,3,2];
+      var soma = 0;
+      for (var i = 0; i < base; i++) soma += parseInt(n[i], 10) * pesos[i];
+      var r = soma % 11;
+      return r < 2 ? 0 : 11 - r;
+    };
+    return calc(12) === parseInt(n[12], 10) && calc(13) === parseInt(n[13], 10);
+  }
+  function emailValido(v) { return /^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test((v || '').trim()); }
+
   /* limpa o erro assim que a pessoa corrige */
   form.querySelectorAll('input,textarea,select').forEach(function(c){
     c.addEventListener('input', function(){
@@ -200,6 +231,18 @@
       } else if (c.type === 'tel' && soDigitos(c.value).length < 10) {
         marca(c, 'Esse número parece incompleto. Escreva com DDD, assim: (48) 90000-0000.');
         faltas.push(c);
+      } else {
+        var qual = c.getAttribute('data-valida');
+        if (qual === 'cpf' && !cpfValido(c.value)) {
+          marca(c, 'Esse CPF não confere. Veja se não faltou ou sobrou algum número.');
+          faltas.push(c);
+        } else if (qual === 'cnpj' && !cnpjValido(c.value)) {
+          marca(c, 'Esse CNPJ não confere. Veja se não faltou ou sobrou algum número.');
+          faltas.push(c);
+        } else if (qual === 'email' && !emailValido(c.value)) {
+          marca(c, 'Esse e-mail parece incompleto. Confira se tem o @ e o ponto.');
+          faltas.push(c);
+        }
       }
     });
     /* grupos obrigatórios (fieldset com data-obrigatorio) */
@@ -242,7 +285,8 @@
     botao.setAttribute('aria-disabled', 'true');
     botao.textContent = 'Enviando...';
 
-    fetch(ENDPOINT, {
+    var destino = form.getAttribute('data-endpoint') === 'contrato' ? ENDPOINT_CONTRATO : ENDPOINT;
+    fetch(destino, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },

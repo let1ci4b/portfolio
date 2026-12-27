@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informações para o contrato · Letícia Beatriz</title>
+<meta name="description" content="Formulário com os dados que vão no contrato. Página por link.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<link rel="stylesheet" href="cliente.css">
+<script src="cliente.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <p>Letícia Beatriz <span class="topo-sub">· sites simples e acessíveis</span></p>
+    <p class="topo-zap"><a href="https://wa.me/5548984643055" target="_blank" rel="noopener">WhatsApp (48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a></p>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <div class="capa">
+    <div class="wrap">
+    <p class="rotulo">antes de começar</p>
+    <h1>Informações para o contrato</h1>
+    <p class="intro">São os dados que precisam constar no contrato. Leva uns 3 minutos e você só preenche uma vez.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="saiba">
+      <p>Eu uso estes dados <strong>só para escrever o seu contrato</strong>. Não compartilho com
+      ninguém, e você pode pedir para apagar quando quiser. Não peço RG, nem dados bancários,
+      nem senha.</p>
+    </div>
+
+    <noscript>
+      <div class="aviso">
+        <p><strong>Este formulário precisa de JavaScript para enviar.</strong> Se você não puder
+        ligar o JavaScript, me chame no WhatsApp <a href="https://wa.me/5548984643055">(48) 98464-3055</a>
+        que eu pego os dados por mensagem.</p>
+      </div>
+    </noscript>
+
+    <div class="folha">
+      <form data-formulario="Contrato" data-endpoint="contrato" novalidate>
+        <p><span class="obrig">*</span> Todas as perguntas são obrigatórias, menos onde estiver escrito que não é.</p>
+
+        <fieldset data-obrigatorio aria-describedby="erro-tipo" data-erro-msg="Escolha uma opção.">
+          <legend>Você vai contratar como: <span class="obrig" aria-hidden="true">*</span></legend>
+          <label class="radio"><input type="radio" name="tipo" value="Pessoa física"><span>Pessoa física (no meu nome, com CPF)</span></label>
+          <label class="radio"><input type="radio" name="tipo" value="Pessoa jurídica"><span>Pessoa jurídica (no nome da empresa, com CNPJ)</span></label>
+          <p class="erro-campo" id="erro-tipo"></p>
+        </fieldset>
+
+        <section hidden data-mostra-se="tipo=Pessoa física">
+          <label for="pf_nome">Nome completo <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">Como está no documento, sem abreviar.</p>
+          <input id="pf_nome" name="pf_nome" type="text" maxlength="200" autocomplete="name" required aria-required="true" aria-describedby="erro-pf_nome" data-erro-msg="Escreva o seu nome completo.">
+          <p class="erro-campo" id="erro-pf_nome"></p>
+
+          <label for="pf_cpf">CPF <span class="obrig" aria-hidden="true">*</span></label>
+          <input id="pf_cpf" name="pf_cpf" type="text" maxlength="20" inputmode="numeric" placeholder="000.000.000-00" required aria-required="true" aria-describedby="erro-pf_cpf" data-valida="cpf">
+          <p class="erro-campo" id="erro-pf_cpf"></p>
+        </section>
+
+        <section hidden data-mostra-se="tipo=Pessoa jurídica">
+          <label for="pj_razao">Razão social <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">O nome que está no cartão CNPJ, que às vezes é diferente do nome da loja.</p>
+          <input id="pj_razao" name="pj_razao" type="text" maxlength="200" required aria-required="true" aria-describedby="erro-pj_razao" data-erro-msg="Escreva a razão social.">
+          <p class="erro-campo" id="erro-pj_razao"></p>
+
+          <label for="pj_cnpj">CNPJ <span class="obrig" aria-hidden="true">*</span></label>
+          <input id="pj_cnpj" name="pj_cnpj" type="text" maxlength="24" inputmode="numeric" placeholder="00.000.000/0000-00" required aria-required="true" aria-describedby="erro-pj_cnpj" data-valida="cnpj">
+          <p class="erro-campo" id="erro-pj_cnpj"></p>
+
+          <label for="pj_rep">Nome de quem assina pela empresa <span class="obrig" aria-hidden="true">*</span></label>
+          <input id="pj_rep" name="pj_rep" type="text" maxlength="200" required aria-required="true" aria-describedby="erro-pj_rep" data-erro-msg="Escreva o nome de quem vai assinar.">
+          <p class="erro-campo" id="erro-pj_rep"></p>
+
+          <label for="pj_rep_cpf">CPF de quem assina <span class="obrig" aria-hidden="true">*</span></label>
+          <input id="pj_rep_cpf" name="pj_rep_cpf" type="text" maxlength="20" inputmode="numeric" placeholder="000.000.000-00" required aria-required="true" aria-describedby="erro-pj_rep_cpf" data-valida="cpf">
+          <p class="erro-campo" id="erro-pj_rep_cpf"></p>
+        </section>
+
+        <h2>Endereço</h2>
+
+        <label for="cep">CEP <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="cep" name="cep" type="text" maxlength="12" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required aria-required="true" aria-describedby="erro-cep" data-erro-msg="Escreva o CEP, só os números já servem.">
+        <p class="erro-campo" id="erro-cep"></p>
+
+        <label for="rua">Rua e número <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="rua" name="rua" type="text" maxlength="200" autocomplete="address-line1" required aria-required="true" aria-describedby="erro-rua" data-erro-msg="Escreva a rua e o número.">
+        <p class="erro-campo" id="erro-rua"></p>
+
+        <label for="complemento">Complemento <span class="opcional">(opcional)</span></label>
+        <p class="ajuda-campo">Apartamento, bloco, sala, fundos.</p>
+        <input id="complemento" name="complemento" type="text" maxlength="200" autocomplete="address-line2">
+
+        <label for="bairro">Bairro <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="bairro" name="bairro" type="text" maxlength="200" autocomplete="address-level3" required aria-required="true" aria-describedby="erro-bairro" data-erro-msg="Escreva o bairro.">
+        <p class="erro-campo" id="erro-bairro"></p>
+
+        <label for="cidade">Cidade e estado <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="cidade" name="cidade" type="text" maxlength="200" placeholder="Palhoça, SC" required aria-required="true" aria-describedby="erro-cidade" data-erro-msg="Escreva a cidade e o estado.">
+        <p class="erro-campo" id="erro-cidade"></p>
+
+        <h2>Contato</h2>
+
+        <label for="email">E-mail <span class="obrig" aria-hidden="true">*</span></label>
+        <p class="ajuda-campo">É para onde eu mando o contrato.</p>
+        <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required aria-required="true" aria-describedby="erro-email" data-valida="email">
+        <p class="erro-campo" id="erro-email"></p>
+
+        <label for="telefone">WhatsApp <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="telefone" name="telefone" type="tel" maxlength="24" inputmode="tel" autocomplete="tel" placeholder="(48) 90000-0000" required aria-required="true" aria-describedby="erro-telefone">
+        <p class="erro-campo" id="erro-telefone"></p>
+
+        <label class="concordo check"><input type="checkbox" name="concordo" required aria-required="true" aria-describedby="erro-concordo" data-erro-msg="Marque esta caixa para eu poder escrever o contrato."><span>Concordo que estes dados sejam usados só para escrever e assinar o nosso contrato. <span class="obrig" aria-hidden="true">*</span></span></label>
+        <p class="erro-campo" id="erro-concordo"></p>
+
+        <div class="isca" aria-hidden="true">
+          <label for="site_web">Deixe este campo em branco</label>
+          <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="abriu_em">
+
+        <p class="erro-geral" id="erro-geral" tabindex="-1" aria-live="assertive"></p>
+        <div class="botoes"><button type="submit" class="btn btn-principal">Enviar os dados</button></div>
+      </form>
+
+      <div class="sucesso" id="sucesso" hidden tabindex="-1" role="status">
+        <h2>Recebi, obrigada!</h2>
+        <p>Agora eu escrevo o contrato com estes dados e te mando para ler. Se algum dado estiver
+        errado, é só me avisar que eu corrijo antes de você assinar.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Letícia Beatriz · Palhoça (SC), para todo o Brasil</p>
+    <p>WhatsApp <a href="https://wa.me/5548984643055" target="_blank" rel="noopener">(48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a> · <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a></p>
+    <p><a href="index.html#privacidade">Política de privacidade</a> · <a href="index.html#acessibilidade-declaracao">Declaração de acessibilidade</a></p>
+  </div>
+</footer>
+<button class="a11y-botao" type="button" id="a11y-abrir" aria-expanded="false" aria-controls="a11y-painel"><span class="sr-only">Menu de acessibilidade</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="10" r="4" fill="currentColor" stroke="none"/><path d="M10 18 C18 21 30 21 38 18 M24 21 V30 M24 30 L17 42 M24 30 L31 42"/></svg></button>
+<div class="a11y-painel" id="a11y-painel" role="dialog" aria-labelledby="a11y-titulo" hidden>
+  <h2 id="a11y-titulo">Acessibilidade</h2>
+  <p class="sub">Ajuste a página do seu jeito. Suas escolhas ficam salvas neste navegador.</p>
+  <div class="a11y-tam"><span id="tam-rotulo">Tamanho do texto</span><div role="group" aria-labelledby="tam-rotulo"><button class="a11y-mini" type="button" data-zoom="-1" aria-label="Diminuir texto">A−</button><output id="tam-valor" aria-live="polite">100%</output><button class="a11y-mini" type="button" data-zoom="1" aria-label="Aumentar texto">A+</button></div></div>
+  <div class="a11y-grade">
+    <button class="a11y-op" type="button" data-op="contraste" aria-pressed="false">Alto contraste</button>
+    <button class="a11y-op" type="button" data-op="fonte" aria-pressed="false">Fonte mais simples</button>
+    <button class="a11y-op" type="button" data-op="espaco" aria-pressed="false">Mais espaço no texto</button>
+    <button class="a11y-op" type="button" data-op="links" aria-pressed="false">Destacar links</button>
+    <button class="a11y-op" type="button" data-op="parar" aria-pressed="false">Parar animações</button>
+    <button class="a11y-op" type="button" data-op="cursor" aria-pressed="false">Cursor grande</button>
+    <button class="a11y-op" type="button" data-op="guia" aria-pressed="false">Guia de leitura</button>
+  </div>
+  <div class="a11y-rodape"><button type="button" id="a11y-reset">Restaurar o padrão</button><button type="button" id="a11y-fechar">Fechar</button></div>
+</div>
+<div class="guia-leitura" id="guia" aria-hidden="true"></div>
+</body>
+</html>
