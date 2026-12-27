@@ -1,0 +1,122 @@
+/* Páginas de cliente (briefing, ajustes, depoimento, manutenção, checklist).
+   Páginas por link, fora do menu e fora do Google. Identidade da marca Letícia Beatriz.
+   Não depende do index.html: cada página carrega só este arquivo. */
+:root{
+  --cereja:#4a1420;--bordo:#6b1e2e;--vinho:#8c2f39;--morango:#d9727f;--rosa:#f6dcdd;--creme:#fff6ee;
+  --caramelo:#c98b4e;--azul:#c7dfec;--texto-suave:#7a4a50;
+  --font-display:"Fraunces",Georgia,serif;
+  --font-sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --e2:8px;--e4:16px;--e6:24px;--e10:40px;--raio:8px;--pilula:999px;
+  --sombra:4px 4px 0 #4a1420;
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--creme);color:var(--cereja);
+  font-family:var(--font-sans);font-size:18px;line-height:1.6;overflow-wrap:break-word}
+img,svg{display:block;max-width:100%}
+a{color:var(--vinho);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--vinho);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,42px)}
+h2{font-size:clamp(23px,4vw,29px);margin-top:var(--e10)}
+h3{font-size:20px;margin-top:var(--e6)}
+p,ul,ol{margin:var(--e4) 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:absolute;left:var(--e4);top:-80px;background:var(--bordo);color:var(--creme);
+  padding:12px 20px;border-radius:var(--pilula);z-index:100;font-weight:700;text-decoration:none}
+.pular:focus{top:var(--e4)}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--e6)}
+
+/* cabeçalho */
+.topo{background:var(--bordo);color:var(--creme);padding:var(--e4) 0}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);flex-wrap:wrap}
+.topo p{margin:0;font-family:var(--font-display);font-size:19px}
+.topo a{color:var(--creme)}
+.topo-sub{font-weight:400;font-size:15px}
+.topo-zap{font-size:15px}
+.sem-topo{margin-top:0}
+textarea.alto{min-height:180px}
+.capa{background:var(--rosa);border-bottom:3px solid var(--cereja);padding:var(--e10) 0}
+.rotulo{font-size:15px;text-transform:uppercase;letter-spacing:1.4px;color:var(--bordo);
+  font-weight:700;margin:0 0 var(--e2)}
+.intro{font-size:20px;color:var(--texto-suave);max-width:60ch}
+
+/* conteúdo */
+main{padding:var(--e10) 0 64px}
+.folha{background:#fff;border:3px solid var(--cereja);border-radius:var(--raio);
+  box-shadow:var(--sombra);padding:var(--e6)}
+.aviso{background:var(--rosa);border-left:6px solid var(--bordo);
+  padding:var(--e4);border-radius:var(--raio);margin:var(--e6) 0}
+.saiba{background:var(--azul);border-left:6px solid var(--bordo);
+  padding:var(--e4);border-radius:var(--raio);margin:var(--e6) 0}
+.aviso>*:first-child,.saiba>*:first-child{margin-top:0}
+.aviso>*:last-child,.saiba>*:last-child{margin-bottom:0}
+.lista-check{list-style:none;padding:0}
+.lista-check li{padding-left:30px;position:relative;margin:10px 0}
+.lista-check li::before{content:"✓";position:absolute;left:0;color:var(--vinho);font-weight:700}
+.passos{counter-reset:p;list-style:none;padding:0}
+.passos li{counter-increment:p;padding-left:46px;position:relative;margin:var(--e4) 0}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;
+  border-radius:50%;background:var(--bordo);color:var(--creme);display:grid;place-items:center;
+  font-weight:700;font-size:17px}
+.citacao{background:var(--creme);border:2px dashed var(--bordo);border-radius:var(--raio);
+  padding:var(--e4);margin:var(--e4) 0}
+
+/* formulário */
+form{margin-top:var(--e6)}
+fieldset{border:2px solid var(--bordo);border-radius:var(--raio);padding:var(--e4);
+  margin:var(--e6) 0;background:var(--creme)}
+fieldset[data-erro]{border-color:#b3261e;background:#fdecea}
+legend{font-family:var(--font-display);font-size:20px;padding:0 8px}
+label{display:block;font-weight:700;margin-top:var(--e6)}
+fieldset label{font-weight:400;margin-top:10px}
+.obrig{color:var(--vinho)}
+.opcional{font-weight:400;color:var(--texto-suave);font-size:16px}
+.ajuda-campo{font-weight:400;color:var(--texto-suave);font-size:16px;margin:4px 0 0}
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=date],textarea,select{
+  width:100%;margin-top:8px;padding:12px 14px;min-height:48px;font:inherit;font-size:17px;
+  color:var(--cereja);background:#fff;border:2px solid var(--bordo);border-radius:var(--raio)}
+textarea{min-height:110px;resize:vertical}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#b3261e;background:#fdecea}
+.check,.radio{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.check input,.radio input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--vinho)}
+.concordo{font-weight:700;margin-top:var(--e6);background:var(--rosa);padding:var(--e4);
+  border-radius:var(--raio);border:2px solid var(--bordo)}
+.erro-campo{color:#8c1d18;font-weight:700;font-size:16px;margin:6px 0 0;min-height:0}
+.erro-geral{color:#8c1d18;font-weight:700;margin:var(--e6) 0 0}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.botoes{margin-top:var(--e10);display:flex;gap:var(--e4);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;
+  padding:12px 28px;border-radius:var(--pilula);font-family:var(--font-sans);font-weight:700;
+  font-size:17px;text-decoration:none;border:3px solid var(--cereja);box-shadow:var(--sombra);
+  cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--cereja)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--cereja)}
+.btn-principal{background:var(--vinho);color:var(--creme)}
+.btn-secundario{background:var(--creme);color:var(--cereja)}
+.btn[aria-disabled=true]{opacity:.6;pointer-events:none}
+.sucesso{background:var(--rosa);border:3px solid var(--cereja);border-radius:var(--raio);
+  box-shadow:var(--sombra);padding:var(--e6);margin-top:var(--e6)}
+.sucesso h2{margin-top:0}
+
+/* barra de acessibilidade */
+.a11y{background:var(--creme);border-bottom:2px dashed rgba(107,30,46,.35);padding:10px 0}
+.a11y .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.a11y span{font-size:15px;color:var(--texto-suave)}
+.a11y button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 14px;
+  background:#fff;color:var(--cereja);border:2px solid var(--bordo);border-radius:var(--pilula);cursor:pointer}
+.a11y button[aria-pressed=true]{background:var(--bordo);color:var(--creme)}
+
+footer{background:var(--bordo);color:var(--creme);padding:var(--e6) 0;margin-top:64px}
+footer a{color:var(--creme)}
+footer p{margin:6px 0;font-size:16px}
+
+/* alto contraste */
+html.contraste{--creme:#fff;--rosa:#fff;--azul:#fff;--texto-suave:#3a0f18;--cereja:#000;--bordo:#000;--vinho:#000}
+html.contraste body{background:#fff;color:#000}
+html.contraste .topo,html.contraste footer{background:#000;color:#fff}
+html.contraste .topo a,html.contraste footer a{color:#fff}
+/* parar animações */
+html.parar *,html.parar *::before,html.parar *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.a11y,.botoes,.pular{display:none}.folha{box-shadow:none}}

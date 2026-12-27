@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing do projeto · Letícia Beatriz</title>
+<meta name="description" content="Formulário de briefing para clientes de Letícia Beatriz. Página por link.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<link rel="stylesheet" href="cliente.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <p>Letícia Beatriz <span class="topo-sub">· sites simples e acessíveis</span></p>
+    <p class="topo-zap"><a href="https://wa.me/5548984643055" target="_blank" rel="noopener">WhatsApp (48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a></p>
+  </div>
+</header>
+
+<nav class="a11y" aria-label="Opções de acessibilidade">
+  <div class="wrap">
+    <span>Acessibilidade:</span>
+    <button type="button" data-a11y="maior">Texto maior</button>
+    <button type="button" data-a11y="contraste" aria-pressed="false">Alto contraste</button>
+    <button type="button" data-a11y="parar" aria-pressed="false">Parar animações</button>
+    <button type="button" data-a11y="padrao">Voltar ao padrão</button>
+  </div>
+</nav>
+
+<main id="conteudo" tabindex="-1">
+  <div class="capa">
+    <div class="wrap">
+    <p class="rotulo">só para quem já contratou</p>
+    <h1>Briefing do projeto</h1>
+    <p class="intro">Estas respostas são a base de tudo o que eu vou fazer. Leva de 10 a 15 minutos, de uma vez só — a página não guarda o que você escreveu se você sair no meio. O que faltar, a gente ajusta por WhatsApp.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="aviso">
+      <p><strong>Antes de começar:</strong> não precisa responder tudo de uma vez com perfeição.
+      Responda o que você souber agora; o que faltar a gente ajusta por WhatsApp. As perguntas mudam
+      conforme o que você contratou, então a lista pode ficar mais curta do que parece.</p>
+    </div>
+    <noscript>
+      <div class="aviso">
+        <p><strong>Este formulário precisa de JavaScript para enviar.</strong> Se você não puder
+        ligar o JavaScript, me chame no WhatsApp <a href="https://wa.me/5548984643055">(48) 98464-3055</a>
+        que eu faço as perguntas por mensagem ou áudio, do jeito que for melhor para você.</p>
+      </div>
+    </noscript>
+
+    <div class="folha">
+      <form data-formulario="Briefing" novalidate>
+        <p><span class="obrig">*</span> As perguntas com asterisco são obrigatórias. O resto é opcional.</p>
+
+        <h2>Para começar</h2>
+
+        <label for="nome">Seu nome <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required aria-required="true" aria-describedby="erro-nome" data-erro-msg="Escreva o seu nome." maxlength="200">
+        <p class="erro-campo" id="erro-nome"></p>
+
+        <label for="negocio">Nome do negócio <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="negocio" name="negocio" type="text" required aria-required="true" aria-describedby="erro-negocio" data-erro-msg="Escreva o nome do negócio." maxlength="200">
+        <p class="erro-campo" id="erro-negocio"></p>
+
+        <fieldset data-obrigatorio aria-describedby="erro-contratou" data-erro-msg="Escolha o que você contratou.">
+          <legend>O que você contratou? <span class="obrig" aria-hidden="true">*</span></legend>
+          <p class="ajuda-campo">É o que está no contrato que você assinou. Em caso de dúvida, escolha o principal.</p>
+          <label class="radio"><input type="radio" name="contratou" value="Site">Site</label>
+          <label class="radio"><input type="radio" name="contratou" value="Cardápio ou catálogo com pedido pelo WhatsApp">Cardápio ou catálogo com pedido pelo WhatsApp</label>
+          <label class="radio"><input type="radio" name="contratou" value="Google Maps e WhatsApp Business">Google Maps e WhatsApp Business</label>
+          <label class="radio"><input type="radio" name="contratou" value="Material em PDF">Material em PDF</label>
+          <label class="radio"><input type="radio" name="contratou" value="Planilha">Planilha</label>
+          <p class="erro-campo" id="erro-contratou"></p>
+        </fieldset>
+
+        <h2>O seu negócio</h2>
+
+        <label for="faz">O que você vende ou faz, e há quanto tempo? <span class="obrig" aria-hidden="true">*</span></label>
+        <textarea id="faz" name="faz" required aria-required="true" aria-describedby="erro-faz" data-erro-msg="Conte em poucas linhas o que o negócio faz." maxlength="3000"></textarea>
+        <p class="erro-campo" id="erro-faz"></p>
+
+        <label for="clientes">Quem são os seus clientes? <span class="obrig" aria-hidden="true">*</span></label>
+        <textarea id="clientes" name="clientes" required aria-required="true" aria-describedby="erro-clientes" data-erro-msg="Descreva quem compra de você." maxlength="3000"></textarea>
+        <p class="erro-campo" id="erro-clientes"></p>
+
+        <label for="porque">Por que um cliente escolhe você e não um concorrente? <span class="obrig" aria-hidden="true">*</span></label>
+        <textarea id="porque" name="porque" required aria-required="true" aria-describedby="erro-porque" data-erro-msg="Escreva ao menos um motivo." maxlength="3000"></textarea>
+        <p class="erro-campo" id="erro-porque"></p>
+
+        <fieldset data-obrigatorio aria-describedby="erro-publico" data-erro-msg="Escolha uma opção.">
+          <legend>Seus clientes incluem pessoas idosas ou com alguma deficiência? <span class="obrig" aria-hidden="true">*</span></legend>
+          <p class="ajuda-campo">Isso muda o tamanho das letras, o contraste e o tamanho dos botões. Todo trabalho meu já é acessível; a resposta só me ajuda a calibrar.</p>
+          <label class="radio"><input type="radio" name="publico" value="Sim, muitos">Sim, muitos</label>
+          <label class="radio"><input type="radio" name="publico" value="Alguns">Alguns</label>
+          <label class="radio"><input type="radio" name="publico" value="Não sei">Não sei</label>
+          <label class="radio"><input type="radio" name="publico" value="Não">Não</label>
+          <p class="erro-campo" id="erro-publico"></p>
+        </fieldset>
+
+        <label for="perde">Em que ponto você mais perde clientes? <span class="opcional">(opcional)</span></label>
+        <p class="ajuda-campo">Por exemplo: a pessoa pergunta o preço e some, ou não acha o endereço, ou desiste na hora de pedir.</p>
+        <textarea id="perde" name="perde" maxlength="3000"></textarea>
+
+        <section hidden data-mostra-se="contratou=Site|Cardápio ou catálogo com pedido pelo WhatsApp|Google Maps e WhatsApp Business|Material em PDF">
+          <h2>Marca e imagens</h2>
+
+          <fieldset>
+            <legend>O que você já tem?</legend>
+            <label class="check"><input type="checkbox" name="ja_tem" value="Logo">Logo</label>
+            <label class="check"><input type="checkbox" name="ja_tem" value="Cores da marca">Cores da marca</label>
+            <label class="check"><input type="checkbox" name="ja_tem" value="Fotos">Fotos</label>
+            <label class="check"><input type="checkbox" name="ja_tem" value="Vídeos">Vídeos</label>
+            <label class="check"><input type="checkbox" name="ja_tem" value="Textos">Textos</label>
+            <label class="check"><input type="checkbox" name="ja_tem" value="Domínio (endereço na internet)">Domínio (endereço na internet)</label>
+            <label class="check"><input type="checkbox" name="ja_tem" value="Nada disso">Nada disso</label>
+          </fieldset>
+
+          <div class="saiba" data-pasta>
+            <h3 class="sem-topo">Onde mandar a logo, as fotos e os vídeos</h3>
+            <p>Os arquivos <strong>não vão por aqui</strong>. Eu te mandei pelo WhatsApp o link de uma
+            pasta só sua: é só abrir e arrastar os arquivos para lá. Pode mandar aos poucos, sem pressa.</p>
+            <p><strong>Se preferir o WhatsApp:</strong> mande os arquivos como
+            <strong>documento</strong> (no WhatsApp, o clipe → <em>Documento</em> → <em>Procurar outros documentos</em>),
+            e não como foto. Mandando como foto, o WhatsApp encolhe a imagem e ela fica embaçada no site.</p>
+            <p class="pasta-botao"></p>
+          </div>
+
+          <fieldset data-obrigatorio aria-describedby="erro-enviou" data-erro-msg="Escolha uma opção.">
+            <legend>Você já mandou os arquivos? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="radio"><input type="radio" name="enviou" value="Já mandei tudo">Já mandei tudo</label>
+            <label class="radio"><input type="radio" name="enviou" value="Mandei uma parte">Mandei uma parte</label>
+            <label class="radio"><input type="radio" name="enviou" value="Ainda vou mandar">Ainda vou mandar</label>
+            <label class="radio"><input type="radio" name="enviou" value="Não tenho arquivos para mandar">Não tenho arquivos para mandar</label>
+            <p class="erro-campo" id="erro-enviou"></p>
+          </fieldset>
+
+          <label for="fotos">Como são as suas fotos? <span class="opcional">(opcional)</span></label>
+          <p class="ajuda-campo">Por exemplo: tiradas pelo celular, com boa luz, antigas, poucas.</p>
+          <textarea id="fotos" name="fotos" maxlength="3000"></textarea>
+
+          <fieldset>
+            <legend>Para melhorar as imagens, você topa:</legend>
+            <label class="check"><input type="checkbox" name="topa" value="Receber um roteiro e tirar as fotos eu mesmo(a)">Receber um roteiro e tirar as fotos eu mesmo(a)</label>
+            <label class="check"><input type="checkbox" name="topa" value="Contratar um fotógrafo">Contratar um fotógrafo</label>
+            <label class="check"><input type="checkbox" name="topa" value="Usar imagens ilustrativas, com aviso">Usar imagens ilustrativas, com aviso</label>
+            <label class="check"><input type="checkbox" name="topa" value="Usar só as fotos que eu já tenho">Usar só as fotos que eu já tenho</label>
+          </fieldset>
+
+          <label for="gosta">Sites ou perfis que você gosta <span class="opcional">(opcional)</span></label>
+          <p class="ajuda-campo">Cole os links e, se puder, diga o que exatamente você gostou em cada um.</p>
+          <textarea id="gosta" name="gosta" maxlength="3000"></textarea>
+
+          <label for="nao_quer">Algo que você não quer de jeito nenhum? <span class="opcional">(opcional)</span></label>
+          <textarea id="nao_quer" name="nao_quer" maxlength="3000"></textarea>
+        </section>
+
+        <section hidden data-mostra-se="contratou=Site|Cardápio ou catálogo com pedido pelo WhatsApp|Material em PDF">
+          <h2>Conteúdo</h2>
+
+          <label for="produtos">Serviços ou produtos, com preço <span class="opcional">(opcional)</span></label>
+          <p class="ajuda-campo">Se a lista for grande, pode mandar na pasta ou pelo WhatsApp, em planilha, foto do cardápio ou PDF.</p>
+          <textarea id="produtos" name="produtos" maxlength="3000"></textarea>
+
+          <label for="dados_contato">Endereço, horário, WhatsApp e redes sociais <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">Escreva exatamente como deve aparecer. Se não tem endereço fixo, escreva a região que você atende.</p>
+          <textarea id="dados_contato" name="dados_contato" required aria-required="true" aria-describedby="erro-dados_contato" data-erro-msg="Escreva ao menos o WhatsApp e a cidade ou região." maxlength="3000"></textarea>
+          <p class="erro-campo" id="erro-dados_contato"></p>
+
+          <label for="depoimentos">Depoimentos reais, com autorização de quem escreveu <span class="opcional">(opcional)</span></label>
+          <p class="ajuda-campo">Só entram depoimentos de verdade, de clientes de verdade, que autorizaram. Eu não invento nem adapto depoimento.</p>
+          <textarea id="depoimentos" name="depoimentos" maxlength="3000"></textarea>
+
+          <fieldset data-obrigatorio aria-describedby="erro-textos" data-erro-msg="Escolha uma opção.">
+            <legend>Você já tem os textos prontos? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="radio"><input type="radio" name="textos" value="Sim, tenho tudo escrito">Sim, tenho tudo escrito</label>
+            <label class="radio"><input type="radio" name="textos" value="Tenho uma parte">Tenho uma parte</label>
+            <label class="radio"><input type="radio" name="textos" value="Prefiro que você escreva a partir das minhas respostas">Prefiro que você escreva a partir das minhas respostas</label>
+            <p class="erro-campo" id="erro-textos"></p>
+          </fieldset>
+        </section>
+
+        <h2>Depois de pronto</h2>
+
+        <fieldset data-obrigatorio aria-describedby="erro-frequencia" data-erro-msg="Escolha uma opção.">
+          <legend>Com que frequência mudam as informações? <span class="obrig" aria-hidden="true">*</span></legend>
+          <p class="ajuda-campo">Isso decide se vale a pena você ter um editor para mexer sozinho(a).</p>
+          <label class="radio"><input type="radio" name="frequencia" value="Toda semana">Toda semana</label>
+          <label class="radio"><input type="radio" name="frequencia" value="Todo mês">Todo mês</label>
+          <label class="radio"><input type="radio" name="frequencia" value="Algumas vezes por ano">Algumas vezes por ano</label>
+          <label class="radio"><input type="radio" name="frequencia" value="Quase nunca">Quase nunca</label>
+          <p class="erro-campo" id="erro-frequencia"></p>
+        </fieldset>
+
+        <label for="quem_cuida">Quem vai cuidar das atualizações? <span class="obrig" aria-hidden="true">*</span></label>
+        <textarea id="quem_cuida" name="quem_cuida" required aria-required="true" aria-describedby="erro-quem_cuida" data-erro-msg="Diga quem vai mexer no conteúdo depois de pronto." maxlength="3000"></textarea>
+        <p class="erro-campo" id="erro-quem_cuida"></p>
+
+        <fieldset data-obrigatorio aria-describedby="erro-dados_pessoas" data-erro-msg="Escolha pelo menos uma opção.">
+          <legend>Você vai receber dados de pessoas pelo site ou por formulário? <span class="obrig" aria-hidden="true">*</span></legend>
+          <p class="ajuda-campo">Marque tudo o que se aplica. Isso muda o que o trabalho precisa cumprir na Lei Geral de Proteção de Dados.</p>
+          <label class="check"><input type="checkbox" name="dados_pessoas" value="Nome e contato">Nome e contato</label>
+          <label class="check"><input type="checkbox" name="dados_pessoas" value="Endereço">Endereço</label>
+          <label class="check"><input type="checkbox" name="dados_pessoas" value="Dados de saúde">Dados de saúde</label>
+          <label class="check"><input type="checkbox" name="dados_pessoas" value="Dados financeiros">Dados financeiros</label>
+          <label class="check"><input type="checkbox" name="dados_pessoas" value="Não vou receber dados">Não vou receber dados</label>
+          <p class="erro-campo" id="erro-dados_pessoas"></p>
+        </fieldset>
+
+        <label for="regras_ramo">Regras de propaganda do seu ramo <span class="opcional">(opcional)</span></label>
+        <p class="ajuda-campo">Saúde, estética, advocacia, contabilidade e outros têm regras do conselho sobre o que pode aparecer. Se o seu ramo tem, me conte.</p>
+        <textarea id="regras_ramo" name="regras_ramo" maxlength="3000"></textarea>
+
+        <label for="data_importante">Alguma data importante? <span class="opcional">(opcional)</span></label>
+        <p class="ajuda-campo">Inauguração, feira, início de temporada. Não é promessa de prazo: é para eu saber o que é urgente.</p>
+        <input id="data_importante" name="data_importante" type="text" maxlength="200">
+
+        <label for="mais">Mais alguma coisa que eu precise saber? <span class="opcional">(opcional)</span></label>
+        <textarea id="mais" name="mais" maxlength="3000"></textarea>
+
+        <label class="concordo check"><input type="checkbox" name="concordo" required aria-required="true" aria-describedby="erro-concordo" data-erro-msg="Marque esta caixa para eu poder usar as respostas no seu projeto.">Concordo que estas respostas sejam usadas só para fazer o meu projeto. <span class="obrig" aria-hidden="true">*</span></label>
+        <p class="erro-campo" id="erro-concordo"></p>
+
+        <div class="isca" aria-hidden="true">
+          <label for="site_web">Deixe este campo em branco</label>
+          <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off" maxlength="200">
+        </div>
+        <input type="hidden" name="abriu_em">
+
+        <p class="erro-geral" id="erro-geral" tabindex="-1" aria-live="assertive"></p>
+        <div class="botoes"><button type="submit" class="btn btn-principal">Enviar o briefing</button></div>
+      </form>
+
+      <div class="sucesso" id="sucesso" hidden tabindex="-1" role="status">
+        <h2>Recebi o seu briefing, obrigada!</h2>
+        <p>Agora eu organizo tudo e te mando pelo WhatsApp o plano do projeto. Se faltar alguma
+        coisa, eu te chamo por lá.</p>
+        <p><strong>Se você ainda não mandou os arquivos</strong> (logo, fotos, vídeos), pode mandar
+        agora na pasta ou pelo WhatsApp, como documento.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Letícia Beatriz · Palhoça (SC), para todo o Brasil</p>
+    <p>WhatsApp <a href="https://wa.me/5548984643055" target="_blank" rel="noopener">(48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a> · <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a></p>
+    <p><a href="index.html#privacidade">Política de privacidade</a> · <a href="index.html#acessibilidade-declaracao">Declaração de acessibilidade</a></p>
+  </div>
+</footer>
+<script src="cliente.js" defer></script>
+</body>
+</html>

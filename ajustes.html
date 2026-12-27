@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedir ajustes · Letícia Beatriz</title>
+<meta name="description" content="Formulário de rodada de ajustes. Página por link.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<link rel="stylesheet" href="cliente.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <p>Letícia Beatriz <span class="topo-sub">· sites simples e acessíveis</span></p>
+    <p class="topo-zap"><a href="https://wa.me/5548984643055" target="_blank" rel="noopener">WhatsApp (48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a></p>
+  </div>
+</header>
+
+<nav class="a11y" aria-label="Opções de acessibilidade">
+  <div class="wrap">
+    <span>Acessibilidade:</span>
+    <button type="button" data-a11y="maior">Texto maior</button>
+    <button type="button" data-a11y="contraste" aria-pressed="false">Alto contraste</button>
+    <button type="button" data-a11y="parar" aria-pressed="false">Parar animações</button>
+    <button type="button" data-a11y="padrao">Voltar ao padrão</button>
+  </div>
+</nav>
+
+<main id="conteudo" tabindex="-1">
+  <div class="capa">
+    <div class="wrap">
+    <p class="rotulo">rodada de ajustes</p>
+    <h1>O que você quer ajustar</h1>
+    <p class="intro">Viu a versão que eu te mandei e quer mudar alguma coisa? Anote tudo aqui de uma vez só.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="aviso">
+      <p><strong>Junte tudo numa lista só.</strong> É mais rápido para você e para mim do que mandar
+      um pedido de cada vez: eu faço todos os ajustes de uma vez e te devolvo pronto. Cada rodada
+      fecha quando você envia este formulário.</p>
+    </div>
+    <noscript>
+      <div class="aviso">
+        <p><strong>Este formulário precisa de JavaScript para enviar.</strong> Se você não puder
+        ligar o JavaScript, me chame no WhatsApp <a href="https://wa.me/5548984643055">(48) 98464-3055</a>
+        que eu faço as perguntas por mensagem ou áudio, do jeito que for melhor para você.</p>
+      </div>
+    </noscript>
+
+    <div class="folha">
+      <form data-formulario="Ajustes" novalidate>
+        <p><span class="obrig">*</span> As perguntas com asterisco são obrigatórias.</p>
+        <label for="nome">Seu nome <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required aria-required="true" aria-describedby="erro-nome" data-erro-msg="Escreva o seu nome." maxlength="200">
+        <p class="erro-campo" id="erro-nome"></p>
+
+        <label for="negocio">Nome do negócio <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="negocio" name="negocio" type="text" required aria-required="true" aria-describedby="erro-negocio" data-erro-msg="Escreva o nome do negócio." maxlength="200">
+        <p class="erro-campo" id="erro-negocio"></p>
+
+        <fieldset data-obrigatorio aria-describedby="erro-rodada" data-erro-msg="Escolha qual rodada é esta.">
+          <legend>Qual rodada de ajustes é esta? <span class="obrig" aria-hidden="true">*</span></legend>
+          <p class="ajuda-campo">O seu contrato inclui duas rodadas. Em caso de dúvida, escolha a primeira.</p>
+          <label class="radio"><input type="radio" name="rodada" value="Primeira">Primeira</label>
+          <label class="radio"><input type="radio" name="rodada" value="Segunda">Segunda</label>
+          <p class="erro-campo" id="erro-rodada"></p>
+        </fieldset>
+
+        <label for="lista">O que você quer mudar <span class="obrig" aria-hidden="true">*</span></label>
+        <p class="ajuda-campo">Um pedido por linha, assim: <em>página — o que mudar</em>.
+        Por exemplo: <em>Início — trocar a foto do topo pela da vitrine nova</em>.
+        Quanto mais exato, menos vai e volta.</p>
+        <textarea id="lista" name="lista" rows="10" required aria-required="true" aria-describedby="erro-lista" data-erro-msg="Escreva pelo menos um ajuste." class="alto" maxlength="3000"></textarea>
+        <p class="erro-campo" id="erro-lista"></p>
+
+        <label for="duvidas">Dúvidas ou coisas que você não entendeu <span class="opcional">(opcional)</span></label>
+        <p class="ajuda-campo">Pergunta não conta como ajuste. Pode perguntar à vontade.</p>
+        <textarea id="duvidas" name="duvidas" maxlength="3000"></textarea>
+
+        <div class="saiba">
+          <p><strong>Sobre pedidos fora do combinado:</strong> se algum item da sua lista for uma
+          coisa nova (uma página a mais, um recurso que não estava no projeto), eu não recuso nem
+          ignoro: eu te mando o preço por escrito e você decide. Nada é cobrado sem você aprovar antes.</p>
+        </div>
+
+        <fieldset data-obrigatorio aria-describedby="erro-resto" data-erro-msg="Escolha uma opção.">
+          <legend>Fora destes ajustes, o resto está aprovado? <span class="obrig" aria-hidden="true">*</span></legend>
+          <label class="radio"><input type="radio" name="resto" value="Sim, o resto está aprovado">Sim, o resto está aprovado</label>
+          <label class="radio"><input type="radio" name="resto" value="Ainda estou olhando">Ainda estou olhando</label>
+          <p class="erro-campo" id="erro-resto"></p>
+        </fieldset>
+        <div class="isca" aria-hidden="true">
+          <label for="site_web">Deixe este campo em branco</label>
+          <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off" maxlength="200">
+        </div>
+        <input type="hidden" name="abriu_em">
+
+        <p class="erro-geral" id="erro-geral" tabindex="-1" aria-live="assertive"></p>
+
+        <div class="botoes"><button type="submit" class="btn btn-principal">Enviar a lista</button></div>
+      </form>
+
+      <div class="sucesso" id="sucesso" hidden tabindex="-1" role="status">
+        <h2>Lista recebida, obrigada!</h2>
+        <p>Eu confiro item por item e te aviso pelo WhatsApp quando os ajustes estiverem prontos.
+        Se algum pedido for uma coisa nova, eu te mando o preço antes de fazer qualquer coisa.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Letícia Beatriz · Palhoça (SC), para todo o Brasil</p>
+    <p>WhatsApp <a href="https://wa.me/5548984643055" target="_blank" rel="noopener">(48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a> · <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a></p>
+    <p><a href="index.html#privacidade">Política de privacidade</a> · <a href="index.html#acessibilidade-declaracao">Declaração de acessibilidade</a></p>
+  </div>
+</footer>
+<script src="cliente.js" defer></script>
+</body>
+</html>

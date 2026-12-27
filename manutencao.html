@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedir uma alteração · Letícia Beatriz</title>
+<meta name="description" content="Formulário de manutenção e alterações. Página por link.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<link rel="stylesheet" href="cliente.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <p>Letícia Beatriz <span class="topo-sub">· sites simples e acessíveis</span></p>
+    <p class="topo-zap"><a href="https://wa.me/5548984643055" target="_blank" rel="noopener">WhatsApp (48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a></p>
+  </div>
+</header>
+
+<nav class="a11y" aria-label="Opções de acessibilidade">
+  <div class="wrap">
+    <span>Acessibilidade:</span>
+    <button type="button" data-a11y="maior">Texto maior</button>
+    <button type="button" data-a11y="contraste" aria-pressed="false">Alto contraste</button>
+    <button type="button" data-a11y="parar" aria-pressed="false">Parar animações</button>
+    <button type="button" data-a11y="padrao">Voltar ao padrão</button>
+  </div>
+</nav>
+
+<main id="conteudo" tabindex="-1">
+  <div class="capa">
+    <div class="wrap">
+    <p class="rotulo">depois da entrega</p>
+    <h1>Pedir uma alteração</h1>
+    <p class="intro">Já tem o trabalho pronto e precisa mudar alguma coisa? Me conte aqui.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="aviso">
+      <p><strong>Antes de pedir:</strong> se for um erro meu (alguma coisa que parou de funcionar ou
+      saiu errada do jeito que eu entreguei), está na garantia e não custa nada, mesmo depois dela.
+      Mudança de conteúdo é outra coisa: entra na manutenção ou vira orçamento. Eu te digo qual é
+      antes de fazer, sempre por escrito.</p>
+    </div>
+    <noscript>
+      <div class="aviso">
+        <p><strong>Este formulário precisa de JavaScript para enviar.</strong> Se você não puder
+        ligar o JavaScript, me chame no WhatsApp <a href="https://wa.me/5548984643055">(48) 98464-3055</a>
+        que eu faço as perguntas por mensagem ou áudio, do jeito que for melhor para você.</p>
+      </div>
+    </noscript>
+
+    <div class="folha">
+      <form data-formulario="Manutenção" novalidate>
+        <p><span class="obrig">*</span> As perguntas com asterisco são obrigatórias.</p>
+        <label for="nome">Seu nome <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required aria-required="true" aria-describedby="erro-nome" data-erro-msg="Escreva o seu nome." maxlength="200">
+        <p class="erro-campo" id="erro-nome"></p>
+
+        <label for="negocio">Nome do negócio <span class="obrig" aria-hidden="true">*</span></label>
+        <input id="negocio" name="negocio" type="text" required aria-required="true" aria-describedby="erro-negocio" data-erro-msg="Escreva o nome do negócio." maxlength="200">
+        <p class="erro-campo" id="erro-negocio"></p>
+
+        <label for="endereco">Endereço do site <span class="opcional">(opcional)</span></label>
+        <input id="endereco" name="endereco" type="text" inputmode="url" placeholder="exemplo.com.br" maxlength="200">
+
+        <fieldset data-obrigatorio aria-describedby="erro-tipo" data-erro-msg="Escolha pelo menos um tipo.">
+          <legend>O que você precisa? <span class="obrig" aria-hidden="true">*</span></legend>
+          <label class="check"><input type="checkbox" name="tipo" value="Trocar um texto">Trocar um texto</label>
+          <label class="check"><input type="checkbox" name="tipo" value="Trocar ou acrescentar fotos">Trocar ou acrescentar fotos</label>
+          <label class="check"><input type="checkbox" name="tipo" value="Mudar preços">Mudar preços</label>
+          <label class="check"><input type="checkbox" name="tipo" value="Mudar horário, endereço ou contato">Mudar horário, endereço ou contato</label>
+          <label class="check"><input type="checkbox" name="tipo" value="Acrescentar ou tirar um produto ou serviço">Acrescentar ou tirar um produto ou serviço</label>
+          <label class="check"><input type="checkbox" name="tipo" value="Tem alguma coisa quebrada ou errada">Tem alguma coisa quebrada ou errada</label>
+          <label class="check"><input type="checkbox" name="tipo" value="Uma página ou recurso novo">Uma página ou recurso novo</label>
+          <label class="check"><input type="checkbox" name="tipo" value="Outra coisa">Outra coisa</label>
+          <p class="erro-campo" id="erro-tipo"></p>
+        </fieldset>
+
+        <label for="detalhe">Conte com detalhe o que precisa mudar <span class="obrig" aria-hidden="true">*</span></label>
+        <p class="ajuda-campo">Se for troca de texto ou de preço, <strong>escreva aqui como deve ficar</strong>,
+        já pronto. Assim eu não preciso adivinhar nem te perguntar de novo.</p>
+        <textarea id="detalhe" name="detalhe" rows="8" required aria-required="true" aria-describedby="erro-detalhe" data-erro-msg="Descreva o que precisa mudar." class="alto" maxlength="3000"></textarea>
+        <p class="erro-campo" id="erro-detalhe"></p>
+
+        <section hidden data-mostra-se="tipo=Tem alguma coisa quebrada ou errada">
+          <label for="onde_erro">Onde você viu o problema?</label>
+          <p class="ajuda-campo">Em que página, em que aparelho (celular ou computador) e o que aparece na tela. Print pelo WhatsApp ajuda muito.</p>
+          <textarea id="onde_erro" name="onde_erro" maxlength="3000"></textarea>
+        </section>
+
+        <fieldset data-obrigatorio aria-describedby="erro-prazo" data-erro-msg="Escolha uma opção.">
+          <legend>Para quando você precisa? <span class="obrig" aria-hidden="true">*</span></legend>
+          <p class="ajuda-campo">Respondo em até 2 dias úteis. Se for alguma coisa fora do ar, me chame direto no WhatsApp.</p>
+          <label class="radio"><input type="radio" name="prazo" value="Sem pressa">Sem pressa</label>
+          <label class="radio"><input type="radio" name="prazo" value="Nesta semana">Nesta semana</label>
+          <label class="radio"><input type="radio" name="prazo" value="É urgente: tem coisa fora do ar ou errada para o cliente">É urgente: tem coisa fora do ar ou errada para o cliente</label>
+          <p class="erro-campo" id="erro-prazo"></p>
+        </fieldset>
+        <div class="isca" aria-hidden="true">
+          <label for="site_web">Deixe este campo em branco</label>
+          <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off" maxlength="200">
+        </div>
+        <input type="hidden" name="abriu_em">
+
+        <p class="erro-geral" id="erro-geral" tabindex="-1" aria-live="assertive"></p>
+
+        <div class="botoes"><button type="submit" class="btn btn-principal">Enviar o pedido</button></div>
+      </form>
+
+      <div class="sucesso" id="sucesso" hidden tabindex="-1" role="status">
+        <h2>Pedido recebido!</h2>
+        <p>Eu respondo em até 2 dias úteis pelo WhatsApp dizendo se está na garantia, se entra na
+        manutenção ou se vira orçamento — e quanto custa, antes de fazer qualquer coisa.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Letícia Beatriz · Palhoça (SC), para todo o Brasil</p>
+    <p>WhatsApp <a href="https://wa.me/5548984643055" target="_blank" rel="noopener">(48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a> · <a href="mailto:leticiabeasouza@gmail.com">leticiabeasouza@gmail.com</a></p>
+    <p><a href="index.html#privacidade">Política de privacidade</a> · <a href="index.html#acessibilidade-declaracao">Declaração de acessibilidade</a></p>
+  </div>
+</footer>
+<script src="cliente.js" defer></script>
+</body>
+</html>
