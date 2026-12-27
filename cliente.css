@@ -54,7 +54,11 @@ main{padding:var(--e10) 0 64px}
 .lista-check{list-style:none;padding:0}
 .lista-check li{padding-left:30px;position:relative;margin:10px 0}
 .lista-check li::before{content:"✓";position:absolute;left:0;color:var(--vinho);font-weight:700}
+.lista-nao{list-style:none;padding:0}
+.lista-nao li{padding-left:30px;position:relative;margin:10px 0}
+.lista-nao li::before{content:"✕";position:absolute;left:0;color:var(--vinho);font-weight:700}
 .passos{counter-reset:p;list-style:none;padding:0}
+.passos.segue{counter-reset:p 4}
 .passos li{counter-increment:p;padding-left:46px;position:relative;margin:var(--e4) 0}
 .passos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;
   border-radius:50%;background:var(--bordo);color:var(--creme);display:grid;place-items:center;
