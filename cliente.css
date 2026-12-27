@@ -42,7 +42,9 @@ textarea.alto{min-height:180px}
 .intro{font-size:20px;color:var(--texto-suave);max-width:60ch}
 
 /* conteúdo */
-main{padding:var(--e10) 0 64px}
+main{padding:0 0 64px}
+/* a capa encosta no cabeçalho de propósito; o conteúdo é que precisa de respiro */
+.capa + .wrap{margin-top:var(--e10)}
 .folha{background:#fff;border:3px solid var(--cereja);border-radius:var(--raio);
   box-shadow:var(--sombra);padding:var(--e6)}
 .aviso{background:var(--rosa);border-left:6px solid var(--bordo);
