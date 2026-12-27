@@ -8,7 +8,7 @@
 
   /* O formulário do contrato manda para OUTRA planilha, separada das demais,
      porque guarda CPF e endereço. Cole aqui o endereço do segundo Apps Script. */
-  var ENDPOINT_CONTRATO = 'COLOQUE_AQUI_A_URL_DO_APPS_SCRIPT_DO_CONTRATO';
+  var ENDPOINT_CONTRATO = 'https://script.google.com/macros/s/AKfycbylOjA-6jiaTWalhmkGrI7Me3yEEeeplJC6FR873OCip_caoA7Bf-jOWfebvdTqbBQIMQ/exec';
 
   /* Link para a pessoa avaliar no Google. Enquanto estiver vazio, o bloco do Google
      nem aparece na página do depoimento — só o formulário. Quando o Perfil de Empresa
