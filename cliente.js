@@ -4,7 +4,7 @@
    Para trocar o endereço do Apps Script, mexa só na linha ENDPOINT abaixo. */
 (function(){
   'use strict';
-  var ENDPOINT = 'COLOQUE_AQUI_A_URL_DO_APPS_SCRIPT';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzixy5Bd-d-bUHKCXEZqTEmZRMR7Ffrz6oR-fm6VoldI9M-In4EwLozcQ7VvtKlRsqj/exec';
   var TEMPO_MINIMO = 6000; /* 6 segundos: ninguém de verdade preenche mais rápido */
 
   /* ---- barra de acessibilidade ---- */
