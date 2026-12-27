@@ -5,42 +5,102 @@
 (function(){
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzixy5Bd-d-bUHKCXEZqTEmZRMR7Ffrz6oR-fm6VoldI9M-In4EwLozcQ7VvtKlRsqj/exec';
+
+  /* Link para a pessoa avaliar no Google. Enquanto estiver vazio, o bloco do Google
+     nem aparece na página do depoimento — só o formulário. Quando o Perfil de Empresa
+     estiver no ar, cole aqui o endereço de avaliação e pronto, não precisa mexer em mais nada. */
+  var LINK_GOOGLE_AVALIACAO = '';
   var TEMPO_MINIMO = 6000; /* 6 segundos: ninguém de verdade preenche mais rápido */
 
-  /* ---- barra de acessibilidade ---- */
-  var barra = document.querySelector('.a11y');
-  if (barra) {
-    var html = document.documentElement;
-    var zoom = 100;
-    try { /* o navegador pode bloquear o armazenamento; se bloquear, segue sem salvar */
-      if (localStorage.getItem('lb-contraste') === '1') html.classList.add('contraste');
-      if (localStorage.getItem('lb-parar') === '1') html.classList.add('parar');
-      zoom = parseInt(localStorage.getItem('lb-zoom') || '100', 10) || 100;
-    } catch (e) {}
-    function aplicaZoom(){ html.style.fontSize = (zoom === 100 ? '' : zoom + '%'); }
-    function guarda(chave, valor){ try { localStorage.setItem(chave, valor); } catch (e) {} }
-    aplicaZoom();
-    barra.querySelectorAll('[data-a11y]').forEach(function(b){
-      var qual = b.getAttribute('data-a11y');
-      if (qual === 'contraste' || qual === 'parar') {
-        b.setAttribute('aria-pressed', html.classList.contains(qual) ? 'true' : 'false');
-      }
-      b.addEventListener('click', function(){
-        if (qual === 'maior') { zoom = Math.min(zoom + 15, 160); aplicaZoom(); guarda('lb-zoom', zoom); return; }
-        if (qual === 'padrao') {
-          zoom = 100; aplicaZoom(); guarda('lb-zoom', 100);
-          html.classList.remove('contraste', 'parar');
-          guarda('lb-contraste', '0'); guarda('lb-parar', '0');
-          barra.querySelectorAll('[aria-pressed]').forEach(function(o){ o.setAttribute('aria-pressed', 'false'); });
-          return;
-        }
-        var ligado = html.classList.toggle(qual);
+  /* ---- menu de acessibilidade: o mesmo do site ----
+     Mesma chave de memória ('lb-a11y') e mesmas classes (html.a-*) do index.html,
+     então o ajuste feito no site continua valendo aqui e vice-versa. */
+  var raiz = document.documentElement;
+  var ZOOMS = [0.9, 1, 1.15, 1.3, 1.45, 1.6];
+  var estado = { v: 2, zoom: 1, ops: {} };
+  try { estado = JSON.parse(localStorage.getItem('lb-a11y')) || estado; } catch (e) {}
+  if (estado.v !== 2) { estado.zoom = Math.min(5, (estado.zoom | 0) + 1); estado.v = 2; }
+
+  /* aplica antes de desenhar a tela, para não piscar */
+  raiz.style.setProperty('--zoom', ZOOMS[estado.zoom] || 1);
+  Object.keys(estado.ops || {}).forEach(function (o) {
+    if (estado.ops[o]) raiz.classList.add('a-' + o);
+  });
+
+  function montarMenu() {
+    var abrirBtn = document.getElementById('a11y-abrir');
+    var painel = document.getElementById('a11y-painel');
+    if (!abrirBtn || !painel) return;
+    var valor = document.getElementById('tam-valor');
+
+    function salvar() { try { localStorage.setItem('lb-a11y', JSON.stringify(estado)); } catch (e) {} }
+    function aplicar() {
+      raiz.style.setProperty('--zoom', ZOOMS[estado.zoom]);
+      if (valor) valor.textContent = Math.round(ZOOMS[estado.zoom] * 100) + '%';
+      painel.querySelectorAll('.a11y-op').forEach(function (b) {
+        var o = b.getAttribute('data-op'), ligado = !!estado.ops[o];
+        raiz.classList.toggle('a-' + o, ligado);
         b.setAttribute('aria-pressed', ligado ? 'true' : 'false');
-        guarda('lb-' + qual, ligado ? '1' : '0');
+      });
+    }
+    function abrir(on) {
+      painel.hidden = !on;
+      abrirBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) painel.querySelector('button').focus(); else abrirBtn.focus();
+    }
+    abrirBtn.addEventListener('click', function () { abrir(painel.hidden); });
+    document.getElementById('a11y-fechar').addEventListener('click', function () { abrir(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !painel.hidden) abrir(false);
+    });
+    painel.querySelectorAll('[data-zoom]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        estado.zoom = Math.max(0, Math.min(ZOOMS.length - 1, estado.zoom + (+b.getAttribute('data-zoom'))));
+        aplicar(); salvar();
       });
     });
+    painel.querySelectorAll('.a11y-op').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = b.getAttribute('data-op');
+        estado.ops[o] = !estado.ops[o];
+        aplicar(); salvar();
+      });
+    });
+    document.getElementById('a11y-reset').addEventListener('click', function () {
+      estado = { v: 2, zoom: 1, ops: {} };
+      ['contraste','fonte','espaco','links','parar','cursor','guia','enfeites'].forEach(function (o) {
+        raiz.classList.remove('a-' + o);
+      });
+      aplicar(); salvar();
+    });
+    var guia = document.getElementById('guia');
+    if (guia) document.addEventListener('pointermove', function (e) {
+      if (raiz.classList.contains('a-guia')) guia.style.top = (e.clientY - 24) + 'px';
+    });
+    aplicar();
   }
 
+  function montarGoogle() {
+    var caixa = document.getElementById('bloco-google');
+    if (!caixa) return;
+    var ok = /^https:\/\/(g\.page|search\.google\.com|maps\.app\.goo\.gl)\//.test(LINK_GOOGLE_AVALIACAO);
+    if (!ok) return;            /* sem link, o bloco continua escondido */
+    var destino = caixa.querySelector('.google-botao');
+    var a = document.createElement('a');
+    a.className = 'btn btn-principal';
+    a.href = LINK_GOOGLE_AVALIACAO;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Avaliar no Google';
+    var aviso = document.createElement('span');
+    aviso.className = 'sr-only';
+    aviso.textContent = ' (abre em nova aba)';
+    a.appendChild(aviso);
+    destino.appendChild(a);
+    caixa.hidden = false;
+  }
+
+  function montarPagina() {
   /* ---- botão da pasta do Drive (briefing) ----
      A Letícia manda o link assim: briefing.html?pasta=<endereço da pasta no Drive>.
      Só aceita endereço do próprio Google, para ninguém conseguir pendurar outro link na página. */
@@ -199,4 +259,9 @@
       erroGeral.focus();
     });
   });
+  } /* fim de montarPagina */
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { montarMenu(); montarGoogle(); montarPagina(); });
+  } else { montarMenu(); montarGoogle(); montarPagina(); }
 })();

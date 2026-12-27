@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
 <link rel="stylesheet" href="cliente.css">
+<script src="cliente.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -22,16 +23,6 @@
     <p class="topo-zap"><a href="https://wa.me/5548984643055" target="_blank" rel="noopener">WhatsApp (48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a></p>
   </div>
 </header>
-
-<nav class="a11y" aria-label="Opções de acessibilidade">
-  <div class="wrap">
-    <span>Acessibilidade:</span>
-    <button type="button" data-a11y="maior">Texto maior</button>
-    <button type="button" data-a11y="contraste" aria-pressed="false">Alto contraste</button>
-    <button type="button" data-a11y="parar" aria-pressed="false">Parar animações</button>
-    <button type="button" data-a11y="padrao">Voltar ao padrão</button>
-  </div>
-</nav>
 
 <main id="conteudo" tabindex="-1">
   <div class="capa">
@@ -108,6 +99,197 @@
         <label for="perde">Em que ponto você mais perde clientes? <span class="opcional">(opcional)</span></label>
         <p class="ajuda-campo">Por exemplo: a pessoa pergunta o preço e some, ou não acha o endereço, ou desiste na hora de pedir.</p>
         <textarea id="perde" name="perde" maxlength="3000"></textarea>
+
+        <section hidden data-mostra-se="contratou=Site">
+          <h2>Sobre o seu site</h2>
+
+          <fieldset data-obrigatorio aria-describedby="erro-site_paginas" data-erro-msg="Escolha uma opção.">
+            <legend>Quantas partes você imagina no site? <span class="obrig" aria-hidden="true">*</span></legend>
+            <p class="ajuda-campo">Não precisa acertar. Dá para mudar depois, e eu te aconselho no plano do projeto.</p>
+            <label class="radio"><input type="radio" name="site_paginas" value="Uma página só, com tudo">Uma página só, com tudo</label>
+            <label class="radio"><input type="radio" name="site_paginas" value="Umas 3 a 5 partes">Umas 3 a 5 partes</label>
+            <label class="radio"><input type="radio" name="site_paginas" value="Mais que isso">Mais que isso</label>
+            <label class="radio"><input type="radio" name="site_paginas" value="Não sei, me ajuda a decidir">Não sei, me ajuda a decidir</label>
+            <p class="erro-campo" id="erro-site_paginas"></p>
+          </fieldset>
+
+          <fieldset data-obrigatorio aria-describedby="erro-site_dominio" data-erro-msg="Escolha uma opção.">
+            <legend>Você já tem domínio? <span class="obrig" aria-hidden="true">*</span></legend>
+            <p class="ajuda-campo">Domínio é o endereço do site, tipo <em>seunegocio.com.br</em>. É a parte que mais atrasa projeto, por isso eu pergunto cedo.</p>
+            <label class="radio"><input type="radio" name="site_dominio" value="Já tenho">Já tenho</label>
+            <label class="radio"><input type="radio" name="site_dominio" value="Não tenho e quero registrar">Não tenho e quero registrar</label>
+            <label class="radio"><input type="radio" name="site_dominio" value="Não tenho e prefiro o endereço gratuito por enquanto">Não tenho e prefiro o endereço gratuito por enquanto</label>
+            <label class="radio"><input type="radio" name="site_dominio" value="Não sei o que é isso">Não sei o que é isso</label>
+            <p class="erro-campo" id="erro-site_dominio"></p>
+          </fieldset>
+
+          <label for="site_nome_dominio">Se já tem (ou já pensou num), qual é o endereço? <span class="opcional">(opcional)</span></label>
+          <input id="site_nome_dominio" name="site_nome_dominio" type="text" maxlength="200" placeholder="seunegocio.com.br">
+
+          <fieldset data-obrigatorio aria-describedby="erro-site_editor" data-erro-msg="Escolha uma opção.">
+            <legend>Você quer poder trocar textos e fotos sozinho(a) depois? <span class="obrig" aria-hidden="true">*</span></legend>
+            <p class="ajuda-campo">Com editor você mexe quando quiser; sem editor, você me manda e eu troco. Um custa um pouco mais, o outro depende de mim.</p>
+            <label class="radio"><input type="radio" name="site_editor" value="Sim, quero mexer sozinho(a)">Sim, quero mexer sozinho(a)</label>
+            <label class="radio"><input type="radio" name="site_editor" value="Não, prefiro te pedir">Não, prefiro te pedir</label>
+            <label class="radio"><input type="radio" name="site_editor" value="Não sei, me explica a diferença">Não sei, me explica a diferença</label>
+            <p class="erro-campo" id="erro-site_editor"></p>
+          </fieldset>
+
+          <fieldset data-obrigatorio aria-describedby="erro-site_acao" data-erro-msg="Marque ao menos uma.">
+            <legend>O que você quer que a pessoa faça ao entrar no site? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="check"><input type="checkbox" name="site_acao" value="Me chamar no WhatsApp">Me chamar no WhatsApp</label>
+            <label class="check"><input type="checkbox" name="site_acao" value="Ver preços ou o cardápio">Ver preços ou o cardápio</label>
+            <label class="check"><input type="checkbox" name="site_acao" value="Achar o endereço e o horário">Achar o endereço e o horário</label>
+            <label class="check"><input type="checkbox" name="site_acao" value="Ver trabalhos que já fiz">Ver trabalhos que já fiz</label>
+            <label class="check"><input type="checkbox" name="site_acao" value="Agendar ou marcar um horário">Agendar ou marcar um horário</label>
+            <p class="erro-campo" id="erro-site_acao"></p>
+          </fieldset>
+        </section>
+
+        <section hidden data-mostra-se="contratou=Cardápio ou catálogo com pedido pelo WhatsApp">
+          <h2>Sobre o seu cardápio ou catálogo</h2>
+
+          <label for="card_itens">Mais ou menos quantos itens? <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">Um número aproximado já serve. É o que mais pesa no tamanho do trabalho.</p>
+          <input id="card_itens" name="card_itens" type="text" maxlength="200" required aria-required="true" aria-describedby="erro-card_itens" data-erro-msg="Escreva um número aproximado.">
+          <p class="erro-campo" id="erro-card_itens"></p>
+
+          <fieldset data-obrigatorio aria-describedby="erro-card_variacao" data-erro-msg="Escolha uma opção.">
+            <legend>Os itens têm variação? <span class="obrig" aria-hidden="true">*</span></legend>
+            <p class="ajuda-campo">Tamanho, sabor, adicional, cor, voltagem — qualquer coisa que mude o preço.</p>
+            <label class="radio"><input type="radio" name="card_variacao" value="Não, cada item tem um preço só">Não, cada item tem um preço só</label>
+            <label class="radio"><input type="radio" name="card_variacao" value="Alguns têm">Alguns têm</label>
+            <label class="radio"><input type="radio" name="card_variacao" value="Quase todos têm">Quase todos têm</label>
+            <p class="erro-campo" id="erro-card_variacao"></p>
+          </fieldset>
+
+          <fieldset data-obrigatorio aria-describedby="erro-card_entrega" data-erro-msg="Marque ao menos uma.">
+            <legend>Como o cliente recebe? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="check"><input type="checkbox" name="card_entrega" value="Retirada no local">Retirada no local</label>
+            <label class="check"><input type="checkbox" name="card_entrega" value="Entrega feita por mim">Entrega feita por mim</label>
+            <label class="check"><input type="checkbox" name="card_entrega" value="Consumo no local">Consumo no local</label>
+            <label class="check"><input type="checkbox" name="card_entrega" value="Envio pelos Correios ou transportadora">Envio pelos Correios ou transportadora</label>
+            <p class="erro-campo" id="erro-card_entrega"></p>
+          </fieldset>
+
+          <label for="card_area">Taxa de entrega e bairros que você atende <span class="opcional">(opcional)</span></label>
+          <textarea id="card_area" name="card_area" maxlength="3000"></textarea>
+
+          <label for="card_horario">Em que horários você aceita pedido? <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">Dia a dia, se for diferente. Isso evita pedido chegando quando você está fechada.</p>
+          <textarea id="card_horario" name="card_horario" maxlength="3000" required aria-required="true" aria-describedby="erro-card_horario" data-erro-msg="Escreva os horários de pedido."></textarea>
+          <p class="erro-campo" id="erro-card_horario"></p>
+
+          <fieldset data-obrigatorio aria-describedby="erro-card_pagamento" data-erro-msg="Marque ao menos uma.">
+            <legend>Formas de pagamento que você aceita <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="check"><input type="checkbox" name="card_pagamento" value="Pix">Pix</label>
+            <label class="check"><input type="checkbox" name="card_pagamento" value="Dinheiro">Dinheiro</label>
+            <label class="check"><input type="checkbox" name="card_pagamento" value="Cartão na entrega ou no local">Cartão na entrega ou no local</label>
+            <p class="erro-campo" id="erro-card_pagamento"></p>
+          </fieldset>
+        </section>
+
+        <section hidden data-mostra-se="contratou=Google Maps e WhatsApp Business">
+          <h2>Sobre o Google e o WhatsApp</h2>
+
+          <fieldset data-obrigatorio aria-describedby="erro-goog_perfil" data-erro-msg="Escolha uma opção.">
+            <legend>Você já tem Perfil de Empresa no Google? <span class="obrig" aria-hidden="true">*</span></legend>
+            <p class="ajuda-campo">É o quadro que aparece do lado direito quando alguém busca o seu negócio, com foto, horário e avaliações.</p>
+            <label class="radio"><input type="radio" name="goog_perfil" value="Já tenho e consigo entrar">Já tenho e consigo entrar</label>
+            <label class="radio"><input type="radio" name="goog_perfil" value="Já aparece no Google, mas não sei quem criou">Já aparece no Google, mas não sei quem criou</label>
+            <label class="radio"><input type="radio" name="goog_perfil" value="Não tenho">Não tenho</label>
+            <label class="radio"><input type="radio" name="goog_perfil" value="Não sei">Não sei</label>
+            <p class="erro-campo" id="erro-goog_perfil"></p>
+          </fieldset>
+
+          <fieldset data-obrigatorio aria-describedby="erro-goog_local" data-erro-msg="Escolha uma opção.">
+            <legend>Você atende num endereço fixo? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="radio"><input type="radio" name="goog_local" value="Sim, o cliente vai até mim">Sim, o cliente vai até mim</label>
+            <label class="radio"><input type="radio" name="goog_local" value="Não, eu vou até o cliente">Não, eu vou até o cliente</label>
+            <label class="radio"><input type="radio" name="goog_local" value="Os dois">Os dois</label>
+            <label class="radio"><input type="radio" name="goog_local" value="Trabalho só pela internet">Trabalho só pela internet</label>
+            <p class="erro-campo" id="erro-goog_local"></p>
+          </fieldset>
+
+          <label for="goog_horario">Horário de funcionamento, dia a dia <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">O Google mostra isso para quem busca, então vale escrever certinho, inclusive o dia de folga.</p>
+          <textarea id="goog_horario" name="goog_horario" maxlength="3000" required aria-required="true" aria-describedby="erro-goog_horario" data-erro-msg="Escreva o horário de cada dia."></textarea>
+          <p class="erro-campo" id="erro-goog_horario"></p>
+
+          <fieldset data-obrigatorio aria-describedby="erro-goog_whats" data-erro-msg="Escolha uma opção.">
+            <legend>Que WhatsApp você usa hoje? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="radio"><input type="radio" name="goog_whats" value="WhatsApp Business">WhatsApp Business</label>
+            <label class="radio"><input type="radio" name="goog_whats" value="WhatsApp comum">WhatsApp comum</label>
+            <label class="radio"><input type="radio" name="goog_whats" value="Não sei a diferença">Não sei a diferença</label>
+            <p class="erro-campo" id="erro-goog_whats"></p>
+          </fieldset>
+        </section>
+
+        <section hidden data-mostra-se="contratou=Material em PDF">
+          <h2>Sobre o seu material</h2>
+
+          <fieldset data-obrigatorio aria-describedby="erro-pdf_tipo" data-erro-msg="Marque ao menos um.">
+            <legend>Que material é? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="check"><input type="checkbox" name="pdf_tipo" value="Cardápio">Cardápio</label>
+            <label class="check"><input type="checkbox" name="pdf_tipo" value="Catálogo de produtos">Catálogo de produtos</label>
+            <label class="check"><input type="checkbox" name="pdf_tipo" value="Tabela de preços">Tabela de preços</label>
+            <label class="check"><input type="checkbox" name="pdf_tipo" value="Manual ou guia">Manual ou guia</label>
+            <label class="check"><input type="checkbox" name="pdf_tipo" value="Outro">Outro</label>
+            <p class="erro-campo" id="erro-pdf_tipo"></p>
+          </fieldset>
+
+          <fieldset data-obrigatorio aria-describedby="erro-pdf_uso" data-erro-msg="Escolha uma opção.">
+            <legend>Vai ser impresso ou só no celular? <span class="obrig" aria-hidden="true">*</span></legend>
+            <p class="ajuda-campo">Muda o tamanho, as margens e as cores. Impresso tem que fechar certinho na folha.</p>
+            <label class="radio"><input type="radio" name="pdf_uso" value="Só no celular e no WhatsApp">Só no celular e no WhatsApp</label>
+            <label class="radio"><input type="radio" name="pdf_uso" value="Vou mandar imprimir">Vou mandar imprimir</label>
+            <label class="radio"><input type="radio" name="pdf_uso" value="Os dois">Os dois</label>
+            <p class="erro-campo" id="erro-pdf_uso"></p>
+          </fieldset>
+
+          <label for="pdf_tamanho">Mais ou menos quantos itens ou páginas? <span class="obrig" aria-hidden="true">*</span></label>
+          <input id="pdf_tamanho" name="pdf_tamanho" type="text" maxlength="200" required aria-required="true" aria-describedby="erro-pdf_tamanho" data-erro-msg="Escreva um número aproximado.">
+          <p class="erro-campo" id="erro-pdf_tamanho"></p>
+        </section>
+
+        <section hidden data-mostra-se="contratou=Planilha">
+          <h2>Sobre a sua planilha</h2>
+
+          <fieldset data-obrigatorio aria-describedby="erro-plan_controlar" data-erro-msg="Marque ao menos um.">
+            <legend>O que você precisa controlar? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="check"><input type="checkbox" name="plan_controlar" value="Entradas e saídas de dinheiro">Entradas e saídas de dinheiro</label>
+            <label class="check"><input type="checkbox" name="plan_controlar" value="Estoque">Estoque</label>
+            <label class="check"><input type="checkbox" name="plan_controlar" value="Clientes">Clientes</label>
+            <label class="check"><input type="checkbox" name="plan_controlar" value="Pedidos ou serviços feitos">Pedidos ou serviços feitos</label>
+            <label class="check"><input type="checkbox" name="plan_controlar" value="Agenda ou horários">Agenda ou horários</label>
+            <label class="check"><input type="checkbox" name="plan_controlar" value="Outra coisa">Outra coisa</label>
+            <p class="erro-campo" id="erro-plan_controlar"></p>
+          </fieldset>
+
+          <label for="plan_hoje">Como você controla isso hoje? <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">Caderno, bloco do celular, outra planilha, de cabeça — qualquer resposta serve, e a verdadeira ajuda mais.</p>
+          <textarea id="plan_hoje" name="plan_hoje" maxlength="3000" required aria-required="true" aria-describedby="erro-plan_hoje" data-erro-msg="Conte como você faz hoje."></textarea>
+          <p class="erro-campo" id="erro-plan_hoje"></p>
+
+          <label for="plan_numero">Que número você quer ver no fim do mês? <span class="obrig" aria-hidden="true">*</span></label>
+          <p class="ajuda-campo">Por exemplo: quanto sobrou, o que mais vendeu, quem ainda não pagou.</p>
+          <textarea id="plan_numero" name="plan_numero" maxlength="3000" required aria-required="true" aria-describedby="erro-plan_numero" data-erro-msg="Diga o que você quer enxergar."></textarea>
+          <p class="erro-campo" id="erro-plan_numero"></p>
+
+          <fieldset data-obrigatorio aria-describedby="erro-plan_quem" data-erro-msg="Escolha uma opção.">
+            <legend>Quem mais vai usar a planilha? <span class="obrig" aria-hidden="true">*</span></legend>
+            <label class="radio"><input type="radio" name="plan_quem" value="Só eu">Só eu</label>
+            <label class="radio"><input type="radio" name="plan_quem" value="Eu e mais uma pessoa">Eu e mais uma pessoa</label>
+            <label class="radio"><input type="radio" name="plan_quem" value="Uma equipe">Uma equipe</label>
+            <p class="erro-campo" id="erro-plan_quem"></p>
+          </fieldset>
+
+          <div class="aviso">
+            <p><strong>Planilha não é banco de dados.</strong> Ela organiza e mostra, mas não substitui
+            um sistema: não trava duas pessoas editando a mesma linha e não garante que ninguém apague
+            nada sem querer. Isso também está no seu contrato.</p>
+          </div>
+        </section>
 
         <section hidden data-mostra-se="contratou=Site|Cardápio ou catálogo com pedido pelo WhatsApp|Google Maps e WhatsApp Business|Material em PDF">
           <h2>Marca e imagens</h2>
@@ -257,6 +439,22 @@
     <p><a href="index.html#privacidade">Política de privacidade</a> · <a href="index.html#acessibilidade-declaracao">Declaração de acessibilidade</a></p>
   </div>
 </footer>
-<script src="cliente.js" defer></script>
+<button class="a11y-botao" type="button" id="a11y-abrir" aria-expanded="false" aria-controls="a11y-painel"><span class="sr-only">Menu de acessibilidade</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="10" r="4" fill="currentColor" stroke="none"/><path d="M10 18 C18 21 30 21 38 18 M24 21 V30 M24 30 L17 42 M24 30 L31 42"/></svg></button>
+<div class="a11y-painel" id="a11y-painel" role="dialog" aria-labelledby="a11y-titulo" hidden>
+  <h2 id="a11y-titulo">Acessibilidade</h2>
+  <p class="sub">Ajuste a página do seu jeito. Suas escolhas ficam salvas neste navegador.</p>
+  <div class="a11y-tam"><span id="tam-rotulo">Tamanho do texto</span><div role="group" aria-labelledby="tam-rotulo"><button class="a11y-mini" type="button" data-zoom="-1" aria-label="Diminuir texto">A−</button><output id="tam-valor" aria-live="polite">100%</output><button class="a11y-mini" type="button" data-zoom="1" aria-label="Aumentar texto">A+</button></div></div>
+  <div class="a11y-grade">
+    <button class="a11y-op" type="button" data-op="contraste" aria-pressed="false">Alto contraste</button>
+    <button class="a11y-op" type="button" data-op="fonte" aria-pressed="false">Fonte mais simples</button>
+    <button class="a11y-op" type="button" data-op="espaco" aria-pressed="false">Mais espaço no texto</button>
+    <button class="a11y-op" type="button" data-op="links" aria-pressed="false">Destacar links</button>
+    <button class="a11y-op" type="button" data-op="parar" aria-pressed="false">Parar animações</button>
+    <button class="a11y-op" type="button" data-op="cursor" aria-pressed="false">Cursor grande</button>
+    <button class="a11y-op" type="button" data-op="guia" aria-pressed="false">Guia de leitura</button>
+  </div>
+  <div class="a11y-rodape"><button type="button" id="a11y-reset">Restaurar o padrão</button><button type="button" id="a11y-fechar">Fechar</button></div>
+</div>
+<div class="guia-leitura" id="guia" aria-hidden="true"></div>
 </body>
 </html>

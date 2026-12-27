@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
 <link rel="stylesheet" href="cliente.css">
+<script src="cliente.js"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -22,16 +23,6 @@
     <p class="topo-zap"><a href="https://wa.me/5548984643055" target="_blank" rel="noopener">WhatsApp (48) 98464-3055<span class="sr-only"> (abre em nova aba)</span></a></p>
   </div>
 </header>
-
-<nav class="a11y" aria-label="Opções de acessibilidade">
-  <div class="wrap">
-    <span>Acessibilidade:</span>
-    <button type="button" data-a11y="maior">Texto maior</button>
-    <button type="button" data-a11y="contraste" aria-pressed="false">Alto contraste</button>
-    <button type="button" data-a11y="parar" aria-pressed="false">Parar animações</button>
-    <button type="button" data-a11y="padrao">Voltar ao padrão</button>
-  </div>
-</nav>
 
 <main id="conteudo" tabindex="-1">
   <div class="capa">
@@ -126,6 +117,22 @@
     <p><a href="index.html#privacidade">Política de privacidade</a> · <a href="index.html#acessibilidade-declaracao">Declaração de acessibilidade</a></p>
   </div>
 </footer>
-<script src="cliente.js" defer></script>
+<button class="a11y-botao" type="button" id="a11y-abrir" aria-expanded="false" aria-controls="a11y-painel"><span class="sr-only">Menu de acessibilidade</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="10" r="4" fill="currentColor" stroke="none"/><path d="M10 18 C18 21 30 21 38 18 M24 21 V30 M24 30 L17 42 M24 30 L31 42"/></svg></button>
+<div class="a11y-painel" id="a11y-painel" role="dialog" aria-labelledby="a11y-titulo" hidden>
+  <h2 id="a11y-titulo">Acessibilidade</h2>
+  <p class="sub">Ajuste a página do seu jeito. Suas escolhas ficam salvas neste navegador.</p>
+  <div class="a11y-tam"><span id="tam-rotulo">Tamanho do texto</span><div role="group" aria-labelledby="tam-rotulo"><button class="a11y-mini" type="button" data-zoom="-1" aria-label="Diminuir texto">A−</button><output id="tam-valor" aria-live="polite">100%</output><button class="a11y-mini" type="button" data-zoom="1" aria-label="Aumentar texto">A+</button></div></div>
+  <div class="a11y-grade">
+    <button class="a11y-op" type="button" data-op="contraste" aria-pressed="false">Alto contraste</button>
+    <button class="a11y-op" type="button" data-op="fonte" aria-pressed="false">Fonte mais simples</button>
+    <button class="a11y-op" type="button" data-op="espaco" aria-pressed="false">Mais espaço no texto</button>
+    <button class="a11y-op" type="button" data-op="links" aria-pressed="false">Destacar links</button>
+    <button class="a11y-op" type="button" data-op="parar" aria-pressed="false">Parar animações</button>
+    <button class="a11y-op" type="button" data-op="cursor" aria-pressed="false">Cursor grande</button>
+    <button class="a11y-op" type="button" data-op="guia" aria-pressed="false">Guia de leitura</button>
+  </div>
+  <div class="a11y-rodape"><button type="button" id="a11y-reset">Restaurar o padrão</button><button type="button" id="a11y-fechar">Fechar</button></div>
+</div>
+<div class="guia-leitura" id="guia" aria-hidden="true"></div>
 </body>
 </html>
